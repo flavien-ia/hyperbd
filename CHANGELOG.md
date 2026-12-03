@@ -4,6 +4,13 @@ Chaque version publiée a son entrée ici, écrite pour les gens qui utilisent l
 plugin, pas pour ceux qui le développent. Les versions antérieures à la 0.5.0
 n'avaient pas de journal : l'historique git en tient lieu.
 
+## v0.17.0 (3 décembre 2026)
+
+### Nouveautés
+- **Sauvegarder et restaurer une planche** : `export-planche` range une planche entière dans un .zip (ses générations, ses variantes, son lettrage, ses versions), et `import-planche` rejoue une telle archive sur une autre planche, dans le même projet ou un autre. C'est la même archive que les boutons Exporter et Importer de l'atelier : une archive faite à la main dans l'atelier se rejoue par Claude, et inversement. Ce que la planche d'accueil contenait part dans ses versions, rien ne se perd.
+- **Importer une image finie** : `import-image` dépose une image (PNG, JPEG ou WebP) comme variante importée d'une planche, et `--valider` en fait l'image de la planche.
+- **Travailler à plusieurs** : `members` dit qui travaille sur un projet et avec quel rôle, `invite` y ajoute un compte existant, avec ses propres clés ou avec celles du propriétaire.
+
 ## v0.16.2 (21 novembre 2026)
 
 ### Sécurité
