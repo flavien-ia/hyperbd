@@ -80,6 +80,17 @@
 //   costs <projet>                         ce que le projet a coûté
 //   archive <projet> [--out F.zip]         tout le projet (lignes, fichiers, univers) dans un .zip,
 //                                          réimportable dans l'atelier (« Importer un projet »)
+//   export-planche <planche> [--out F.zip] une planche entière (générations, variantes,
+//                                          lettrage, versions) dans un .zip, le même que
+//                                          le bouton « Exporter » de la planche
+//   import-planche <planche> --archive F.zip   rejoue une archive de planche (faite ici ou
+//                                          par l'atelier) ; l'ancien contenu part dans ses versions
+//   import-image <planche> --file F [--valider]   une image finie devient une variante
+//                                          « importée » de la planche (--valider : la retenir)
+//   members <projet>                       qui travaille sur le projet, et avec quel rôle
+//   invite <projet> --email E [--role editor|viewer] [--cles-proprietaire]
+//                                          inviter un compte existant (propriétaire seul ;
+//                                          --cles-proprietaire : il génère sur vos clés)
 //
 //   -- le récit (le fil de la vue Scénario) --
 //   nodes <projet> [--ecartes]             les scènes, les chapitres, les liens (sans les corps)
@@ -665,6 +676,61 @@ const commandes = {
       sortie,
       onProgres: (t) => process.stderr.write(`${t}
 `),
+    });
+  },
+
+  /** Une planche entière dans un .zip, réimportable ici ou dans l'atelier. */
+  async "export-planche"() {
+    const { exporterPlanche } = await import("./archive-planche.mjs");
+    const sortie = resolve(typeof o.out === "string" ? o.out : `planche-${arg(0)}.zip`);
+    deposable(sortie);
+    return exporterPlanche({
+      appel,
+      planche: arg(0),
+      sortie,
+      onProgres: (t) => process.stderr.write(`${t}\n`),
+    });
+  },
+
+  /** Rejoue une archive de planche ; ce que la planche avait part dans ses versions. */
+  async "import-planche"() {
+    if (typeof o.archive !== "string") throw new Error("Il faut --archive <fichier.zip>.");
+    const { importerPlanche } = await import("./archive-planche.mjs");
+    return importerPlanche({
+      appel,
+      planche: arg(0),
+      archive: deposable(o.archive),
+      onProgres: (t) => process.stderr.write(`${t}\n`),
+    });
+  },
+
+  /** Une image finie devient une variante « importée » de la planche. */
+  async "import-image"() {
+    if (!o.file) throw new Error("Il faut --file <chemin d'une image>.");
+    const octets = readFileSync(deposable(o.file));
+    const { type, ext } = typeImage(octets);
+    const { key, uploadUrl } = await appel(`/planches/${arg(0)}/upload`, {
+      method: "POST",
+      body: { contentType: type, ext },
+    });
+    const envoi = await fetch(uploadUrl, { method: "PUT", headers: { "content-type": type }, body: octets });
+    if (!envoi.ok) throw new Error(`Dépôt refusé (${envoi.status}).`);
+    const { outputIds } = await appel(`/planches/${arg(0)}/imports`, { method: "POST", body: { keys: [key] } });
+    if (o.valider === true) await appel(`/outputs/${outputIds[0]}/validate`, { method: "POST", body: {} });
+    return { ok: true, variante: outputIds[0], validee: o.valider === true };
+  },
+
+  members: () => appel(`/projects/${arg(0)}/members`),
+
+  invite() {
+    if (typeof o.email !== "string") throw new Error("Il faut --email <adresse du compte>.");
+    return appel(`/projects/${arg(0)}/members`, {
+      method: "POST",
+      body: {
+        email: o.email,
+        ...(typeof o.role === "string" ? { role: o.role } : {}),
+        useOwnerKeys: o["cles-proprietaire"] === true,
+      },
     });
   },
   lettrage: () =>
