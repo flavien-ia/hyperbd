@@ -1,0 +1,7 @@
+{
+  "$comment": "Read by claude-plugin-port when this plugin is ported to another host (Codex, OpenCode, Antigravity, Mistral Vibe). Claude Code ignores this file and it does not ship in the ports. Internal skills trade their underscore for the hosts' naming rule. The update skill knows Claude Code only (its registry, its marketplaces) and would put the Claude variant over a port: a port updates by installing the newer archive made for its host.",
+  "internalPrefix": "hyperbd-",
+  "exclude": [
+    "update-hyperbd"
+  ]
+}
