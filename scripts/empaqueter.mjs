@@ -5,10 +5,9 @@
 //   node scripts/empaqueter.mjs [--out FICHIER] [--copie FICHIER]
 //
 // Le contenu, ce sont les fichiers suivis par git (donc rien d'oublié, rien de
-// traînant), rangés sous un dossier racine `hyperbd/` ; `.gitignore` reste dehors,
-// comme ce qui n'appartient qu'à l'auteur : la fiche de publication, la liste des
-// skills que le harnais garde à lui, et ce que `.harnessignore` nomme (les scripts
-// de publication).
+// traînant), rangés sous un dossier racine `hyperbd/` ; `.gitignore` et
+// `.gitattributes` restent dehors, comme ce qui n'appartient qu'à l'auteur : la fiche
+// de publication, et ce que `.harnessignore` nomme (les scripts de publication).
 // Sans `--out`, l'archive s'appelle `hyperbd-v<version>.zip` dans le dossier
 // courant. `--copie` en écrit un second exemplaire, octet pour octet identique
 // (l'archive horodatée du dossier de sauvegarde).
@@ -28,7 +27,7 @@ const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DOSSIER_ARCHIVE = "hyperbd";
 // La fiche de publication est celle de l'auteur (où vont les archives, ce qui se fait après chaque
 // publication) : elle vit dans le dépôt, jamais dans ce que les personnes installent.
-const EXCLUS = new Set([".gitignore", ".harnessignore", ".harnesskeep", "PUBLICATION.md"]);
+const EXCLUS = new Set([".gitignore", ".gitattributes", ".harnessignore", "PUBLICATION.md"]);
 
 /**
  * Ce que `.harnessignore` tient hors de l'archive : un chemin ou un dossier par ligne,

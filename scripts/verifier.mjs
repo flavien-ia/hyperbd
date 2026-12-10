@@ -24,7 +24,9 @@ ok(plugin.version === marche.plugins[0].version, "versions en phase", `${plugin.
 const readme = readFileSync(join(RACINE, "README.md"), "utf8");
 ok(readme.includes(`**Version ${plugin.version}.**`), "le README annonce la version du manifeste", plugin.version);
 const changelog = readFileSync(join(RACINE, "CHANGELOG.md"), "utf8");
-const derniereEntree = /^## v(\S+)/m.exec(changelog)?.[1];
+// Le titre d'une entrée est celui que l'export écrit : « ## 0.18.0 (2026-12-10) ». Une section
+// « À venir » peut la précéder : elle n'a pas de numéro, l'export la remplace par la version.
+const derniereEntree = /^## (\d+\.\d+\.\d+)(?:\s|$)/m.exec(changelog)?.[1];
 ok(derniereEntree === plugin.version, "la dernière entrée du CHANGELOG est celle de la version", derniereEntree ?? "aucune");
 for (const f of ["LICENSE", "SECURITY.md", "CHANGELOG.md"]) ok(existsSync(join(RACINE, f)), `${f} présent`);
 ok(plugin.repository === "https://github.com/flavien-ia/hyperbd", "URL du dépôt dans le manifeste");
@@ -194,7 +196,10 @@ const PERIMES = [
   [/quatre temps/, "les quatre temps (le métier en compte cinq : fondation, univers, scénario, dialogues, production)"],
   [/onglets?[^.\n]*\bStyle\b/, "l'onglet Style (devenu Direction artistique)"],
   [/promote-image[^\n]*\n(?:[^\n]*\n)?[^\n]*"\$S" star /, "promote-image suivi de star (l'étoile est déjà posée : star la retirerait)"],
-  [/montre dix\b/, "dix profils (la galerie en montre onze)"],
+  // La direction artistique ne montre plus aucune image de catalogue (10/12/2026) : un texte qui
+  // annonce une galerie de profils en images est périmé. Les profils de
+  // templates/profils-graphiques.md ne font plus que préremplir le texte.
+  [/montre (?:dix|onze)\b|(?:dix|onze) (?:images de profils?|profils en images?)/, "une galerie d'images de profils (l'atelier n'en montre plus aucune : les profils du gabarit ne font que préremplir le texte de la direction artistique)"],
 ];
 // Les anciens noms de commande (les skills-relais sont retirées depuis la
 // 0.16.0) : plus aucun texte ne doit y renvoyer.

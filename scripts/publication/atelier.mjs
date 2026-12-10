@@ -75,7 +75,7 @@ try {
         message: "Rien n'a été envoyé, et le fichier d'environnement n'a pas été ouvert.",
       });
     } else if (entree === null) {
-      rendre({ ok: false, reason: "journal-sans-entree", message: `CHANGELOG.md n'a pas d'entrée « ## v${version} » : rien n'est publié.` }, 1);
+      rendre({ ok: false, reason: "journal-sans-entree", message: `CHANGELOG.md n'a pas d'entrée « ## ${version} » : rien n'est publié.` }, 1);
     } else if (!existsSync(fEnv)) {
       rendre({ ok: false, reason: "environnement-absent", message: "Le fichier d'environnement de l'atelier est introuvable à l'adresse donnée par --env : la version n'est pas publiée sur l'atelier, donc pas téléchargeable depuis lui." }, 1);
     } else {

@@ -1,3 +1,10 @@
-# Les skills communes que ce harnais garde telles que son auteur les a écrites : le Harness Creator ne les compare pas à son gabarit et ne les remplace jamais.
+# Ce que ce harnais garde à lui, et ce qu'il a choisi de ne pas porter. Un chemin par ligne.
+# Une skill listée ici est celle de son auteur : le Harness Creator ne la compare pas à son gabarit et ne la remplace jamais.
+# Une ligne qui commence par ! nomme un garde-fou ou un script du Creator que ce harnais ne porte pas : le Creator ne le réclame pas et ne le repose pas.
 skills/start-hyperbd/
 skills/update-hyperbd/
+!hooks/guard-ceiling.mjs
+!hooks/guard-secrets.mjs
+!hooks/keep-manifest.mjs
+!scripts/pack.mjs
+!scripts/update.mjs

@@ -27,7 +27,7 @@ l'album exporté. Ce qui fonctionne aujourd'hui :
 | `/bd-brief` | le point de départ : source, message, format, distance de transposition, devis |
 | `/bd-univers` | le pilote de la phase univers : fait le point, puis enchaîne la bible, la direction artistique, les personnages et les lieux, en s'arrêtant à chaque décision |
 | `/bd-bible` | la prémisse (par pistes contrastées, posées sur l'établi), la bible du monde et le prompt d'univers ; aucune image |
-| `/bd-da` | la direction artistique : un profil de la galerie de l'atelier, ou des pistes construites avec Claude sur une image clé ; puis les images de référence que l'auteur garde |
+| `/bd-da` | la direction artistique : les images de l'auteur, un style composé en mots, ou des pistes construites avec Claude sur une image clé ; puis les images de référence que l'auteur garde |
 | `/bd-perso` | les personnages de bout en bout : le casting comme graphe de forces, proposé dans l'univers (l'auteur retient ou écarte), puis le dessin des seuls retenus |
 | `/bd-decors` | les lieux : ceux du monde avant le récit, ceux que les scènes ont fait naître après ; proposés dans l'univers, puis dessinés |
 | `/bd-scenario` | le récit dans la vue Scénario : chapitres et scènes dans le fil, alternatives sur l'établi, rappels, budget face au format visé, audit, pitch, et le relevé des personnages et des lieux qui manquent |
@@ -120,11 +120,13 @@ Ce que le plugin touche, ce qu'il ne fait jamais, et comment vérifier qu'une
 archive est bien celle qui a été publiée : [SECURITY.md](SECURITY.md). Les
 versions sont dans [CHANGELOG.md](CHANGELOG.md).
 
-Des garde-fous tournent avant chaque action de Claude. Ils demandent l'accord
-de la personne avant de retirer une planche de l'album et avant de relier une
-autre adresse que l'atelier officiel, et refusent d'écrire un secret dans un
-fichier. Les outils que le plugin touche, avec le droit qu'il se donne sur
-chacun, sont écrits dans [MANIFEST.md](MANIFEST.md).
+Un garde-fou regarde chaque commande et chaque écriture de fichier de Claude
+avant qu'elle parte. Il ne pose une question que devant quatre gestes : retirer
+une planche de l'album, retirer une langue de l'album, relier une autre adresse
+que l'atelier officiel, toucher à la main au fichier d'accès à l'atelier. Tout
+le reste passe sans rien demander. Ces interdits, et les outils que le plugin
+touche avec le droit qu'il se donne sur chacun, sont écrits dans
+[MANIFEST.md](MANIFEST.md).
 
 ## Auteur
 

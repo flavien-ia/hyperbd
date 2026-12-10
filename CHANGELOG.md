@@ -7,21 +7,28 @@ n'avaient pas de journal : l'historique git en tient lieu.
 ## À venir
 
 ### Sécurité
-- **Deux gestes demandent ton accord** : avant de retirer une planche de l'album, et avant de relier Claude Code à une autre adresse que l'atelier officiel, HyperBD s'arrête et te pose la question. Rien ne se fait sans ton oui.
-- **Aucun secret dans un fichier** : si Claude s'apprête à écrire une clé ou un jeton dans un fichier, HyperBD l'arrête. Tes clés restent là où elles vivent déjà : ton jeton d'accès dans ton dossier personnel, tes clés d'API dans l'atelier.
+- **Quatre gestes demandent ton accord** : avant de retirer une planche de l'album, de retirer une langue de l'album, de relier Claude Code à une autre adresse que l'atelier officiel, ou de toucher à la main au fichier où vit ton accès à l'atelier, HyperBD s'arrête et te pose la question. Rien ne se fait sans ton oui. Tout le reste passe comme avant, sans une question de plus.
+- **Une dépense est annoncée, puis validée** : toute skill qui génère des images te donne son estimation et attend ton oui avant la première image payante. En `--auto`, le budget que tu donnes au lancement vaut accord et plafond, jamais dépassé.
 - **Ce que le plugin touche est écrit** : un manifest dit les outils dont HyperBD se sert (l'atelier, avec ton compte ; GitHub, en lecture seule, pour sa mise à jour) et ce qu'il ne fait jamais sans toi. Si Node.js manque sur ton ordinateur, il te le dit dès l'ouverture de la conversation.
 
 ### Nouveautés
 - **Une page de documentation par skill** : quand l'utiliser, comment ça se passe, ce que ça crée pour toi, ce qu'il faut avoir. En français et en anglais.
+- **Les textes de l'univers se relisent et s'écrivent** : ce qui appartient au monde, et pas à un seul album, se pose dans l'univers depuis `/bd-bible`, et l'atelier le montre.
+- **Les retours de tes relecteurs dans le point d'étape** : `/bd-status` te dit combien de retours attendent encore, et sur quelles planches.
 
-## v0.17.0 (3 décembre 2026)
+### Améliorations
+- **La direction artistique part de toi** : l'atelier ne montre plus aucune image de catalogue, qui pouvait faire penser au style d'un artiste. `/bd-da` te conseille d'abord de partir de tes propres images (croquis, dessins, photos), sinon de composer ton style en mots, dimension par dimension ; les familles (ligne claire, gouache…) ne font plus que préremplir le texte. Les pistes que Claude construit sur ton univers restent.
+- **Un synopsis de scène plus ample** : il tient maintenant en 1000 caractères, comme dans l'atelier.
+- **Sans accès à l'atelier, un seul chemin** : une skill qui ne trouve pas ton accès te renvoie vers `/start-hyperbd`, qui prépare tout.
+
+## 0.17.0 (2026-12-03)
 
 ### Nouveautés
 - **Sauvegarder et restaurer une planche** : `export-planche` range une planche entière dans un .zip (ses générations, ses variantes, son lettrage, ses versions), et `import-planche` rejoue une telle archive sur une autre planche, dans le même projet ou un autre. C'est la même archive que les boutons Exporter et Importer de l'atelier : une archive faite à la main dans l'atelier se rejoue par Claude, et inversement. Ce que la planche d'accueil contenait part dans ses versions, rien ne se perd.
 - **Importer une image finie** : `import-image` dépose une image (PNG, JPEG ou WebP) comme variante importée d'une planche, et `--valider` en fait l'image de la planche.
 - **Travailler à plusieurs** : `members` dit qui travaille sur un projet et avec quel rôle, `invite` y ajoute un compte existant, avec ses propres clés ou avec celles du propriétaire.
 
-## v0.16.2 (21 novembre 2026)
+## 0.16.2 (2026-11-21)
 
 ### Sécurité
 - **Chaque archive est signée** : `/update-hyperbd` vérifie la signature de la nouvelle version avec la clé de celle déjà installée, avant même de l'ouvrir, et refuse sinon. Cette garantie s'applique à partir de la prochaine mise à jour.
@@ -38,13 +45,13 @@ n'avaient pas de journal : l'historique git en tient lieu.
 
 Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette version.
 
-## v0.16.1 (17 novembre 2026)
+## 0.16.1 (2026-11-17)
 
 ### Améliorations
 - **La direction artistique s'ouvre depuis le projet** : dans un projet, le bouton de l'univers ouvre un menu (personnages, décors, direction artistique, accès à l'univers). Claude t'y envoie quand il parle de direction artistique ; la planche contact n'existe plus.
 - **Des notes de version plus lisibles** : les titres des entrées passées sont réécrits droit, en un seul mouvement.
 
-## v0.16.0 (16 novembre 2026)
+## 0.16.0 (2026-11-16)
 
 ### Améliorations
 - **Claude te tutoie**, comme l'atelier, sa documentation et son Guide (sauf si tu lui demandes le vouvoiement).
@@ -57,7 +64,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 ### Retiré
 - **`/bd-personnages` et `/bd-design`**, les anciens noms gardés le temps d'une version : ce sont désormais `/bd-perso`, `/bd-decors` et `/bd-planche-test`.
 
-## v0.15.2 (15 novembre 2026)
+## 0.15.2 (2026-11-15)
 
 ### Sécurité
 - **`/update-hyperbd` n'installe plus rien qu'il n'ait pu vérifier** : l'empreinte de l'archive doit être confirmée par la release GitHub de sa version (l'empreinte calculée par GitHub, ou celle des notes), et aucune source ne doit dire autre chose. GitHub injoignable ou muet : la mise à jour est refusée, avec ce qu'il faut faire. La même règle vaut pour une archive installée à la main, et l'extraction contrôle désormais la taille et l'intégrité de chaque fichier.
@@ -77,7 +84,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 - Nouvelles commandes de l'outil : `promote-image --role` et `--etoile`, `image-role`, `star --on|--off`, `drop-essai-image` ; `universe` et `entry` rendent le rôle des images et les directions artistiques entières. Le banc de vérification repère désormais ces anciennes tournures, jusque dans le README et l'aide de l'outil.
 - Les skills internes de jugement et de récit n'ont plus que les commandes dont elles se servent ; le fichier d'accès voit ses droits resserrés à chaque écriture ; `SECURITY.md` dit exactement ce que fait le code.
 
-## v0.15.1 (15 novembre 2026)
+## 0.15.1 (2026-11-15)
 
 ### Nouveautés
 - **La direction artistique avec l'atelier** : `/bd-da` vous propose deux chemins. Partir d'un profil de la galerie de l'atelier (ligne claire, roman graphique, gouache…), que Claude vous conseille selon votre récit, ou construire le style avec lui : il compose des pistes taillées pour votre univers, ou part de vos consignes et des images que vous aimez. Ses pistes apparaissent dans la galerie, à côté des profils, avec leur image et son avis.
@@ -88,7 +95,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 - **Ni palette ni liste d'interdits** dans la direction artistique : c'est la manière de colorier qui tient un style, pas des teintes figées.
 - **Plus jamais le nom d'un personnage dans le prompt d'une image** : le modèle l'écrivait parfois dans l'image.
 
-## v0.15.0 (11 novembre 2026)
+## 0.15.0 (2026-11-11)
 
 ### Nouveautés
 - **L'atelier de création** : chaque personnage, décor ou objet de l'univers se travaille désormais dans son propre atelier, dans l'app. Claude y lance ses essais directement sur la bonne variante, et les images arrivent dans la fiche de l'élément, sous « À juger », où vous gardez celles qui deviennent des références et écartez les autres.
@@ -102,13 +109,13 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 ### Coulisses
 - Nouvelles commandes de l'outil du studio pour lire le prompt d'un élément, ses images à juger, poser un verdict et écarter une image.
 
-## v0.14.1 (11 novembre 2026)
+## 0.14.1 (2026-11-11)
 
 ### Corrections
 - **Une idée d'univers notée pendant le brief** va sur l'établi, comme le reste, et plus sur l'ancienne Toile.
 - **Le README et l'aide de connexion** décrivent la nouvelle vue Scénario (l'établi et le fil du récit).
 
-## v0.14.0 (11 novembre 2026)
+## 0.14.0 (2026-11-11)
 
 ### Nouveautés
 - **La nouvelle vue Scénario** : le récit se construit dans le fil, en bas (les scènes dans l'ordre, groupées par chapitres), à partir de l'établi, au-dessus, où Claude et vous posez des idées et des répliques. Glisser une idée entre deux scènes en fait une scène ; la glisser sur une scène la complète. Claude travaille désormais là, sans jamais placer de bloc à la main.
@@ -126,7 +133,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 ### Changements de commande
 - `/bd-personnages` et `/bd-design` renvoient vers les nouvelles commandes pendant cette version.
 
-## v0.13.2 (11 novembre 2026)
+## 0.13.2 (2026-11-11)
 
 ### Améliorations
 - **La planche finale sort en haute définition.** Les cases restent en qualité moyenne, puisqu'elles servent de matière ; la planche entière, celle qu'on lit et qu'on imprime, passe en haute : 3408 x 2416 pour une double page, au lieu de 1536 x 1088.
@@ -136,7 +143,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 - **La traduction est jugée sur la traduction.** Le rendu d'une langue pas encore validée servait le texte d'origine : le juge regardait des planches en langue source. `/bd-traduire` demande maintenant le rendu du brouillon.
 - **La planche test se valide** à la fin de `/bd-design`, image et lettrage, comme le pilote d'album l'attend avant de commencer.
 
-## v0.13.1 (11 novembre 2026)
+## 0.13.1 (2026-11-11)
 
 ### Corrections
 - **La couverture se génère de nouveau.** La garde ajoutée en 0.13.0 (pas de génération sur une planche sans cases) bloquait aussi la couverture et la quatrième, qui n'ont pas de cases par nature.
@@ -155,7 +162,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 ### Coulisses
 - Le banc de vérification contrôle que chaque commande et chaque option citées par une skill existent, et essaie le client contre un faux atelier, sans réseau ni dépense.
 
-## v0.13.0 (9 novembre 2026)
+## 0.13.0 (2026-11-09)
 
 ### Nouveautés
 - **Des cases à la planche, jamais d'un coup.** Chaque case se génère seule, au format de son emplacement, et se retient ; puis la planche entière part de ses cases, posées à leur place dans le gabarit de la double page, avec une consigne d'intégration. C'est le chemin du bouton « Générer la planche » de l'atelier.
@@ -169,19 +176,19 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 - Plus de génération possible sur une planche sans cases, et plus de mode page.
 - Le tutoriel couvre les quatre étapes d'accueil de l'atelier.
 
-## v0.12.0 (11 octobre 2026)
+## 0.12.0 (2026-10-11)
 
 ### Nouveautés
 - **L'archive complète d'un album** : `studio.mjs archive <projet> [--out album.zip]` range tout le projet (planches, variantes, lettrages et traductions, Toile, versions, journal) et tous ses fichiers, avec son univers, dans un .zip sur votre machine. C'est la même archive que le bouton « Exporter le projet » de l'atelier : elle s'y remet par « Importer un projet », toujours en projet neuf. Elle s'écrit au fil de l'eau, sans tenir en mémoire, même pour un album de plusieurs gigaoctets.
 - **La police du lettrage se règle pour tout l'album** : `studio.mjs police <projet> [--set ID] [--essai]` la lit ou la change, avec le bilan des bulles qui changent de forme (marquées « à revoir », traitées en premier par `/bd-lettrage`).
 
-## v0.11.1 (23 septembre 2026)
+## 0.11.1 (2026-09-23)
 
 ### Améliorations
 - **Les clés se collent dans Mon compte, jamais dans la conversation.** `/start-hyperbd` et `/bd-connect` le disent clairement : le jeton d'accès est le seul secret qui se donne à Claude. Chaque clé d'API (OpenAI, Cloudflare, Topaz, Bria) se colle dans Mon compte, qui la vérifie auprès de son service et la chiffre. Une clé collée ici par erreur n'est ni répétée ni utilisée, et Claude propose de la régénérer.
 - **Cloudflare R2 en trois lignes.** Un jeton « Admin Read & Write » suffit : l'Access Key ID, la Secret Access Key et l'adresse européenne du point d'accès. Plus d'identifiant de compte ni de nom de bucket à chercher : l'atelier crée son bucket en Europe et le règle pour que les images partent du navigateur. Un jeton limité à un seul bucket reste possible, avec son nom en plus.
 
-## v0.11.0 (23 septembre 2026)
+## 0.11.0 (2026-09-23)
 
 ### Nouveautés
 - **Le master en quatre étapes, comme dans l'atelier.** La chromie (les couleurs et le profil de l'imprimeur, réglés dans la fenêtre du master), l'assemblage (un PDF de contrôle à relire avant de payer quoi que ce soit), l'agrandissement juste à 300 dpi au format, puis le fond perdu et le fichier final. `/bd-album` déroule ce fil à la fin de l'album, et ne dépense jamais de crédits Topaz ou Bria sans votre accord.
@@ -191,7 +198,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 - Le contrôle avant tirage chiffre les deux étapes payantes.
 - `/start-hyperbd` et `/bd-connect` présentent Bria, la quatrième clé, facultative comme Topaz.
 
-## v0.10.0 (23 septembre 2026)
+## 0.10.0 (2026-09-23)
 
 ### Nouveautés
 - **Le lettrage vivant.** Le texte d'une planche naît du script une fois, puis c'est lui qui fait foi : on le corrige dans le lettrage, ou dans le dialogue de la scène sur la Toile, et Claude ne le ramène plus jamais au script. L'atelier y veille lui-même : un lettrage retouché ne se re-dérive plus sans qu'on le demande, et une réplique lettrée ne se réécrit qu'à votre demande.
@@ -210,7 +217,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 ### Coulisses
 - Le contrôle mécanique compte une double page sur deux pages et mesure les QR codes au tirage.
 
-## v0.9.0 (12 septembre 2026)
+## 0.9.0 (2026-09-12)
 
 ### Nouveautés
 - **Le mode tuto, en miroir de l'atelier.** À la fin de `/start-hyperbd`, Claude propose d'accompagner le premier album, de l'inscription à la première planche ; le bouton Guide de l'atelier suit les mêmes onze étapes. L'avancement n'est jamais compté par l'un ou l'autre : il est dérivé de ce qui existe vraiment (les clés, un jeton qui a servi, un brief, une bible, des personnages, une scène validée, des pistes graphiques, une planche). Les deux côtés ne peuvent donc pas se contredire. Chaque skill du premier album ouvre par le contexte (« Étape 6 sur 11 ») et termine par l'instruction miroir : où aller dans l'atelier, quoi regarder, puis quoi taper.
@@ -220,7 +227,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 - `me` dit si le tuto est actif et à quelle étape ; `parcours` donne les onze étapes avec leurs deux textes, celui de l'atelier et celui de Claude.
 - Le tuto est un mode guidé : une skill lancée en automatique le dit et n'applique pas le protocole.
 
-## v0.8.0 (12 septembre 2026)
+## 0.8.0 (2026-09-12)
 
 ### Nouveautés
 - **Le pilote `/bd-album`** : toutes les scènes dans l'ordre du récit (dialogues, planches, lettrage), puis la relecture de l'album entier, la couverture et le point final, sous un budget global. Trois signatures humaines par défaut (le plan de production, la première scène produite, l'album relu), et la reprise à tout moment depuis l'état de l'atelier.
@@ -239,7 +246,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 ### Coulisses
 - Deux grilles de juges de plus (couverture, traduction), et le juge du regard sait relire un album entier pour y chercher la dérive.
 
-## v0.7.0 (9 septembre 2026)
+## 0.7.0 (2026-09-09)
 
 ### Améliorations
 - **`/bd-start` devient `/start-hyperbd`.** Deux commandes se ressemblaient trop : celle qui prépare la machine et celle qui commence un album (`/new-bd`). Le nouveau nom fait paire avec `/update-hyperbd` : ces deux-là s'occupent du plugin, toutes les autres du métier.
@@ -248,13 +255,13 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 ### Coulisses
 - La licence porte le nom de l'auteur.
 
-## v0.6.1 (9 septembre 2026)
+## 0.6.1 (2026-09-09)
 
 ### Améliorations
 - **La page de sécurité dit tout ce que l'installation fait.** Elle annonçait « aucun outil tiers, aucun script téléchargé » alors que `/bd-start`, sur une machine où winget ou Homebrew manquent, installe d'abord ce gestionnaire de paquets depuis sa source officielle, et ajoute sur macOS une ligne à `~/.zprofile`. La liste est maintenant complète, système par système : une page de sécurité incomplète vaut moins que pas de page, parce qu'on agit dessus.
 - **L'adresse du plugin** pointe vers sa documentation, qui existe, au lieu d'un domaine qui ne répond pas encore.
 
-## v0.6.0 (9 septembre 2026)
+## 0.6.0 (2026-09-09)
 
 ### Nouveautés
 - **`/bd-start`** : prépare tout, une seule fois. Installe Node.js s'il manque (winget sur Windows, Homebrew sur macOS), relie l'atelier avec un jeton d'accès, puis fait le tour des trois clés d'API en expliquant pour chacune à quoi elle sert, ce qu'elle coûte et comment l'obtenir.
@@ -267,7 +274,7 @@ Merci à Bastien, dont la relecture et l'album d'essai ont nourri toute cette ve
 ### Coulisses
 - Le client de l'atelier gagne `new-project`.
 
-## v0.5.0 (9 septembre 2026)
+## 0.5.0 (2026-09-09)
 
 ### Nouveautés
 - **Téléchargement depuis l'atelier** : la page de documentation d'HyperBD (app.studio-entremondes.fr/documentation/hyperbd) donne l'archive de la version publiée, son empreinte SHA-256 et les cinq clics pour la téléverser dans Claude Desktop. La ligne de commande reste possible.

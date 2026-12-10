@@ -118,10 +118,13 @@ export function depot() {
   return m[1];
 }
 
-/** L'entrée du journal d'une version, son titre compris, telle qu'elle part dans les notes de la release. */
+/**
+ * L'entrée du journal d'une version, son titre compris (« ## 0.18.0 (2026-12-10) », le format
+ * que l'export écrit), telle qu'elle part dans les notes de la release et vers l'atelier.
+ */
 export function entreeDuJournal(version) {
   const lignes = readFileSync(path.join(RACINE, "CHANGELOG.md"), "utf8").replace(/\r\n/g, "\n").split("\n");
-  const debut = lignes.findIndex((l) => new RegExp(`^## v${version.replace(/\./g, "\\.")}(?:\\s|$)`).test(l));
+  const debut = lignes.findIndex((l) => new RegExp(`^## ${version.replace(/\./g, "\\.")}(?:\\s|$)`).test(l));
   if (debut < 0) return null;
   let fin = lignes.findIndex((l, i) => i > debut && /^## /.test(l));
   if (fin < 0) fin = lignes.length;

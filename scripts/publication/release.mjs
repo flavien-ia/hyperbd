@@ -48,7 +48,7 @@ try {
     const commit = lancer("git", ["rev-parse", "-q", "--verify", `${tag}^{commit}`]);
     const commitTague = commit.status === 0 ? commit.stdout.trim() : null;
     const notes =
-      `${entree ?? `## ${tag}`}\n\n---\n\n` +
+      `${entree ?? `## ${version}`}\n\n---\n\n` +
       `SHA-256 de l'archive \`${PLUGIN}-${tag}.zip\` : \`${archive.sha256}\`\n\n` +
       `Commit tagué : \`${commitTague ?? "(étiquette absente)"}\`\n\n` +
       `Signature de l'archive : \`${PLUGIN}-${tag}.zip.sig\` (\`ssh-keygen -Y sign -n file\`, clé publiée dans SECURITY.md).\n\n` +
@@ -94,7 +94,7 @@ try {
     } else if (manquants.length) {
       rendre({ ok: false, reason: "fichiers-manquants", constats, message: `Il manque ${manquants.join(", ")} : une release sans ses signatures ou sans ses archives portées est une version que certains ne peuvent pas recevoir. Rien n'est créé.` }, 1);
     } else if (entree === null) {
-      rendre({ ok: false, reason: "journal-sans-entree", constats, message: `CHANGELOG.md n'a pas d'entrée « ## ${tag} » : rien n'est créé.` }, 1);
+      rendre({ ok: false, reason: "journal-sans-entree", constats, message: `CHANGELOG.md n'a pas d'entrée « ## ${version} » : rien n'est créé.` }, 1);
     } else if (!commitTague || tagPousse !== true) {
       rendre({ ok: false, reason: "etiquette-absente", constats, message: `L'étiquette ${tag} n'est pas sur GitHub : la release en a besoin. La pousser d'abord (c'est l'export qui le fait, avec l'accord de la personne).` }, 1);
     } else if (publies !== null && !o.completer) {

@@ -27,7 +27,7 @@ import { isTextFile, listFiles, readIgnore, readJson, readText, sizeOf } from ".
 import { guardsWithoutFallback, hasNodeAlert } from "./lib/node-alert.mjs";
 import { inspect, isManifestText, manifestPath } from "./lib/manifest.mjs";
 import { findPersonalPaths, findSecrets } from "./lib/scan.mjs";
-import { commonSkillName, docProblems, frontmatterProblems, listSkills, MAX_PLUGIN_DESCRIPTION, missingUseRules, NAMED_SKILLS, needsUseRules } from "./lib/skills.mjs";
+import { commonSkillName, docProblems, frontmatterProblems, leftOut, listSkills, MAX_PLUGIN_DESCRIPTION, missingUseRules, NAMED_SKILLS, needsUseRules } from "./lib/skills.mjs";
 import { findLongDashes, findUnicodeEscapes } from "./lib/words.mjs";
 
 const args = parseArgs(process.argv.slice(2), { flags: ["json", "audit"] });
@@ -167,7 +167,9 @@ if (wants("structure")) {
         });
       }
     }
-    const standard = ["guard-secrets", "keep-manifest", ...(manifest.tools.length ? ["guard-ceiling"] : [])];
+    // An adopted plugin carries only the guards its author chose (.harnesskeep): the ones it left out are not asked for.
+    const left = leftOut(dir);
+    const standard = ["guard-secrets", "keep-manifest", ...(manifest.tools.length ? ["guard-ceiling"] : [])].filter((h) => !left.includes(`hooks/${h}.mjs`));
     for (const h of standard) {
       if (!hookOk(h)) add("structure", "S07", `Garde-fou « ${h} » absent de hooks/ ou non branché dans hooks/hooks.json.`, { file: "hooks/hooks.json" });
     }
@@ -175,7 +177,7 @@ if (wants("structure")) {
     add("structure", "S07", "Aucun garde-fou : rien ne vérifie les actions de Claude dans ce plugin.", {
       file: "hooks/hooks.json",
       level: "avertissement",
-      fix: "L'adoption pose les garde-fous communs (secrets, manifest, interdits).",
+      fix: "L'adoption pose le garde-fou des interdits du manifest ; les trois autres (plafond, secrets, manifest tenu par son script) ne se posent que sur demande.",
     });
   }
   if (commands.length || !audit) {

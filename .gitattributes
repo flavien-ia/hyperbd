@@ -1,0 +1,6 @@
+# Les textes sortent en LF sur tous les postes : l'archive ne dépend plus des fins de ligne de la copie de travail.
+* text=auto eol=lf
+*.zip binary
+*.png binary
+*.jpg binary
+*.webp binary

@@ -16,6 +16,24 @@ que vous avez installé est bien ce qui a été publié.
 - **Aucun serveur MCP, aucun réglage modifié.** Le plugin n'écrit rien dans
   votre `settings.json` et ne s'accorde aucun droit : ses skills tournent avec
   les outils que votre session autorise déjà.
+- **Deux choses tournent d'elles-mêmes, et voici lesquelles.** Le plugin déclare
+  deux « hooks » (`hooks/hooks.json`), que Claude Code lance sans qu'une skill
+  les appelle :
+  - **à l'ouverture d'une conversation**, une ligne de shell regarde si Node.js
+    répond. Avec Node.js 18 ou plus, elle ne dit rien. Sinon, elle affiche un
+    message que Claude lit : il vous dit que Node.js manque et vous propose de
+    l'installer (plus bas, « Il n'installe qu'une chose ») ;
+  - **avant chaque commande et chaque écriture de fichier de Claude**, un
+    garde-fou (`hooks/guard-forbidden.mjs`) lit la commande, ou le chemin du
+    fichier, et la compare aux interdits écrits dans `MANIFEST.md`. Il ne
+    modifie rien, n'envoie rien sur le réseau et ne garde aucune trace. Il
+    démarre dans toutes vos conversations tant que le plugin est installé, pas
+    seulement quand vous faites une bande dessinée ; il n'y pose une question
+    que devant les gestes décrits plus bas (« Ce qui demande votre accord »),
+    et laisse passer tout le reste sans rien dire.
+
+  Ce garde-fou est un filet, pas une barrière : s'il ne peut pas démarrer
+  (Node.js absent) ou s'il échoue lui-même, l'action passe.
 - **Il n'installe qu'une chose, et voici toute la liste.** `/start-hyperbd` met en
   place **Node.js**, et rien d'autre : aucune bibliothèque, aucun outil de
   développement, aucune dépendance du plugin. Node.js s'installe par le
@@ -38,6 +56,28 @@ que vous avez installé est bien ce qui a été publié.
   gestionnaire de paquets, quand il manque, se demande à part. Sans votre
   accord, rien n'est installé. Sur une machine où winget ou Homebrew existent
   déjà, rien n'est téléchargé en dehors de Node.js lui-même.
+
+  **Le second chemin : le message d'ouverture.** Si Node.js manque à
+  l'ouverture d'une conversation, Claude vous le dit et vous propose de
+  l'installer ; il n'installe qu'après votre oui. Il suit alors le texte
+  `skills/start-hyperbd/NODE.md`, qui n'installe lui aussi que Node.js, sans
+  installer winget ni Homebrew :
+  - **Windows** : `winget install --id OpenJS.NodeJS.LTS`, en mode silencieux ;
+    une fenêtre de Windows peut vous demander d'autoriser l'installation. Si
+    winget manque, Claude ouvre la page de téléchargement de nodejs.org et vous
+    guide : c'est vous qui lancez l'installateur.
+  - **macOS** : `brew install node` si Homebrew est déjà là ; sinon,
+    l'installateur officiel de nodejs.org est téléchargé, **vérifié contre
+    l'empreinte que nodejs.org publie**, puis ouvert : c'est vous qui cliquez,
+    et qui tapez le mot de passe de votre Mac dans sa fenêtre, jamais dans la
+    conversation. Une empreinte qui ne correspond pas : rien n'est ouvert.
+  - **Linux** : Claude vous donne la commande, vous la lancez vous-même.
+
+  Sur un ordinateur protégé par une entreprise, une seule tentative est
+  faite : si elle est refusée, Claude ne cherche aucun contournement et vous
+  prépare un message pour votre service informatique. Après une installation
+  sous Windows, la conversation en cours ne voit pas encore Node.js : Claude
+  vous demande de le relancer plutôt que de continuer sans son garde-fou.
 
 ## Ce qu'il touche sur votre machine
 
@@ -80,6 +120,38 @@ que vous avez installé est bien ce qui a été publié.
 - **Vos clés d'API (OpenAI, Cloudflare R2, Topaz, Bria) ne transitent jamais par le
   plugin.** Elles sont saisies dans l'atelier, chiffrées, et c'est l'atelier
   qui s'en sert. Le plugin ne les voit pas, ne les demande pas, ne les lit pas.
+
+## Ce qui demande votre accord
+
+Le garde-fou ne pose une question que devant ces gestes, écrits dans
+`MANIFEST.md` (section « Interdits ») :
+
+- **retirer une planche de l'album** (`drop-planche`) ;
+- **retirer une langue de l'album** (`drop-locale`), qui ne se rattrape pas ;
+- **relier Claude Code à une autre adresse que l'atelier officiel**
+  (`connect --autre-hote`) : c'est à cette adresse que partirait votre jeton ;
+- **toucher au fichier d'accès à l'atelier** (`~/.hyperbd/acces.json`) autrement
+  que par la connexion : le lire, l'écrire ou le déplacer à la main.
+
+Il la pose aussi quand une commande s'apprête à retirer un de ces interdits du
+manifest du plugin, et, avant une écriture de fichier, si ce manifest est
+devenu illisible. Rien d'autre ne déclenche de question : vous n'avez pas à
+valider chaque action.
+
+Ce que la question devient dépend de l'assistant :
+
+| Assistant | Devant un de ces gestes |
+|---|---|
+| Claude Code | une fenêtre d'accord : rien ne se fait sans votre oui |
+| Antigravity | sa propre fenêtre d'autorisation |
+| Codex | il ne sait pas poser la question : l'action est refusée une première fois, avec sa raison, puis elle passe si elle revient dans les dix minutes |
+| Mistral Vibe | le même repli : refusée une première fois, avec sa raison, elle passe à l'essai suivant |
+| OpenCode | le même repli encore (sa propre confirmation n'est pas branchée dans les archives d'HyperBD) |
+
+Sur Codex, Mistral Vibe et OpenCode, rien n'empêche l'assistant de relancer
+l'action de lui-même : le garde-fou y ralentit et signale, il ne garantit pas
+votre accord. La ligne d'ouverture qui prévient quand Node.js manque n'est pas
+portée sur ces quatre assistants ; `/start-hyperbd` y vérifie Node.js.
 
 ## Ce qu'il ne fait jamais
 

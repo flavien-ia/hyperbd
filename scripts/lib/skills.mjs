@@ -182,36 +182,61 @@ export function commonSkillFolder(root, role, id) {
 /** The roles whose skill still bears its older name in this harness. */
 export const skillsToRename = (root, id) => NAMED_SKILLS.filter((role) => commonSkillName(role, id) !== role && commonSkillFolder(root, role, id) === role);
 
-// ── The common skills a harness keeps as its own ─────────────────────
+// ── What an adopted plugin keeps as its own, and what it leaves out ──
 //
-// A plugin written by hand, then adopted, already has its start skill and its update skill: they
-// are its author's, never the template's. They are listed in a small file at the root of the
-// harness, one path per line (`#` for a comment), which stays with its author like the publication
-// sheet: the Creator does not compare a kept skill with its template, and never replaces it.
+// A plugin written by hand, then adopted, is not a harness born from the template. It already
+// has its start skill and its update skill: they are its author's, never the template's. And it
+// does not carry everything a job harness carries: only the guard its manifest needs unless its
+// author asked for the others, no archiver when it has its own build script, no update script
+// when it keeps its own update. Both are noted in one small file at the root of the harness,
+// one path per line (`#` for a comment):
+//   skills/start-<id>/         a common skill kept as its author wrote it: the Creator does not
+//                              compare it with its template, and never replaces it;
+//   !hooks/guard-secrets.mjs   a guard or a script of the Creator this harness chose not to
+//                              carry: the Creator does not ask for it, and never lays it again.
+// The file ships with the harness: its own controls read it, wherever it is installed.
 
 export const KEEP_FILE = ".harnesskeep";
 
 const KEEP_NOTICE = {
-  fr: "# Les skills communes que ce harnais garde telles que son auteur les a écrites : le Harness Creator ne les compare pas à son gabarit et ne les remplace jamais.",
-  en: "# The common skills this harness keeps as its author wrote them: the Harness Creator does not compare them with its template and never replaces them.",
+  fr: [
+    "# Ce que ce harnais garde à lui, et ce qu'il a choisi de ne pas porter. Un chemin par ligne.",
+    "# Une skill listée ici est celle de son auteur : le Harness Creator ne la compare pas à son gabarit et ne la remplace jamais.",
+    "# Une ligne qui commence par ! nomme un garde-fou ou un script du Creator que ce harnais ne porte pas : le Creator ne le réclame pas et ne le repose pas.",
+  ],
+  en: [
+    "# What this harness keeps as its own, and what it chose not to carry. One path per line.",
+    "# A skill listed here is its author's: the Harness Creator does not compare it with its template and never replaces it.",
+    "# A line starting with ! names a guard or a script of the Creator this harness does not carry: the Creator does not ask for it and never lays it again.",
+  ],
 };
 
-/** The paths a harness keeps as its own, with forward slashes and without an ending slash. */
-export function keptPaths(root) {
-  return (readText(join(root, KEEP_FILE)) ?? "")
+const keepLines = (root) =>
+  (readText(join(root, KEEP_FILE)) ?? "")
     .split("\n")
-    .map((l) => l.trim().replace(/^\.\//, "").replace(/\/+$/, ""))
+    .map((l) => l.trim())
     .filter((l) => l && !l.startsWith("#"));
-}
+const cleanPath = (l) => l.replace(/^\.\//, "").replace(/\/+$/, "");
+
+/** The paths a harness keeps as its own, with forward slashes and without an ending slash. */
+export const keptPaths = (root) => keepLines(root).filter((l) => !l.startsWith("!")).map(cleanPath);
+
+/** The files of the Creator a harness chose not to carry (the lines starting with `!`). */
+export const leftOut = (root) => keepLines(root).filter((l) => l.startsWith("!")).map((l) => cleanPath(l.slice(1).trim()));
 
 /** True when the harness keeps this skill folder as its own. */
 export const keepsSkill = (root, folder) => keptPaths(root).includes(`skills/${folder}`);
 
-/** The text of the file once these skill folders are kept too: what was there stays, nothing is listed twice. */
-export function keepText(root, folders, language = "fr") {
+/**
+ * The text of the file once these skill folders are kept and these files left out too: what
+ * was there stays, nothing is listed twice.
+ */
+export function keepText(root, folders, language = "fr", left = []) {
   const before = readText(join(root, KEEP_FILE));
-  const lines = before === null ? [KEEP_NOTICE[language] ?? KEEP_NOTICE.fr] : before.replace(/\n+$/, "").split("\n");
-  const have = new Set(keptPaths(root));
-  for (const f of folders) if (!have.has(`skills/${f}`)) lines.push(`skills/${f}/`);
+  const lines = before === null ? [...(KEEP_NOTICE[language] ?? KEEP_NOTICE.fr)] : before.replace(/\n+$/, "").split("\n");
+  const kept = new Set(keptPaths(root));
+  const out = new Set(leftOut(root));
+  for (const f of folders) if (!kept.has(`skills/${f}`)) lines.push(`skills/${f}/`);
+  for (const f of left) if (!out.has(f)) lines.push(`!${f}`);
   return `${lines.join("\n")}\n`;
 }

@@ -32,3 +32,5 @@ Ce que le harnais ne fait jamais, même si un accès le permettait. Chaque ligne
 |---|---|---|---|---|
 | Retirer une planche de l'album | guard-forbidden | commande | `\bnode\b[^;&\|\n]*\sdrop-planche\b` | demander |
 | Se connecter à un autre hôte que l'atelier | guard-forbidden | commande | `\bnode\b[^;&\|\n]*\sconnect\b[^;&\|\n]*\s--autre-hote\b` | demander |
+| Retirer une langue de l'album | guard-forbidden | commande | `\bnode\b[^;&\|\n]*\sdrop-locale\b` | demander |
+| Toucher au fichier d'accès à l'atelier sans passer par la connexion | guard-forbidden | chemin | `\.hyperbd[\\/]+acces\.json` | demander |

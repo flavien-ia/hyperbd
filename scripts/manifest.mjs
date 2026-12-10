@@ -55,6 +55,8 @@ const fail = (msg, code = 1) => {
   process.exit(code);
 };
 // The local date: the person reads it in their own day, not in UTC (a release after midnight bore the day before).
+/** The heading of a changelog section that holds what the next version will bring. */
+const PENDING_HEADING = /^##\s+\[?(?:à venir|a venir|prochaine version|unreleased|to come|next version)\]?\s*$/i;
 const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 function load() {
@@ -242,11 +244,18 @@ switch (command) {
     // written at creation, is replaced rather than doubled.
     const firstAt = lines.findIndex((l) => /^##\s.*\d+\.\d+\.\d+/.test(l));
     const firstIsSame = firstAt >= 0 && new RegExp(`^##\\s+\\[?${version.replace(/\./g, "\\.")}\\b`).test(lines[firstAt]);
-    if (firstIsSame) {
-      let end = lines.findIndex((l, k) => k > firstAt && /^##\s/.test(l));
+    // A changelog may open with a section of what is to come, written as the changes were made
+    // ("À venir", "Unreleased"): the new version takes its place, heading and text.
+    const headAt = lines.findIndex((l) => /^##\s/.test(l));
+    const pending = headAt >= 0 && PENDING_HEADING.test(lines[headAt]);
+    const replaceAt = pending ? headAt : firstIsSame ? firstAt : -1;
+    if (replaceAt >= 0) {
+      let end = lines.findIndex((l, k) => k > replaceAt && /^##\s/.test(l));
       if (end < 0) end = lines.length;
-      lines.splice(firstAt, end - firstAt, ...entry.slice(1));
-    } else lines.splice(titleAt >= 0 ? titleAt + 1 : 0, 0, ...entry);
+      lines.splice(replaceAt, end - replaceAt, ...entry.slice(1));
+    }
+    // Otherwise the new entry goes before the first one: a few words of introduction under the title stay where they are.
+    else lines.splice(headAt >= 0 ? headAt : titleAt >= 0 ? titleAt + 1 : 0, 0, ...(headAt >= 0 ? entry.slice(1) : entry));
     writeText(cp, lines.join("\n").replace(/\n{3,}/g, "\n\n"));
     changed.push("CHANGELOG.md");
     writeText(manifestPath(dir), render(m));

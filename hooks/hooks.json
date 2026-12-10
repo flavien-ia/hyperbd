@@ -1,5 +1,5 @@
 {
-  "description": "Harness guards: no writing on the tools opened read-only, no secret in a file, the forbidden rows of the manifest, the manifest kept by its script. They let the action through if they fail themselves, or cannot start (the end of each command). All of them are Node scripts: at the opening of a conversation, one shell line says when Node is missing.",
+  "description": "Harness guard: the forbidden rows of the manifest, before a command or a file write (it asks the person, or refuses, only for what one of them names; everything else passes without a word). It lets the action through if it fails itself, or cannot start (the end of its command). It is a Node script: at the opening of a conversation, one shell line says when Node is missing.",
   "hooks": {
     "SessionStart": [
       {
@@ -14,26 +14,11 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash|PowerShell|Monitor|mcp__.*",
+        "matcher": "Bash|PowerShell|Monitor|mcp__terminal__run_in_terminal",
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-ceiling.mjs\"; exit 0",
-            "timeout": 10
-          },
-          {
-            "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-forbidden.mjs\"; exit 0",
-            "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-secrets.mjs\"; exit 0",
-            "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-manifest.mjs\"; exit 0",
             "timeout": 10
           }
         ]
@@ -43,29 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-secrets.mjs\"; exit 0",
-            "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-manifest.mjs\"; exit 0",
-            "timeout": 10
-          },
-          {
-            "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-forbidden.mjs\"; exit 0",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-manifest.mjs\"; exit 0",
             "timeout": 10
           }
         ]
