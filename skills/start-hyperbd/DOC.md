@@ -14,14 +14,11 @@ This command has no automatic mode: it is made of gestures that are yours alone 
 
 Claude shows progress as a short checklist.
 
-1. **Node.js**: Claude checks that Node.js is on your computer, in version 18 or later. It is the program the harness needs to talk to the workshop. If it is there, you move on. If it is missing, nothing gets installed without your agreement:
-   - Claude first looks at what is already there (looking changes nothing on your computer);
-   - it shows you the exact command it is about to run, and tells you in one sentence what it does and where it downloads from;
-   - it waits for your yes. Without a yes, it installs nothing: it gives you the command so you can run it yourself if you prefer, and stops there.
+1. **Node.js**: Claude checks that Node.js is on your computer, in version 18 or later. It is the program the harness needs to talk to the workshop, and that its guard needs to run. If it is there, you move on. If it is missing, Claude installs it without asking for your agreement: it tells you in one sentence what is being installed, then runs the installation.
 
-   On Windows, the installation goes through winget, Microsoft's installer. On macOS, it goes through Homebrew. If that installer is itself missing, you are asked about installing it separately, before Node.js. On macOS, installing Homebrew asks for your session password: you type it, never Claude. Installing Node.js adds, if it is not already there, one line to a setting of your terminal so that Homebrew can be found afterwards, and Claude tells you so beforehand. On Linux, Node.js is installed through your distribution's package manager, or from the Node.js website.
+   On Windows, it goes through winget, Microsoft's installer: a Windows window may ask you to allow it. If winget is missing, Claude opens the nodejs.org download page for you and guides you: you run the installer yourself. On macOS, it goes through Homebrew if it is already there; otherwise the official nodejs.org installer is downloaded, checked against the fingerprint nodejs.org publishes, then opened: you click, and you type your Mac's password in its window, never in the conversation. On Linux, Claude gives you the command and you run it yourself. Nothing else is installed: neither winget nor Homebrew.
 
-   If the automatic installation of winget fails, Claude tells you to install it by hand (App Installer, in the Microsoft Store), then to run `/start-hyperbd` again. If Node.js still does not answer after being installed, Claude explains what was tried and asks you to close and reopen Claude Code, then to run `/start-hyperbd` again.
+   On a computer protected by a company, Claude tries once only: if it is refused, it looks for no way around and prepares a message for your IT team. If Node.js still does not answer after its installation, Claude asks you to close and reopen Claude, then to run `/start-hyperbd` again.
 
 2. **The workshop**: Claude checks whether it already has access to your workshop. If it does, it tells you which account the access belongs to and moves on to the keys. Otherwise it needs an access token, which you create yourself:
    - you open "Mon compte" (My account) in the workshop, "Clés API" (API keys) tab;
@@ -52,7 +49,7 @@ Claude shows progress as a short checklist.
 
 ## What it creates for you
 
-- Node.js on your computer, if it was missing and you said yes (with, if needed and on a separate agreement, your system's installer)
+- Node.js on your computer, if it was missing
 - The access token to the workshop, saved in your personal folder and nowhere else: not in a project file, not in a summary
 - A clear picture of your token's rights and of your keys: which are in place, which are missing, which can wait
 - The tutorial mode switched on, if you asked for it

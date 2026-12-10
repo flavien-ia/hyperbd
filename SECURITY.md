@@ -34,34 +34,13 @@ que vous avez installé est bien ce qui a été publié.
 
   Ce garde-fou est un filet, pas une barrière : s'il ne peut pas démarrer
   (Node.js absent) ou s'il échoue lui-même, l'action passe.
-- **Il n'installe qu'une chose, et voici toute la liste.** `/start-hyperbd` met en
-  place **Node.js**, et rien d'autre : aucune bibliothèque, aucun outil de
-  développement, aucune dépendance du plugin. Node.js s'installe par le
-  gestionnaire de paquets du système, et c'est là qu'il faut être précis,
-  parce que ce gestionnaire peut manquer :
-  - **Windows** : `winget install OpenJS.NodeJS.LTS`. Si winget est absent, la
-    skill propose de le télécharger depuis les releases officielles de
-    `microsoft/winget-cli` et de l'installer (PowerShell, `Add-AppxPackage`).
-  - **macOS** : `brew install node`. Si Homebrew est absent, la skill propose
-    d'exécuter son script d'installation officiel (`curl` puis `bash`, la
-    commande publiée par Homebrew), puis d'ajouter une ligne à votre
-    `~/.zprofile` pour que `brew` soit trouvable ensuite.
-  - **Linux** : rien d'automatique, la skill vous renvoie vers le gestionnaire
-    de paquets de votre distribution.
-
-  La skill teste d'abord ce qui est déjà installé (`node --version`,
-  `winget --version`, `brew --version`), ce qui ne change rien à la machine.
-  Ensuite, **chaque installation se demande** : la skill vous montre la
-  commande exacte et attend votre oui avant de la lancer ; celle du
-  gestionnaire de paquets, quand il manque, se demande à part. Sans votre
-  accord, rien n'est installé. Sur une machine où winget ou Homebrew existent
-  déjà, rien n'est téléchargé en dehors de Node.js lui-même.
-
-  **Le second chemin : le message d'ouverture.** Si Node.js manque à
-  l'ouverture d'une conversation, Claude vous le dit et vous propose de
-  l'installer ; il n'installe qu'après votre oui. Il suit alors le texte
-  `skills/start-hyperbd/NODE.md`, qui n'installe lui aussi que Node.js, sans
-  installer winget ni Homebrew :
+- **Il n'installe qu'une chose, et voici toute la liste.** Le plugin met en
+  place **Node.js** quand il manque, et rien d'autre : aucune bibliothèque,
+  aucun outil de développement, aucune dépendance du plugin, ni winget ni
+  Homebrew. `/start-hyperbd` l'installe **d'office, sans attendre votre
+  accord**, en vous disant ce qui s'installe : sans Node.js, les commandes du
+  harnais échouent et son garde-fou ne tourne pas. Il suit le texte
+  `skills/start-hyperbd/NODE.md` :
   - **Windows** : `winget install --id OpenJS.NodeJS.LTS`, en mode silencieux ;
     une fenêtre de Windows peut vous demander d'autoriser l'installation. Si
     winget manque, Claude ouvre la page de téléchargement de nodejs.org et vous
@@ -72,6 +51,10 @@ que vous avez installé est bien ce qui a été publié.
     et qui tapez le mot de passe de votre Mac dans sa fenêtre, jamais dans la
     conversation. Une empreinte qui ne correspond pas : rien n'est ouvert.
   - **Linux** : Claude vous donne la commande, vous la lancez vous-même.
+
+  **Le message d'ouverture.** Si Node.js manque à l'ouverture d'une
+  conversation, où vous n'avez rien lancé, Claude vous le dit et vous propose
+  de l'installer ; il suit alors le même texte, après votre oui.
 
   Sur un ordinateur protégé par une entreprise, une seule tentative est
   faite : si elle est refusée, Claude ne cherche aucun contournement et vous

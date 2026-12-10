@@ -1,7 +1,7 @@
 ---
 name: start-hyperbd
-description: Prépare tout, une seule fois, pour travailler avec HyperBD : installe Node.js s'il manque, avec l'accord de la personne (winget sur Windows, Homebrew sur macOS), relie Claude Code à l'atelier avec un jeton d'accès, puis fait le tour des clés d'API (OpenAI et Cloudflare R2, indispensables ; Topaz et Bria, pour l'impression) en expliquant pour chacune à quoi elle sert, ce qu'elle coûte et comment l'obtenir. Utiliser quand la personne dit « /start-hyperbd », « installe HyperBD », « prépare tout », « on commence », ou juste après avoir installé le plugin.
-compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js si nécessaire et, avec l'accord de la personne, l'installateur du système quand il manque (winget sur Windows, Homebrew sur macOS), rien d'autre."
+description: Prépare tout, une seule fois, pour travailler avec HyperBD : installe Node.js s'il manque, d'office et en le disant, relie Claude Code à l'atelier avec un jeton d'accès, puis fait le tour des clés d'API (OpenAI et Cloudflare R2, indispensables ; Topaz et Bria, pour l'impression) en expliquant pour chacune à quoi elle sert, ce qu'elle coûte et comment l'obtenir. Utiliser quand la personne dit « /start-hyperbd », « installe HyperBD », « prépare tout », « on commence », ou juste après avoir installé le plugin.
+compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js d'office quand il manque, en le disant à la personne, et rien d'autre : ni winget, ni Homebrew."
 ---
 
 # Démarrer : la machine, l'atelier, les clés
@@ -18,63 +18,15 @@ La personne vient d'installer le plugin. À la fin de cette skill, sa machine sa
 
 ## Étape 1 : Node.js
 
-Les commandes du harnais parlent à l'atelier par des scripts Node. Vérifie :
+Les commandes du harnais parlent à l'atelier par des scripts Node, et son garde-fou aussi. Vérifie :
 
 ```bash
 node --version 2>/dev/null
 ```
 
-Une version 18 ou plus : c'est bon, passe à l'étape 2. Sinon, Node.js s'installe avec les commandes ci-dessous (pas de script à créer pour ça), **mais rien ne s'installe sans l'accord de la personne** :
+Une version 18 ou plus : c'est bon, passe à l'étape 2. Sinon, installe Node.js comme le dit `${CLAUDE_SKILL_DIR}/NODE.md`, **sans demander l'accord de la personne** : dis-lui en une phrase ce qui s'installe et pourquoi, puis lance l'installation. Ce texte dit aussi quoi faire quand l'ordinateur la refuse (un poste protégé par une entreprise : une seule tentative, aucun contournement, un message prêt pour le service informatique), et quand la conversation ne voit pas encore Node.js après l'installation (fermer et rouvrir Claude, puis relancer `/start-hyperbd`).
 
-1. **Teste d'abord** ce qui est déjà là (le gestionnaire de paquets : winget ou Homebrew). Tester ne change rien à la machine.
-2. **Montre la commande exacte** que tu vas lancer, telle quelle dans un bloc de code, et dis en une phrase ce qu'elle fait et d'où elle télécharge.
-3. **Attends un oui explicite.** Une installation par commande montrée : si le gestionnaire de paquets lui-même manque, son installation se demande à part, avant celle de Node.js. Sans oui, n'installe rien : donne la commande pour que la personne la lance elle-même si elle préfère, et arrête-toi là.
-
-**Windows.** Il faut winget. Teste sa présence :
-
-```bash
-winget --version 2>/dev/null
-```
-
-S'il répond, passe directement à Node.js. S'il manque, propose de l'installer depuis les releases officielles de `microsoft/winget-cli`, en montrant cette commande et en attendant le oui :
-
-```bash
-powershell.exe -ExecutionPolicy Bypass -Command "Invoke-WebRequest -Uri 'https://github.com/microsoft/winget-cli/releases/latest/download/Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle' -OutFile \"$env:TEMP\\winget.msixbundle\"; Add-AppxPackage -Path \"$env:TEMP\\winget.msixbundle\""
-```
-
-Revérifie. S'il manque toujours, dis-le : « L'installation automatique de winget a échoué. Installe-le à la main depuis https://aka.ms/getwinget (App Installer, dans le Microsoft Store), puis relance `/start-hyperbd`. » Et arrête-toi là.
-
-Puis Node.js. Montre la commande, attends le oui :
-
-```bash
-winget install OpenJS.NodeJS.LTS --accept-package-agreements --accept-source-agreements 2>&1
-export PATH="/c/Program Files/nodejs:$PATH"
-node --version
-```
-
-**macOS.** Il faut Homebrew. Teste sa présence (il peut être installé sans être encore dans le PATH) :
-
-```bash
-brew --version 2>/dev/null || /opt/homebrew/bin/brew --version 2>/dev/null || /usr/local/bin/brew --version 2>/dev/null
-```
-
-S'il répond, passe directement au bloc `brew install node` ci-dessous (toujours après avoir montré la commande et reçu le oui). S'il manque, propose d'exécuter le script d'installation officiel de Homebrew : montre cette commande, dis qu'elle télécharge et exécute le script publié par Homebrew sur GitHub, qu'elle demandera le mot de passe de la session macOS (à taper par la personne, jamais par toi), et attends le oui :
-
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-Puis Node.js. Montre ce bloc, dis qu'il ajoute une ligne à `~/.zprofile` pour que `brew` soit trouvable ensuite (seulement si elle n'y est pas déjà), attends le oui. ⚠️ Juste après l'installation, `brew` n'est pas encore dans le PATH (Apple Silicon : `/opt/homebrew`, Intel : `/usr/local`). Dans le même bloc :
-
-```bash
-BREW=$([ -x /opt/homebrew/bin/brew ] && echo /opt/homebrew/bin/brew || echo /usr/local/bin/brew)
-grep -q "brew shellenv" ~/.zprofile 2>/dev/null || echo 'eval "$('"$BREW"' shellenv)"' >> ~/.zprofile
-eval "$("$BREW" shellenv)" && brew install node && node --version
-```
-
-**Linux.** Installe Node.js LTS par le gestionnaire de paquets de la distribution (ou depuis https://nodejs.org), puis revérifie.
-
-Si `node --version` ne répond toujours pas, explique ce qui a été tenté et demande à la personne de **fermer et rouvrir Claude Code** (le PATH d'une installation neuve n'est pas toujours visible par la session en cours), puis de relancer `/start-hyperbd`.
+Rien d'autre ne s'installe : ni winget, ni Homebrew, ni aucune bibliothèque.
 
 ## Étape 2 : l'atelier
 

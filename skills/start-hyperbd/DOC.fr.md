@@ -14,14 +14,11 @@ Cette commande n'a pas de mode automatique : elle est faite de gestes qui ne rev
 
 Claude montre l'avancement sous la forme d'une courte liste à cocher.
 
-1. **Node.js** : Claude vérifie que Node.js est sur ton ordinateur, en version 18 ou plus. C'est le programme dont le harnais a besoin pour parler à l'atelier. S'il est là, on passe à la suite. S'il manque, rien ne s'installe sans ton accord :
-   - Claude regarde d'abord ce qui est déjà là (regarder ne change rien à ton ordinateur) ;
-   - il te montre la commande exacte qu'il va lancer, et te dit en une phrase ce qu'elle fait et d'où elle télécharge ;
-   - il attend ton oui. Sans oui, il n'installe rien : il te donne la commande pour que tu la lances toi-même si tu préfères, et s'arrête là.
+1. **Node.js** : Claude vérifie que Node.js est sur ton ordinateur, en version 18 ou plus. C'est le programme dont le harnais a besoin pour parler à l'atelier, et dont son garde-fou a besoin pour tourner. S'il est là, on passe à la suite. S'il manque, Claude l'installe sans te demander ton accord : il te dit en une phrase ce qui s'installe, puis lance l'installation.
 
-   Sur Windows, l'installation passe par winget, l'installateur de Microsoft. Sur macOS, elle passe par Homebrew. Si cet installateur manque lui-même, son installation t'est demandée à part, avant celle de Node.js. Sur macOS, l'installation de Homebrew demande le mot de passe de ta session : c'est toi qui le tapes, jamais Claude. Celle de Node.js ajoute, si elle n'y est pas déjà, une ligne à un réglage de ton terminal pour que Homebrew soit retrouvé ensuite, et Claude te le dit avant. Sur Linux, Node.js s'installe par le gestionnaire de paquets de ta distribution, ou depuis le site de Node.js.
+   Sur Windows, elle passe par winget, l'installateur de Microsoft : une fenêtre de Windows peut te demander de l'autoriser. Si winget manque, Claude t'ouvre la page de téléchargement de nodejs.org et te guide : c'est toi qui lances l'installateur. Sur macOS, elle passe par Homebrew s'il est déjà là ; sinon, l'installateur officiel de nodejs.org est téléchargé, vérifié contre l'empreinte que nodejs.org publie, puis ouvert : c'est toi qui cliques, et qui tapes le mot de passe de ton Mac dans sa fenêtre, jamais dans la conversation. Sur Linux, Claude te donne la commande et tu la lances toi-même. Rien d'autre ne s'installe : ni winget, ni Homebrew.
 
-   Si l'installation automatique de winget échoue, Claude te dit de l'installer à la main (App Installer, dans le Microsoft Store), puis de relancer `/start-hyperbd`. Si Node.js ne répond toujours pas après son installation, Claude t'explique ce qui a été tenté et te demande de fermer et rouvrir Claude Code, puis de relancer `/start-hyperbd`.
+   Sur un ordinateur protégé par une entreprise, Claude ne fait qu'une tentative : si elle est refusée, il ne cherche aucun contournement et te prépare un message pour ton service informatique. Si Node.js ne répond toujours pas après son installation, Claude te demande de fermer et rouvrir Claude, puis de relancer `/start-hyperbd`.
 
 2. **L'atelier** : Claude regarde s'il a déjà un accès à ton atelier. Si oui, il te dit à quel compte il appartient et passe aux clés. Sinon, il lui faut un jeton d'accès, que tu crées toi-même :
    - tu ouvres « Mon compte » dans l'atelier, onglet « Clés API » ;
@@ -52,7 +49,7 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher.
 
 ## Ce que ça crée pour vous
 
-- Node.js sur ton ordinateur, s'il manquait et que tu as dit oui (avec, au besoin et sur un accord à part, l'installateur de ton système)
+- Node.js sur ton ordinateur, s'il manquait
 - Le jeton d'accès à l'atelier, enregistré dans ton dossier personnel et nulle part ailleurs : ni dans un fichier du projet, ni dans un récapitulatif
 - Un point clair sur les droits de ton jeton et sur tes clés : lesquelles sont en place, lesquelles manquent, lesquelles peuvent attendre
 - Le mode tuto activé, si tu l'as demandé

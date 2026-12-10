@@ -4,6 +4,11 @@ Chaque version publiée a son entrée ici, écrite pour les gens qui utilisent l
 plugin, pas pour ceux qui le développent. Les versions antérieures à la 0.5.0
 n'avaient pas de journal : l'historique git en tient lieu.
 
+## À venir
+
+### Améliorations
+- **Node.js s'installe d'office quand il manque.** `/start-hyperbd` ne demande plus ton accord avant de l'installer : il te dit ce qui s'installe, puis le fait. Il n'installe plus winget ni Homebrew : sans eux, c'est l'installateur officiel de nodejs.org qui sert.
+
 ## 0.18.0 (2026-12-10)
 
 ### Sécurité
