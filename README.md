@@ -120,6 +120,12 @@ Ce que le plugin touche, ce qu'il ne fait jamais, et comment vérifier qu'une
 archive est bien celle qui a été publiée : [SECURITY.md](SECURITY.md). Les
 versions sont dans [CHANGELOG.md](CHANGELOG.md).
 
+Des garde-fous tournent avant chaque action de Claude. Ils demandent l'accord
+de la personne avant de retirer une planche de l'album et avant de relier une
+autre adresse que l'atelier officiel, et refusent d'écrire un secret dans un
+fichier. Les outils que le plugin touche, avec le droit qu'il se donne sur
+chacun, sont écrits dans [MANIFEST.md](MANIFEST.md).
+
 ## Auteur
 
 Flavien Chervet, [Studio Entremondes](https://studio-entremondes.fr).

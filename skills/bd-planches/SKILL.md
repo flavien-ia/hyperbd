@@ -20,6 +20,11 @@ l'univers, la planche test et la couverture, chaque tour se paie. La discipline 
 précaution, c'est le cœur du métier : une planche mal préparée coûte le même
 prix qu'une bonne, et se découvre après.
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Étape 0 : le pré-vol
 
 Quatre vérifications avant la moindre dépense. Si l'une manque, **arrête-toi et

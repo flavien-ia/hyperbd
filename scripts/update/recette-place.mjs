@@ -309,7 +309,7 @@ console.log("\nLes textes");
 {
   const skill = lire(`skills/update-${NOM}/SKILL.md`);
   const fin = skill.slice(skill.indexOf("## Étape 4"));
-  ok("la sauvegarde n'est promise que si backupKept est vrai", /`backupKept: true` : ajoute « L'ancienne version est gardée de côté/.test(fin) && /`backupKept: false` : \*\*ne promets jamais de sauvegarde\.\*\*/.test(fin));
+  ok("la sauvegarde n'est promise que si backupKept est vrai", /`backupKept: true`(?: \([^)\n]*\))? : ajoute « L'ancienne version est gardée de côté/.test(fin) && /`backupKept: false` : \*\*ne promets jamais de sauvegarde\.\*\*/.test(fin));
   ok("sous Desktop, une phrase dit que l'écran Plugins garde l'ancien numéro", /`desktop: true` : ajoute une phrase : « Claude Desktop continuera d'afficher l'ancien numéro/.test(fin));
   ok("l'étape 3 relève les deux champs", /`backupKept` et `desktop`/.test(skill.slice(skill.indexOf("## Étape 3"), skill.indexOf("## Étape 4"))));
   const description = /^description: (.*)$/m.exec(skill)?.[1] ?? "";

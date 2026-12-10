@@ -21,6 +21,11 @@ avant l'impression, et la seule où une erreur se voit par tout le monde : un
 lecteur ne remarque pas un cadrage discutable, il remarque toujours une bulle
 sur un visage.
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Étape 1 : l'état, lu du serveur
 
 ```bash

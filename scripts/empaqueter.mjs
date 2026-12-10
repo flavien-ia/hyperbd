@@ -5,7 +5,10 @@
 //   node scripts/empaqueter.mjs [--out FICHIER] [--copie FICHIER]
 //
 // Le contenu, ce sont les fichiers suivis par git (donc rien d'oublié, rien de
-// traînant), rangés sous un dossier racine `hyperbd/` ; `.gitignore` reste dehors.
+// traînant), rangés sous un dossier racine `hyperbd/` ; `.gitignore` reste dehors,
+// comme ce qui n'appartient qu'à l'auteur : la fiche de publication, la liste des
+// skills que le harnais garde à lui, et ce que `.harnessignore` nomme (les scripts
+// de publication).
 // Sans `--out`, l'archive s'appelle `hyperbd-v<version>.zip` dans le dossier
 // courant. `--copie` en écrit un second exemplaire, octet pour octet identique
 // (l'archive horodatée du dossier de sauvegarde).
@@ -25,7 +28,23 @@ const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DOSSIER_ARCHIVE = "hyperbd";
 // La fiche de publication est celle de l'auteur (où vont les archives, ce qui se fait après chaque
 // publication) : elle vit dans le dépôt, jamais dans ce que les personnes installent.
-const EXCLUS = new Set([".gitignore", ".harnessignore", "PUBLICATION.md"]);
+const EXCLUS = new Set([".gitignore", ".harnessignore", ".harnesskeep", "PUBLICATION.md"]);
+
+/**
+ * Ce que `.harnessignore` tient hors de l'archive : un chemin ou un dossier par ligne,
+ * `#` pour un commentaire. C'est le fichier que lit aussi le Harness Creator, pour que
+ * son contrôle et cette archive disent la même chose.
+ */
+function horsArchive() {
+  const f = path.join(RACINE, ".harnessignore");
+  const entrees = existsSync(f)
+    ? readFileSync(f, "utf8")
+        .split(/\r?\n/)
+        .map((l) => l.trim().replace(/^\.\//, ""))
+        .filter((l) => l && !l.startsWith("#"))
+    : [];
+  return (rel) => entrees.some((e) => rel === e || rel.startsWith(e.endsWith("/") ? e : `${e}/`));
+}
 
 const args = process.argv.slice(2);
 function arg(nom) {
@@ -98,10 +117,11 @@ function entree(nom, contenu, dossier) {
 }
 
 function construire() {
+  const ignore = horsArchive();
   const suivis = execFileSync("git", ["ls-files", "-z"], { cwd: RACINE })
     .toString("utf8")
     .split("\0")
-    .filter((f) => f && !EXCLUS.has(f) && existsSync(path.join(RACINE, f)))
+    .filter((f) => f && !EXCLUS.has(f) && !ignore(f) && existsSync(path.join(RACINE, f)))
     .sort();
   if (suivis.length === 0) throw new Error("git ls-files ne rend rien : est-on bien dans le dépôt ?");
   // Sans ces fichiers, la version publiée ne saurait plus vérifier la signature de la

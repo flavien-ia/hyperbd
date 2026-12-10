@@ -1,0 +1,75 @@
+{
+  "description": "Harness guards: no writing on the tools opened read-only, no secret in a file, the forbidden rows of the manifest, the manifest kept by its script. They let the action through if they fail themselves, or cannot start (the end of each command). All of them are Node scripts: at the opening of a conversation, one shell line says when Node is missing.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e 'process.exit(parseInt(process.versions.node)<18?1:0)' 2>/dev/null || echo \"Node is missing on this computer, or older than version 18, or this conversation does not see it. The guards of this plugin cannot run: nothing checks the actions of this conversation, and its scripts fail. In your first answer, say so to the person in one sentence, in their language and in plain words, and offer to install Node now. Once they say yes, follow ${CLAUDE_PLUGIN_ROOT}/skills/start-hyperbd/NODE.md: it also says what to do when this computer refuses the installation (the person asks their IT team, with a message ready to send).\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Monitor|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-ceiling.mjs\"; exit 0",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-forbidden.mjs\"; exit 0",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-secrets.mjs\"; exit 0",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-manifest.mjs\"; exit 0",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-secrets.mjs\"; exit 0",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-manifest.mjs\"; exit 0",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/guard-forbidden.mjs\"; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-manifest.mjs\"; exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -26,6 +26,11 @@ test validée**) et la bible de voix. Si l'un manque, elle renvoie vers la
 skill concernée et s'arrête : produire un album sans planche test, c'est
 découvrir un défaut de pipeline soixante fois.
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Les trois modes
 
 | Mode | Ce qui s'arrête | Ce qui est exigé |

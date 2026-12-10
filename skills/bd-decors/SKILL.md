@@ -26,6 +26,11 @@ serviront pas coûte de l'argent. La première passe pose les lieux du MONDE,
 que la bible nomme (la ville, le lieu central) ; la seconde, ceux que le
 RÉCIT a fait naître.
 
+## Rules of use
+
+- **The source of truth.** For each piece of data, say which tool holds the reference and read it there, never in a copy and never from memory. When that tool cannot be reached, say so and stop instead of answering from elsewhere.
+- **A result with its proof.** Announce a result with what proves it: where it was read, when, and the figure or the line itself. Never say that something is done or checked without it.
+
 ## Étape 0 : reprendre le fil
 
 ```bash

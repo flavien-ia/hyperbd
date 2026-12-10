@@ -4,6 +4,16 @@ Chaque version publiée a son entrée ici, écrite pour les gens qui utilisent l
 plugin, pas pour ceux qui le développent. Les versions antérieures à la 0.5.0
 n'avaient pas de journal : l'historique git en tient lieu.
 
+## À venir
+
+### Sécurité
+- **Deux gestes demandent ton accord** : avant de retirer une planche de l'album, et avant de relier Claude Code à une autre adresse que l'atelier officiel, HyperBD s'arrête et te pose la question. Rien ne se fait sans ton oui.
+- **Aucun secret dans un fichier** : si Claude s'apprête à écrire une clé ou un jeton dans un fichier, HyperBD l'arrête. Tes clés restent là où elles vivent déjà : ton jeton d'accès dans ton dossier personnel, tes clés d'API dans l'atelier.
+- **Ce que le plugin touche est écrit** : un manifest dit les outils dont HyperBD se sert (l'atelier, avec ton compte ; GitHub, en lecture seule, pour sa mise à jour) et ce qu'il ne fait jamais sans toi. Si Node.js manque sur ton ordinateur, il te le dit dès l'ouverture de la conversation.
+
+### Nouveautés
+- **Une page de documentation par skill** : quand l'utiliser, comment ça se passe, ce que ça crée pour toi, ce qu'il faut avoir. En français et en anglais.
+
 ## v0.17.0 (3 décembre 2026)
 
 ### Nouveautés
