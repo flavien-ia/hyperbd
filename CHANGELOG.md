@@ -4,7 +4,7 @@ Chaque version publiée a son entrée ici, écrite pour les gens qui utilisent l
 plugin, pas pour ceux qui le développent. Les versions antérieures à la 0.5.0
 n'avaient pas de journal : l'historique git en tient lieu.
 
-## À venir
+## 0.18.0 (2026-12-10)
 
 ### Sécurité
 - **Quatre gestes demandent ton accord** : avant de retirer une planche de l'album, de retirer une langue de l'album, de relier Claude Code à une autre adresse que l'atelier officiel, ou de toucher à la main au fichier où vit ton accès à l'atelier, HyperBD s'arrête et te pose la question. Rien ne se fait sans ton oui. Tout le reste passe comme avant, sans une question de plus.
