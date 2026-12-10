@@ -9,26 +9,27 @@
 
 ## Les dimensions
 
-Toute direction artistique se décrit par ces neuf axes. Les remplir, c'est déjà
-avoir une piste ; les remplir **différemment** d'une piste à l'autre, c'est
-avoir un choix à faire.
+Toute direction artistique se décrit par ces cinq dimensions : ce sont celles
+de l'atelier, dans le même ordre et sous les mêmes noms. Les remplir, c'est
+déjà avoir une piste ; les remplir **différemment** d'une piste à l'autre,
+c'est avoir un choix à faire.
 
 | Dimension | La question | Ce qui se joue |
 |---|---|---|
 | **Trait** | Net ou vivant ? Cerné ou dissous ? Épaisseur constante ou modulée ? | C'est ce qu'on reconnaît en premier, et le premier à trahir la machine. |
-| **Couleur** | Aplats, dégradés, lavis, trames ? Palette large ou restreinte ? | Une palette restreinte fait tenir un album ; une palette large le disperse. |
-| **Réalisme** | De la stylisation extrême au rendu photographique. | Décide de la distance affective : plus c'est stylisé, plus on projette. |
+| **Couleur** | Aplats, dégradés, lavis, trames ? Saturée ou retenue ? | C'est la manière de colorier qui tient un style, pas une liste de teintes : une BD a besoin de toutes les couleurs. |
 | **Lumière** | D'où vient-elle ? Dure ou diffuse ? Y a-t-il des ombres portées ? | La continuité de lumière est ce qui casse le plus vite d'une planche à l'autre. |
-| **Rapport au blanc** | Le fond est-il un vide, une matière, une couleur ? | Le blanc respire ou vide selon ce qu'on en fait. |
-| **Mise en page** | Gaufrier régulier, cases libres, pleine page, débordements ? | La grammaire du rythme : elle dit la vitesse de lecture. |
-| **Cartouches** | Boîtes franches, intégrées au décor, absentes ? | Ils portent la voix narrative : leur traitement dit qui parle. |
-| **Sens de lecture** | Gauche-droite occidental, droite-gauche, vertical ? | Change tout : composition, place des bulles, sens de l'action. |
-| **Unité de production** | La planche, la case, la double page ? | Ce que le modèle fabrique d'un coup. Décide de la cohérence possible. |
+| **Matière** | Le fond est-il un vide, une matière, une couleur ? Le papier se voit-il ? | Le blanc respire ou vide selon ce qu'on en fait. |
+| **Réalisme** | De la stylisation extrême au rendu photographique. | Décide de la distance affective : plus c'est stylisé, plus on projette. |
 
-Et un dixième axe, qui ne se voit pas mais décide de tout :
+La **robustesse** n'est pas une dimension : c'est le critère sur lequel une
+piste se juge, celui qui ne se voit pas mais décide de tout. Ce style
+survit-il aux variations du modèle sur soixante planches ?
 
-| **Robustesse** | Ce style survit-il aux variations du modèle sur soixante planches ? |
-|---|---|
+La mise en page, les cartouches, le sens de lecture et l'unité de production
+ne relèvent pas de la direction artistique : ce sont des choix d'album, qui se
+posent plus tard, chacun à l'étape où il sert. `choix-album.md` (même dossier)
+les porte, avec ce que chaque profil en faisait.
 
 ## Comment lire les profils
 
@@ -45,14 +46,10 @@ Chaque profil donne ses dimensions, ce qu'il porte, ce qu'il coûte, et une
 ## 1. Franco-belge ligne claire
 
 - **Trait** : net, cerné, épaisseur quasi constante. Pas de hachure.
-- **Couleur** : aplats francs, sans dégradé, palette large mais fixe.
-- **Réalisme** : stylisation lisible, proportions plausibles.
+- **Couleur** : aplats francs, sans dégradé.
 - **Lumière** : quasi absente. Pas d'ombre portée, ou une seule, plate.
-- **Blanc** : le fond est une couleur, pas un vide.
-- **Mise en page** : gaufrier régulier, souvent 3 à 4 bandes.
-- **Cartouches** : boîtes franches en haut de case.
-- **Lecture** : gauche-droite.
-- **Unité** : la planche.
+- **Matière** : le fond est une couleur, pas un vide.
+- **Réalisme** : stylisation lisible, proportions plausibles.
 
 **Ce qu'il porte** : la clarté. Tout se lit du premier coup, à toute taille.
 C'est le style de la transmission, et ce n'est pas un hasard s'il a porté tant
@@ -69,14 +66,11 @@ pour le cacher.
 ## 2. Roman graphique
 
 - **Trait** : modulé, souvent à l'encre ou au crayon gras, irrégulier assumé.
-- **Couleur** : palette restreinte, parfois bichromie ; lavis plutôt qu'aplats.
-- **Réalisme** : plutôt haut, mais par l'attitude plus que par le détail.
+- **Couleur** : couleurs restreintes, parfois bichromie ; lavis plutôt
+  qu'aplats.
 - **Lumière** : présente et signifiante. Contrastes marqués.
-- **Blanc** : matière. Le papier participe.
-- **Mise en page** : cases libres, tailles variables, silences.
-- **Cartouches** : sobres, parfois hors case.
-- **Lecture** : gauche-droite.
-- **Unité** : la planche, parfois la double page.
+- **Matière** : le papier participe.
+- **Réalisme** : plutôt haut, mais par l'attitude plus que par le détail.
 
 **Ce qu'il porte** : l'intériorité, la durée, l'ambiguïté. Il autorise des
 scènes où il ne se passe rien.
@@ -92,13 +86,9 @@ Sans ce parti pris, il devient du dessin gris.
 
 - **Trait** : encré appuyé, contours forts, hachures de volume.
 - **Couleur** : saturée, complémentaires marquées, éclairages colorés.
-- **Réalisme** : anatomie héroïque, proportions accentuées.
 - **Lumière** : dramatique, souvent multi-sources colorées.
-- **Blanc** : rare. Le décor remplit.
-- **Mise en page** : dynamique, cases penchées, débordements fréquents.
-- **Cartouches** : boîtes marquées, parfois biseautées.
-- **Lecture** : gauche-droite.
-- **Unité** : la planche.
+- **Matière** : le blanc est rare. Le décor remplit.
+- **Réalisme** : anatomie héroïque, proportions accentuées.
 
 **Ce qu'il porte** : l'énergie, l'échelle, le mouvement. Excellent pour rendre
 un rapport de force visible.
@@ -114,21 +104,15 @@ ratent (mains, torsions, raccourcis). Et la saturation fatigue sur la durée.
 
 - **Trait** : fin et net, hachures et trames pour le volume.
 - **Couleur** : noir et blanc trame, ou couleur douce si couleur.
+- **Lumière** : par la trame et le blanc, plus que par l'ombre portée.
+- **Matière** : le blanc est structurant. Il porte l'émotion.
 - **Réalisme** : visages stylisés, décors souvent détaillés : l'écart est un
   choix, pas une incohérence.
-- **Lumière** : par la trame et le blanc, plus que par l'ombre portée.
-- **Blanc** : structurant. Il porte l'émotion.
-- **Mise en page** : très libre, cases éclatées, rythme variable.
-- **Cartouches** : discrets, souvent en marge.
-- **Lecture** : **droite-gauche** (ou gauche-droite si l'édition est adaptée :
-  à décider explicitement, cela change toute la composition).
-- **Unité** : la planche, pensée en double page.
 
 **Ce qu'il porte** : le rythme, l'émotion frontale, l'économie de moyens.
 
 **Ce qu'il coûte** : les modèles génératifs le rendent souvent en pastiche
-d'illustration numérique plutôt qu'en trame réelle. Et le sens de lecture
-inversé doit être tenu partout, y compris dans le lettrage.
+d'illustration numérique plutôt qu'en trame réelle.
 
 **Robustesse : 3.**
 
@@ -137,14 +121,10 @@ inversé doit être tenu partout, y compris dans le lettrage.
 ## 5. Jeunesse
 
 - **Trait** : rond, épais, sans angle agressif.
-- **Couleur** : vive, chaude, palette limitée et joyeuse.
-- **Réalisme** : bas. Têtes larges, corps simplifiés.
+- **Couleur** : vive, chaude, joyeuse.
 - **Lumière** : douce, sans ombre dure.
-- **Blanc** : généreux. Les pages respirent.
-- **Mise en page** : peu de cases par planche, grandes, lisibles.
-- **Cartouches** : rares : l'image porte.
-- **Lecture** : gauche-droite.
-- **Unité** : la planche, souvent la double page.
+- **Matière** : le blanc est généreux. Les pages respirent.
+- **Réalisme** : bas. Têtes larges, corps simplifiés.
 
 **Ce qu'il porte** : l'accès. Un sujet difficile devient abordable sans devenir
 faux, si le texte tient sa part.
@@ -160,13 +140,9 @@ laisse peu de place aux nuances visuelles.
 
 - **Trait** : rapide, nerveux, caricatural, tremblé assumé.
 - **Couleur** : lavis léger sur trait, ou noir et blanc rehaussé d'une couleur.
-- **Réalisme** : très bas, mais avec des traits reconnaissables poussés.
 - **Lumière** : ignorée ou suggérée d'un trait.
-- **Blanc** : dominant. Le décor est souvent absent.
-- **Mise en page** : libre, parfois sans cases, gags autonomes.
-- **Cartouches** : manuscrits, intégrés au dessin.
-- **Lecture** : gauche-droite.
-- **Unité** : la case, autant que la planche.
+- **Matière** : le blanc domine. Le décor est souvent absent.
+- **Réalisme** : très bas, mais avec des traits reconnaissables poussés.
 
 **Ce qu'il porte** : la charge, la vitesse, la possibilité de dire les choses
 crûment. Il autorise l'exagération comme argument.
@@ -182,13 +158,9 @@ ne le relance. Et il rend mal la gravité, sauf par contraste.
 
 - **Trait** : carnet, croquis sur le motif, ligne cherchée plutôt que posée.
 - **Couleur** : aquarelle ou lavis partiel : tout n'est pas colorié.
-- **Réalisme** : documentaire. Les lieux sont des lieux réels.
 - **Lumière** : celle du moment observé, notée plus que construite.
-- **Blanc** : la page de carnet. Il reste visible.
-- **Mise en page** : cases irrégulières, annotations manuscrites, plans mêlés.
-- **Cartouches** : manuscrits, à la première personne.
-- **Lecture** : gauche-droite.
-- **Unité** : la double page, comme une page de carnet.
+- **Matière** : la page de carnet. Elle reste visible.
+- **Réalisme** : documentaire. Les lieux sont des lieux réels.
 
 **Ce qu'il porte** : l'autorité du témoignage. Excellent quand le sujet est
 réel et que la source compte : c'est le profil qui va le mieux avec un
@@ -204,20 +176,18 @@ il ment. Et le manuscrit doit être fait, pas simulé.
 ## 8. Aquarelle déstructurée
 
 - **Trait** : présent mais rompu, parfois absent, la couleur déborde.
-- **Couleur** : lavis, réserves, coulures ; palette forte mais peu nombreuse.
-- **Réalisme** : moyen, porté par la lumière plus que par le contour.
+- **Couleur** : lavis, réserves, coulures ; couleurs fortes mais peu
+  nombreuses.
 - **Lumière** : c'est elle qui construit l'image.
-- **Blanc** : réserve active. Il fait partie du dessin.
-- **Mise en page** : cases aux bords irréguliers, fusions, débordements.
-- **Cartouches** : posés sur la matière, sans boîte franche.
-- **Lecture** : gauche-droite.
-- **Unité** : la planche.
+- **Matière** : le blanc du papier est une réserve active. Il fait partie du
+  dessin.
+- **Réalisme** : moyen, porté par la lumière plus que par le contour.
 
 **Ce qu'il porte** : l'atmosphère, l'onirisme, la possibilité du symbole. Il
 rend une émotion sans avoir à la nommer.
 
 **Ce qu'il coûte** : la lisibilité doit être surveillée en permanence (voir le
-critère du juge DA). Et il demande une discipline de palette, sinon chaque
+critère du juge DA). Et il demande une discipline de couleur, sinon chaque
 planche devient une aquarelle différente.
 
 **Robustesse : 5.** C'est le profil de HELO, et c'est **pour cette raison**
@@ -230,14 +200,9 @@ modèle. Cité ici comme exemple d'un raisonnement, jamais comme défaut.
 
 - **Trait** : réduit à l'essentiel, géométrique ou d'un seul type.
 - **Couleur** : deux ou trois teintes, pas davantage.
-- **Réalisme** : très bas, parfois pictogrammique.
 - **Lumière** : absente ou purement conventionnelle.
-- **Blanc** : structurant et majoritaire.
-- **Mise en page** : gaufrier strict, souvent identique d'une planche à
-  l'autre.
-- **Cartouches** : typographiques, hors case.
-- **Lecture** : gauche-droite.
-- **Unité** : la case.
+- **Matière** : le blanc est structurant et majoritaire.
+- **Réalisme** : très bas, parfois pictogrammique.
 
 **Ce qu'il porte** : la démonstration. Idéal quand le propos est une mécanique
 à faire comprendre (un système, un cycle, une chaîne de causes).
@@ -254,9 +219,10 @@ géométrie stricte pardonne mal.
 
 - **Trait** : peu de contour, les formes se découpent par la couleur.
 - **Couleur** : gouache opaque et mate, teintes rompues, sans brillance.
-- **Réalisme** : formes simplifiées, volumes francs.
 - **Lumière** : diffuse, ombres colorées plutôt que noires.
-- **Blanc** : rare ; la touche du pinceau se voit, le papier grené affleure.
+- **Matière** : le blanc est rare ; la touche du pinceau se voit, le papier
+  grené affleure.
+- **Réalisme** : formes simplifiées, volumes francs.
 
 **Ce qu'il porte** : la chaleur d'un objet peint à la main, une matière qui
 se reconnaît d'une planche à l'autre.
@@ -273,9 +239,9 @@ vers le lisse numérique se voit tout de suite.
 
 - **Trait** : taille-douce, hachures croisées serrées, noirs profonds.
 - **Couleur** : noir et blanc, ou une seule couleur d'encre.
-- **Réalisme** : haut, minutieux, un peu figé.
 - **Lumière** : construite par la densité des hachures.
-- **Blanc** : papier crème, encre légèrement irrégulière.
+- **Matière** : papier crème, encre légèrement irrégulière.
+- **Réalisme** : haut, minutieux, un peu figé.
 
 **Ce qu'il porte** : le poids du temps, l'archive, le conte noir.
 
@@ -290,9 +256,9 @@ réserver à un album court ou à un fil (un flashback).
 
 - **Trait** : fin, gravé, hachures croisées serrées pour le volume et les ombres.
 - **Couleur** : couleurs douces et désaturées posées en lavis sur le trait.
-- **Réalisme** : haut, visages et architecture précis.
 - **Lumière** : construite par les hachures, contre-jour doux.
-- **Blanc** : papier crème, grain de la gravure.
+- **Matière** : papier crème, grain de la gravure.
+- **Réalisme** : haut, visages et architecture précis.
 
 **Ce qu'il porte** : la précision de la gravure avec la douceur de la
 couleur ; un monde ancien et habité.
@@ -321,9 +287,10 @@ presse (6) n'y est pas : il reste un point de départ pour composer une piste.
    claire, une piste aquarelle et une piste minimaliste posent un vrai choix ;
    trois nuances de roman graphique n'en posent aucun.
 2. **Déforme** : prends les dimensions d'un profil et change-en deux. Le
-   reportage dessiné avec la palette restreinte du minimalisme est une piste
-   que ce fichier ne contient pas, et c'est le but.
-3. Écris le **bloc de style** : les neuf dimensions en prose, telles qu'elles
-   partiront dans chaque prompt de planche.
+   reportage dessiné avec les deux ou trois teintes du minimalisme est une
+   piste que ce fichier ne contient pas, et c'est le but.
+3. Écris le **bloc de style** : les cinq dimensions, en lignes étiquetées
+   (Trait, Couleur, Lumière, Matière, Réalisme), telles qu'elles partiront
+   avec chaque génération.
 4. Écris la **justification d'ingénierie** : pourquoi ce style survivra à
    soixante planches. Si tu ne sais pas répondre, la piste n'est pas prête.

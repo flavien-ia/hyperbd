@@ -168,6 +168,12 @@ Réécris la liste COMPLÈTE (`set-lettrage <planche> --file bulles.json`, avec
 l'`id` et tous les champs de chaque bulle, ne change que `x`, `y`, `w` et
 `tail`). Respecte **la place que la bible graphique réserve au lettrage**.
 
+Les cartouches (boîtes franches, intégrés au décor, absents) sont un choix
+d'album, qui se pose ici et non à la direction artistique :
+`${CLAUDE_SKILL_DIR}/../../templates/choix-album.md` dit ce qui s'y joue ;
+ce que la bible graphique a déjà arrêté (le traitement des récitatifs) fait
+foi.
+
 **3. Faire contrôler par le calcul.**
 
 ```bash

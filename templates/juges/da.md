@@ -93,8 +93,8 @@ SCORES: lisibilite=X singularite=X adequation=X robustesse=X global=X.X
 VERDICT: PORTEUSE | À RETRAVAILLER | À ÉCARTER
 
 ## Ce que je vois
-(3 à 6 lignes : le rendu, en propre. Trait, matière, palette, traitement des
-visages, rapport au blanc.)
+(3 à 6 lignes : le rendu, en propre. Trait, couleur, lumière, matière,
+réalisme, et le traitement des visages.)
 
 ## À quoi ça ressemble
 (les références nommées, ou l'affirmation qu'il n'y en a pas.)

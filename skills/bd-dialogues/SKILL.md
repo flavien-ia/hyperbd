@@ -96,6 +96,15 @@ remplit case par case, puis qu'il envoie à l'IA pour intégrer la planche
 (`/bd-planches`), et c'est en haut de leur case que les bulles naissent.
 Sans gabarit, le générateur décide seul de la mise en page.
 
+Trois choix d'album se posent ici, et non à la direction artistique : la mise
+en page (gaufrier régulier, cases libres, pleine page, débordements), l'unité
+de production et le sens de lecture.
+`${CLAUDE_SKILL_DIR}/../../templates/choix-album.md` dit ce qui s'y joue,
+et ce que chaque famille graphique en faisait ; ce que la bible graphique a
+déjà arrêté fait foi. L'atelier n'a aucun réglage du sens de lecture : la
+lecture se fait de gauche à droite par défaut, et un choix droite-gauche ne
+serait aujourd'hui qu'une consigne écrite, pas un réglage.
+
 Pense la structure de chaque double page AVANT de la poser, et montre-la :
 
 - **La hiérarchie.** Une case dominante (l'accent), des cases moyennes, des

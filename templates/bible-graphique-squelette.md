@@ -22,9 +22,8 @@
 > et si l'un change, l'autre change.
 
 ```
-[le bloc de style, en prose, couvrant les neuf dimensions :
-trait, couleur, réalisme, lumière, rapport au blanc, mise en page,
-cartouches, sens de lecture, unité de production]
+[le bloc de style, en cinq lignes étiquetées :
+Trait, Couleur, Lumière, Matière, Réalisme]
 ```
 
 **Pourquoi ce style tient sur la durée** : [la justification d'ingénierie. En
