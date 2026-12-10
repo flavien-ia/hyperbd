@@ -28,6 +28,8 @@ S="${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs"
 node "$S" planches <projet>
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 Chaque planche tombe dans un état, et un seul :
 
 | État | Comment il se reconnaît | Ce qu'on fait |
@@ -198,7 +200,9 @@ par défaut).
 Un album documentaire renvoie ses affirmations à leurs sources : une réplique
 qui cite un chiffre, une étude, un fait, porte un QR code qui mène à la fiche
 de sa source, sur la page publique du projet. Les sources vivent dans
-l'atelier (`sources <projet>`).
+l'atelier (`sources <projet>`). Quelle réplique porte quelle source,
+`/bd-dialogues` l'a consigné dans l'entrée de journal de la scène (réplique,
+planche, source) : relis-la avant de poser un QR.
 
 ```bash
 node "$S" qr <plancheId> --source <sourceId> --x 0.85 --y 0.9 --info
@@ -269,6 +273,10 @@ vocabulaire propre :
 honnête et ce qui bloque.
 
 ## Étape 7 : valider et consigner
+
+En guidé, arrête-toi à chaque planche avant de valider son lettrage : montre
+la planche lettrée, la personne regarde et dit oui. En `--auto`, le VALIDER
+du juge suffit.
 
 ```bash
 node "$S" set-lettrage <plancheId> --valider

@@ -1,7 +1,7 @@
 ---
 name: update-hyperbd
 description: Met le plugin HyperBD à jour vers la dernière version publiée. Lit d'abord comment il a été installé : suivi par Claude Code (marketplace), la mise à jour lui appartient et on indique la commande ; téléversé à la main dans Claude Desktop, on télécharge, on vérifie la signature et l'empreinte, on remplace. Utiliser quand la personne dit « /update-hyperbd », « mets à jour HyperBD », « y a-t-il une nouvelle version ? », ou demande si son plugin est à jour.
-compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js 18 ou plus. Ni compte ni clé : le plugin est open source, la version publiée se lit sur l'atelier et l'archive se télécharge sans jeton."
+compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js 18 ou plus et l'outil `ssh-keygen`, qui vérifie la signature de l'archive. Ni compte ni clé : le plugin est open source, la version publiée se lit sur l'atelier et l'archive se télécharge sans jeton."
 ---
 
 # Mettre HyperBD à jour
@@ -30,7 +30,7 @@ node "$PLUGIN_DIR/scripts/update/update-hyperbd.mjs" check
 Lis le JSON :
 
 - `offline: true` : « Je n'arrive pas à joindre l'atelier pour l'instant, réessaie un peu plus tard. » **STOP.**
-- `mode: "marketplace"` : la mise à jour appartient à Claude Code. Donne les deux versions, puis la commande de `commandeNative`, en précisant qu'elle se tape dans Claude Code. **STOP** (rien à télécharger).
+- `mode: "marketplace"` : la mise à jour appartient à Claude Code. Donne les deux versions, puis la commande de `commandeNative` (`/plugin marketplace update <nom de la marketplace>`), en précisant qu'elle se tape dans Claude Code. **STOP** (rien à télécharger).
 - `updateAvailable: false` : « Ton plugin est déjà à jour (version `localVersion`). » **STOP.**
 - `updateAvailable: true` et `mode: "manuel"` : annonce « Une nouvelle version est disponible : `publishedVersion` (tu as la `localVersion`). Je la télécharge et je l'installe ? » Attends le oui.
 
@@ -79,6 +79,6 @@ Le script relit la signature rangée à côté de l'archive et la revérifie, pu
 
 Ensuite, selon le JSON de l'étape 3 :
 
-- `backupKept: true` : ajoute « L'ancienne version est gardée de côté (`hyperbd-backup-<ancienne version>`) : quand tu auras vérifié que tout marche, tu peux me demander de la supprimer. » Si un dossier `hyperbd-backup-*` d'une mise à jour **antérieure** traîne encore et que le plugin en place fonctionne, propose de le supprimer aussi.
+- `backupKept: true` (le plugin vit dans un dossier de marketplace, où la sauvegarde reste) : ajoute « L'ancienne version est gardée de côté (`hyperbd-backup-<ancienne version>`) : quand tu auras vérifié que tout marche, tu peux me demander de la supprimer. » Si un dossier `hyperbd-backup-*` d'une mise à jour **antérieure** traîne encore et que le plugin en place fonctionne, propose de le supprimer aussi.
 - `backupKept: false` : **ne promets jamais de sauvegarde.** Le plugin ne vit pas dans un dossier de marketplace (sous Claude Desktop, le registre des plugins téléversés efface en quelques minutes tout dossier qu'il ne connaît pas, la sauvegarde comprise). Elle n'a servi qu'à revenir en arrière si l'échange avait échoué. N'en parle pas, sauf si on te le demande : alors dis exactement cela.
 - `desktop: true` : ajoute une phrase : « Claude Desktop continuera d'afficher l'ancien numéro dans son écran Plugins, c'est normal : la version qui tourne est la `<version>`. » (Desktop montre la version du téléversement, jamais celle du disque.)

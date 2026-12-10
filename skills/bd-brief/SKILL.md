@@ -1,7 +1,7 @@
 ---
 name: bd-brief
 description: Le point de départ d'une bande dessinée. Part d'une idée ou d'un document de référence (rapport, programme, thèse), en extrait l'architecture du message, pose les questions qui comptent (à qui on parle, sur quel canal, quel format, quel ton), fait choisir la distance de transposition (du didactique incarné au mythopoétique), chiffre ce que ça coûtera, et crée le projet dans l'atelier. Le plus souvent on y arrive par /new-bd, qui a déjà créé le projet. Utiliser quand la personne dit « je veux faire une BD sur... », « /bd-brief », « on part de ce rapport », ou au tout début d'un projet.
-argument-hint: "[projet] [chemin d'un document source, ou rien]"
+argument-hint: "[projet] [chemin d'un document source, ou rien] [--auto]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
 ---
 
@@ -33,7 +33,7 @@ cite-la dans le chat, dis d'où elle vient, et laisse la personne décider.
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" me
 ```
 
-En cas d'erreur, invoque `bd-connect` et reviens ici. Sans atelier, on peut
+En cas d'erreur, envoie vers `/start-hyperbd`, puis reviens ici. Sans atelier, on peut
 réfléchir mais rien produire.
 
 ## Étape 1 : d'où l'on part
@@ -77,6 +77,7 @@ toi-même et justifie chaque réponse au journal.
    |---|---|---|---|
    | Strip | 1 à 4 | une histoire courte, un tract, une campagne | quelques euros |
    | Livret | 8 à 16 | PDF, print léger | une dizaine d'euros |
+   | Album court | 24 à 32 | un récit complet, en format court | une vingtaine de dollars |
    | Album | 48 à 64 | édition, librairie | 40 à 80 euros |
    | Série | plusieurs tomes | univers au long cours | par tome |
 
@@ -99,7 +100,9 @@ toi-même et justifie chaque réponse au journal.
 
 ## Étape 3 : la distance de transposition
 
-**C'est le choix qui pilote tout l'aval.** Propose les quatre, avec un
+**C'est le choix qui pilote tout l'aval.** Les distances se posent sur
+l'établi, qui n'existe qu'avec le projet : si tu ne viens pas de `/new-bd`,
+crée d'abord le projet (le début de l'étape 4), puis reviens ici. Propose les quatre, avec un
 mini-pitch écrit POUR CE SUJET (pas une définition générale), pose-les sur
 l'établi de la vue Scénario, en un groupe nommé « Distance de transposition »
 (une carte par distance, voir `_recit`), et laisse arbitrer.
@@ -156,7 +159,9 @@ un second (`write-doc <id> --body-file brief.md`) : deux briefs, et c'est le
 plus ancien que les autres commandes liraient.
 
 Écris aussi le **format visé**, en planches : c'est le nombre que le fil du
-récit comparera au total des scènes, dans la vue Scénario.
+récit comparera au total des scènes, dans la vue Scénario. Ce sont des
+PLANCHES de l'atelier, pas des pages : une planche est une double page, elle
+vaut deux pages imprimées (un album de 24 pages vise 12 planches).
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" set-project <projet> --planches-visees <N>

@@ -37,6 +37,8 @@ node "$S" nodes <projet>          # les scènes : meta.lieu, meta.decorIds
 node "$S" costs <projet>
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 **Sans bible graphique, arrête-toi** et envoie vers `/bd-da`.
 
 Puis dresse la liste de ce qui manque :
@@ -63,18 +65,37 @@ node "$S" new-entry <projet> --kind decor --name "<Lieu>" \
 
 Un motif est un `objet` : `--kind objet`. La personne retient ou écarte dans
 l'univers, onglet Décors (ou Objets) ; reporte ses décisions comme pour les
-personnages (`set-entry` avec `{ "statut": "retenu" }` ou `"ecarte"`). Dans la
+personnages (`set-entry` avec `{ "statut": "retenu" }` ou `"ecarte"`). En
+`--auto`, n'attends pas sa réponse : c'est toi qui tranches, et tu le
+consignes au journal. Dans la
 seconde passe, relie les scènes au décor retenu (`write-node <scène>` avec
 `meta.decorIds`) : c'est ce qui le fera partir en référence.
+
+**Une variante de lieu** se déclare quand le récit montre le même lieu sous un
+autre état (le jour et la nuit, une saison, avant ou après un événement) :
+sous le lieu retenu, comme la variante d'un personnage. La variante de départ
+naît avec le lieu (« Par défaut ») : ne la redéclare pas.
+
+```bash
+node "$S" new-entry <projet> --kind decor --name "<Lieu> (<l'état>)" \
+  --parent <id du lieu> --snippet-file decor-<lieu>-<etat>.txt
+```
 
 ## Étape 2 : dessiner les retenus
 
 La qualité s'annonce et se demande à la première génération du projet (voir
 `${CLAUDE_SKILL_DIR}/../../templates/qualite.md`). Présente la liste, le
-nombre d'images et le coût estimé ; en guidé, fais-la valider.
+nombre d'images et le coût estimé ; en guidé, fais-la valider et attends le
+oui de la personne avant la première génération payante. **En `--auto`,
+`--budget` (en dollars) est OBLIGATOIRE** (sans lui, arrête-toi et
+demande-le) : pas de question à chaque image, le budget donné au lancement
+vaut accord et plafond, jamais dépassé. Un budget passé en guidé est lui aussi
+un plafond : ne le dépasse pas, même d'une image, et si l'estimation le
+dépasse, dis-le avant de commencer.
 
 - Un décor récurrent demande **au moins deux angles** (un plan large, un
-  contrechamp), dans la lumière de la DA.
+  contrechamp), dans la lumière de la DA : c'est la planche de repérage,
+  tirée de la première vue validée (le parcours est décrit plus bas).
 - Un motif : une seule image nette, **sur fond neutre** : elle servira de
   référence, pas d'illustration.
 
@@ -94,7 +115,7 @@ que l'auteur valide, **puis la planche de repérage** (plan large, contrechamp,
 détail de matière) tirée de cette vue ; pour un objet, **une seule image**
 validée, sans planche. Le prompt ne porte jamais le nom du lieu ni de l'objet.
 
-Lance les essais **sur l'élément** (`--entree`, sa variante s'il en a) avec **le
+Lance les essais **sur l'élément** (`--entree`, sa variante (tout lieu en a une dès sa naissance)) avec **le
 geste de l'étape** : leurs images arrivent dans l'écran de cette étape.
 
 ```bash

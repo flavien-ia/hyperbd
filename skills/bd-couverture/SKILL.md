@@ -1,7 +1,7 @@
 ---
 name: bd-couverture
 description: Fait la couverture et la quatrième de couverture de l'album, en pages séparées ou en couverture à plat (quatrième, dos et première d'un seul tenant) pour un album cartonné. Compose trois concepts d'affiche contrastés, les fait générer en petit dans le laboratoire, les fait juger à taille de vignette (accroche, promesse, place du titre), produit le concept retenu sur le gabarit de la couverture, la fait regarder contre les fiches, pose le titre, le dos et les mentions dans le lettrage (jamais dans l'image), puis fait de même pour la quatrième. Utiliser quand l'album a sa direction artistique et ses personnages dessinés, quand la personne dit « la couverture », « /bd-couverture », « la quatrième », « l'affiche de l'album ».
-argument-hint: "[projet] [--quatrieme-seule] [--budget 3] [--auto]"
+argument-hint: "[projet] [--quatrieme-seule] [--budget <dollars>] [--auto]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et une clé d'images configurée dans l'atelier."
 ---
 
@@ -57,14 +57,16 @@ Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
 
 Trois conditions, sinon **arrête-toi et dis laquelle manque** :
 
-1. **La bible graphique existe et le cadre est verrouillé.** Sinon : `/bd-da`.
+1. **La bible graphique existe et le style est verrouillé.** Sinon : `/bd-da`.
    Une couverture dans un autre style que l'album ment sur ce qu'il contient.
 2. **Le héros (ou les figures que la couverture montrera) a ses variantes
    dessinées et ses images de référence étoilées.** Sinon : `/bd-perso`.
    La couverture montre un visage en très grand : c'est là qu'une dérive se
    voit le plus.
-3. **Le budget.** En guidé, annonce le coût estimé et attends l'accord. **En
-   `--auto`, `--budget` est OBLIGATOIRE.**
+3. **Le budget.** En guidé, annonce le coût estimé et attends le oui de la
+   personne avant la première génération payante. **En `--auto`, `--budget`
+   (en dollars) est OBLIGATOIRE** : pas de question à chaque image, le budget
+   donné au lancement vaut accord et plafond, jamais dépassé.
 
 **La reliure** décide de la forme. Le brief la donne (`/bd-brief` la demande) :
 
@@ -86,7 +88,9 @@ en silence : dis ce qu'elle est, et demande s'il s'agit de la reprendre (on
 regénère sur la même page) ou de repartir de zéro (on la met à la corbeille,
 puis on en crée une neuve : l'atelier n'en accepte qu'une).
 
-Avec `--quatrieme-seule`, passe directement à l'étape 7.
+Avec `--quatrieme-seule`, ce pré-vol fait, passe directement à l'étape 7
+(sur une couverture à plat, la quatrième est déjà dans l'image : il ne reste
+que son texte à poser).
 
 ## Étape 1 : ce que la couverture promet
 
@@ -130,7 +134,8 @@ consignes, toujours :
 > Zone calme et unie dans le tiers supérieur, réservée au titre : rien
 > d'essentiel n'y figure. Aucun texte, aucune lettre, aucun logo.
 
-Génère chaque concept dans le laboratoire, en petit, avec les références de
+Génère chaque concept dans le laboratoire (les images d'essai de l'atelier,
+hors de toute planche), en petit, avec les références de
 la figure et les images de référence de la direction artistique (dans
 `universe`, `styles`, la DA `styleDefault`, ses images `isDefault`) :
 
@@ -404,8 +409,9 @@ node "$S" validate <varianteId>
 }
 ```
 
-   (À plat, ajoute cet encart à la liste COMPLÈTE du lettrage de la
-   couverture, avec `x` autour de 0,243 et `w` autour de 0,38.)
+   (À plat, ajoute cet encart, et les mentions s'il y en a, à la liste
+   COMPLÈTE du lettrage de la couverture, sur la quatrième : `x` autour de
+   0,243, et `w` autour de 0,38 pour l'encart.)
 
 Rends, regarde, corrige s'il le faut.
 

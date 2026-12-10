@@ -43,7 +43,7 @@ actif, écarté, ou terminé.
 
 ## Étape 2 : selon l'argument
 
-- **`--stop`** : `parcours --arreter`. Dis que le Guide de l'atelier reste
+- **`--stop`** : `parcours --arreter`. Le tuto passe à « écarté ». Dis que le Guide de l'atelier reste
   dans l'en-tête, et que `/tuto-hyperbd --activer` reprend.
 - **`--activer`** (ou le tuto n'est pas actif et la personne veut être
   guidée) : `parcours --activer`. Puis présente comme ci-dessous.
@@ -56,18 +56,19 @@ actif, écarté, ou terminé.
 2. **L'étape courante**, mise en avant : son titre, **le lieu** (« dans
    l'atelier », « dans Claude Code », « des deux côtés »), le geste à faire,
    avec le texte `claude` de l'étape dit avec tes mots, et la commande à
-   taper s'il y en a une. Si l'étape a un coût, dis-le. Si elle est bloquée
+   taper s'il y en a une. Si elle est bloquée
    (les clés), dis quoi faire d'abord.
 3. **Une phrase sur l'atelier** : ce que le Guide y montre en ce moment
    (c'est la même étape), et où cliquer.
 
-Si le tuto est **terminé** (le premier projet existe) : dis-le, félicite en une
+Si le tuto est **terminé** (les quatre étapes sont faites ; un projet créé sans
+les clés ne le termine pas, il reste l'étape des clés) : dis-le, félicite en une
 phrase, et donne la suite : `/bd-brief` dans le projet, puis l'univers, les
 personnages, le scénario, les planches ; la documentation du processus pour le
 reste.
 
-Si le tuto est **écarté** (la personne a choisi « Ne plus l'ouvrir de lui-même »
-dans l'atelier) : présente quand même l'état, sans réactiver ; propose `--activer`
+Si le tuto est **écarté** (la personne l'a arrêté avec `--stop`, ou a choisi
+« Ne plus l'ouvrir de lui-même » dans l'atelier) : présente quand même l'état, sans réactiver ; propose `--activer`
 seulement si elle le demande.
 
 ## Règles

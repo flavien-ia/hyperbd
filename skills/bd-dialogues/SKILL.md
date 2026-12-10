@@ -30,6 +30,8 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" docs <projet> --kind bible-g
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" planches <projet>
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 Trois arrêts nets :
 
 - **Pas de structure validée** : renvoie vers `/bd-scenario`.
@@ -48,7 +50,8 @@ lu dès que la première planche est rattachée à la scène.
 
 **Une scène déjà lettrée ne se redécoupe pas ici.** Si ses planches ont un
 lettrage, ses dialogues vivent désormais dans ce lettrage : une retouche de
-réplique passe par le dialogue de la scène (voir `_recit`) ou par
+réplique passe par le dialogue de la scène (devenu le texte lettré de ses
+planches, voir `_recit`) ou par
 `/bd-lettrage`, jamais par un nouveau script suivi d'une nouvelle dérivation,
 qui effacerait ce que la personne a corrigé. Redécouper une scène lettrée est
 une décision lourde : dis-le, et ne le fais que si la personne le demande.
@@ -56,7 +59,10 @@ une décision lourde : dis-le, et ne le fais que si la personne le demande.
 ## Étape 1 : le découpage
 
 Répartis la scène sur son budget de planches. Propose une grille **case par
-case**, et fais-la valider AVANT d'écrire la moindre réplique.
+case**, et fais-la valider AVANT d'écrire la moindre réplique. En `--auto`
+(c'est ainsi que `/bd-album` t'appelle quand il est en auto), ne t'arrête
+pas : c'est toi qui tranches la grille, et tu le consignes au journal de la
+scène (étape 5).
 
 Pour chaque case :
 
@@ -167,9 +173,10 @@ Quatre choses à tenir, toutes vérifiées dans l'atelier :
   le texte et l'image de référence du style. Une case qui ne la nomme pas se
   dessine sans style ; celle de `draft` ne sert qu'à la planche entière.
 - **`header` et `footer` restent vides** (les deux champs sont obligatoires,
-  mais l'atelier n'envoie plus l'en-tête d'une planche, et présente son
-  ambiance comme un champ ancien, à vider). La lumière et l'atmosphère se
-  disent dans le texte de chaque case, ou dans son `ambiance`.
+  mais l'atelier n'envoie plus l'en-tête d'une planche, et présente
+  l'ambiance de la planche, son `footer`, comme un champ ancien, à vider).
+  La lumière et l'atmosphère se disent dans le texte de chaque case, ou dans
+  l'`ambiance` de cette case, qui reste, elle, un champ vivant et facultatif.
 - **`@Nom` dans le texte d'une case** rattache un personnage ou un décor à ses
   images de référence (« @Mira », « @Augustin Crane ») : le nom doit être
   celui d'une entrée citée dans `characterIds` ou `decorIds` de la case. Sans
@@ -190,7 +197,9 @@ une fois, quand la planche sera produite (`/bd-planches`) : taper une réplique
 ailleurs créerait une seconde version du même dialogue. Après cette naissance,
 c'est le lettrage qui fait foi, et le script n'est plus relu : tant que la
 planche n'est pas produite, corrige donc ici autant qu'il le faut, c'est
-gratuit.
+gratuit. Entre le découpage et la naissance du lettrage, la vérité est le
+script des cases : c'est là qu'une réplique se corrige, et le dialogue de la
+scène ne se retouche pas (voir `_recit`).
 
 Une réplique porte le texte exact qui sera lettré, rien d'autre : pas de
 marque, pas de note entre crochets, pas d'indication de ton collée au texte.

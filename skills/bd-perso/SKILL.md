@@ -41,6 +41,8 @@ node "$S" nodes <projet>          # s'il y a déjà des scènes : leur casting (
 node "$S" costs <projet>
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 - **S'il n'y a pas de bible**, envoie vers `/bd-bible` : un casting sans monde
   n'a pas de forces à incarner.
 - **S'il n'y a pas de bible graphique**, tu peux écrire le casting, mais pas le
@@ -86,6 +88,9 @@ que le scénario lira ; elle vit dans l'univers, sur la page du personnage
 9. **Son parler** : une manière à lui, et un exemple de réplique.
 10. **Ce qu'il devient** ensuite, s'il y a une suite.
 
+Un personnage secondaire reçoit une fiche courte (qui il est, son rôle dans le
+récit, son apparence), pas la fiche en dix points.
+
 ## Étape 3 : la vérification anti-ressemblance
 
 Pour chaque personnage principal, cherche activement à qui il ressemble dans
@@ -118,7 +123,9 @@ Puis dis à la personne où regarder : l'univers, onglet Personnages
 (`app.studio-entremondes.fr/univers/<univers>?onglet=character`), où ses
 propositions l'attendent, et demande-lui de trancher : en te répondant, ou
 d'un clic (Retenir, Écarter). Une proposition ne sert nulle part tant qu'elle
-n'est pas retenue (ni dans les castings, ni à la génération).
+n'est pas retenue (ni dans les castings, ni à la génération). En `--auto`,
+n'attends pas sa réponse : c'est toi qui tranches, avec le panel de juges, et
+tu le consignes au journal.
 
 **Reporte ses décisions** (voir `_recit`, « Le récit suit la conversation ») :
 
@@ -130,10 +137,12 @@ node "$S" set-entry <projet> <entryId> --file ecarter.json   # { "statut": "ecar
 Ce qu'elle corrige dans une fiche se réécrit là (`set-entry` avec `fiche`).
 
 **Les variantes** (un costume, un âge, une blessure : c'est ce qu'on caste sur
-une planche, pas le personnage en général) se déclarent une fois le
-personnage retenu, sous son conteneur. Avant le scénario, ne déclare que la
-variante principale de chacun ; les autres naîtront quand une scène en aura
-besoin.
+une planche, pas le personnage en général). La variante principale naît avec
+le personnage : l'atelier la crée d'office (« Par défaut »), `new-entry` rend
+son identifiant (`defaultVariantId`) et `universe` la liste sous le
+personnage. Ne la redéclare pas. Seules les variantes en plus (un autre
+costume, un autre âge) se déclarent, une fois le personnage retenu, sous son
+conteneur, quand une scène en a besoin.
 
 ```bash
 node "$S" new-entry <projet> --kind character --name "<Nom> (<la variante>)" \
@@ -144,7 +153,9 @@ node "$S" new-entry <projet> --kind character --name "<Nom> (<la variante>)" \
 
 Fais juger par `incarnation` (des gens ou des porte-voix ?) et `coherence`
 (les fiches se contredisent-elles, contredisent-elles la bible ?). Les juges
-lisent les fiches par `entry`. Boucle jusqu'à PASS, trois passes au maximum.
+lisent les fiches par `entry`. Boucle jusqu'à PASS, trois passes au maximum ;
+au-delà, livre la meilleure version avec le verdict honnête et ce qui bloque
+(c'est la boucle de `_juge`).
 
 ## Étape 6 : dessiner ce qui a été retenu
 
@@ -156,7 +167,13 @@ personnages principaux ; après, les variantes que les scènes castent
 Présente la liste avant de commencer, avec le nombre d'images et le coût
 estimé (voir `${CLAUDE_SKILL_DIR}/../../templates/qualite.md` : la qualité
 s'annonce et se demande à la première génération du projet). En guidé, fais-la
-valider : c'est là qu'on coupe, pas après.
+valider et attends le oui de la personne avant la première génération
+payante : c'est là qu'on coupe, pas après. **En `--auto`, `--budget` (en
+dollars) est OBLIGATOIRE** dès qu'on dessine (sans lui, arrête-toi et
+demande-le) : pas de question à chaque image, le budget donné au lancement
+vaut accord et plafond, jamais dépassé. Un budget passé en guidé est lui aussi
+un plafond : ne le dépasse pas, même d'une image, et si l'estimation le
+dépasse, dis-le avant de commencer.
 
 Par variante, **deux étapes**, comme dans l'atelier :
 
@@ -180,11 +197,9 @@ node "$S" prompt-element <projet> <variante> --geste en-pied      # la première
 node "$S" prompt-element <projet> <variante> --geste references   # la planche, une fois la première validée
 ```
 
-L'atelier suit le même parcours que l'auteur : **d'abord la première image**
-(en pied, en hauteur), que l'auteur valide, **puis la planche** (character
-sheet : le visage en plan poitrine, puis en pied de face, de trois quarts, de
-profil et de dos), tirée de l'image validée. Une planche lancée avant qu'une
-première image soit validée n'a pas de référence à suivre : ne la lance pas.
+L'atelier suit ces deux étapes dans cet ordre, comme l'auteur. Une planche
+lancée avant qu'une première image soit validée n'a pas de référence à
+suivre : ne la lance pas.
 Le prompt ne porte jamais le nom du personnage (le modèle l'écrirait dans
 l'image) : la description et l'image jointe suffisent.
 

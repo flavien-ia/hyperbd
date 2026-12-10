@@ -20,7 +20,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" me
 ```
 
-En cas d'erreur, dis simplement que l'atelier n'est pas encore relié et invoque `bd-connect`. Ne poursuis pas sans lien.
+En cas d'erreur, dis simplement que l'atelier n'est pas encore relié et envoie vers `/start-hyperbd`. Ne poursuis pas sans lien.
 
 ## Étape 1 : de quel projet parle-t-on ?
 
@@ -28,6 +28,7 @@ En cas d'erreur, dis simplement que l'atelier n'est pas encore relié et invoque
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" projects
 ```
 
+- Aucun projet : dis-le, nomme `/new-bd`, qui en crée un, et arrête-toi là.
 - Un seul projet : c'est celui-là, ne demande rien.
 - Plusieurs, et un argument est fourni : prends celui dont le nom d'adresse ou le titre correspond.
 - Plusieurs, sans argument : demande lequel, en les listant par titre.
@@ -46,7 +47,8 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" nodes <projet>       # des s
 et nomme **l'étape suivante**, une seule : pas de brief, `/bd-brief` ; pas
 de bible, de direction artistique, de personnages ou de lieux, `/bd-univers`
 (il reprend à l'étape qui manque) ; pas de scène validée, `/bd-scenario` ;
-des scènes validées sans planche, `/bd-planche-test` puis `/bd-album`.
+des scènes validées sans planche, `/bd-planche-test` tant qu'aucune planche
+test n'est validée, ensuite `/bd-album` (qui exige cette planche test).
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" planches <projet>
@@ -106,8 +108,7 @@ Donne, dans cet ordre :
 1. **Une phrase d'état** : « 62 planches, 41 finies, 12 en cours de lettrage, 9 à dessiner. »
 2. **Ce qui a coûté** : le total, et la part encore en cours s'il y en a une (une génération en cours n'est qu'une estimation, dis-le).
 3. **Les prochaines planches à traiter** : les 3 à 5 premières dans l'ordre de l'album qui ne sont pas finies, avec ce qui leur manque.
-4. **S'il y a des retours de relecteurs non traités**, signale-le : c'est du travail en attente que les chiffres ne montrent pas.
-5. **Les planches refusées ou arrêtées**, avec leur raison en clair et ce qu'il faut faire (voir « Les refus » plus haut). Une planche refusée par le filtre ne se compte pas « à dessiner » comme les autres : elle demande une reformulation, et le dire évite de la relancer telle quelle.
+4. **Les planches refusées ou arrêtées**, avec leur raison en clair et ce qu'il faut faire (voir « Les refus » plus haut). Une planche refusée par le filtre ne se compte pas « à dessiner » comme les autres : elle demande une reformulation, et le dire évite de la relancer telle quelle.
 
 Reste factuel et court. Si l'album est terminé, dis-le franchement et propose la suite : les numéros de page, figer une version, agrandir les images, sortir le master (`/bd-album` les enchaîne).
 

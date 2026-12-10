@@ -6,7 +6,7 @@
 // déborde, une scène sans budget, une carte sans un seul rappel.
 //
 // Usage :
-//   node bd-lint.mjs --projet <slug>          contrôle la Toile d'un projet
+//   node bd-lint.mjs --projet <slug>          contrôle la vue Scénario d'un projet
 //   node bd-lint.mjs --fichier <chemin>       contrôle un texte
 //
 //   --largeur-mm <n>   largeur d'une page imprimée (défaut : 210, le A4 de
@@ -29,8 +29,11 @@ const lire = (nom) => {
     : null;
 };
 
-/** Deux lignes de synopsis : au-delà, c'est de la mise en scène. */
-const SYNOPSIS_MAX = 240;
+/**
+ * Deux lignes de synopsis : au-delà, c'est de la mise en scène. La limite est
+ * celle des skills (1000 caractères, décision du 10/12/2026).
+ */
+const SYNOPSIS_MAX = 1000;
 /** Une question ouverte depuis plus longtemps mérite qu'on la relance. */
 const QUESTION_JOURS = 7;
 /**
@@ -212,7 +215,7 @@ function adresseAtelier(url, autreHote) {
 
 async function appel(chemin) {
   const f = join(homedir(), ".hyperbd", "acces.json");
-  if (!existsSync(f)) throw new Error("Aucun accès enregistré (`/bd-connect`).");
+  if (!existsSync(f)) throw new Error("Aucun accès enregistré (`/start-hyperbd`).");
   const { url, token, autreHote } = JSON.parse(readFileSync(f, "utf8"));
   const r = await fetch(`${adresseAtelier(url, autreHote === true)}/api/v1${chemin}`, {
     headers: { authorization: `Bearer ${token}` },
@@ -400,12 +403,6 @@ async function controlerDialogue(projet) {
     }
   }
 
-  // Une ligne de style (l'ambiance de la planche) : on ne la réclame jamais
-  // dans l'absolu. Un projet peut très bien s'en passer. Mais si LES AUTRES
-  // planches en ont une, celle qui n'en a pas partira ailleurs en couleur.
-  const avecAmbiance = planches.filter((p) => (p.footer ?? "").trim()).length;
-  const majoriteEnA = avecAmbiance > planches.length / 2;
-
   for (const p of planches) {
     const cases = p.cases ?? [];
     const description = cases
@@ -464,15 +461,6 @@ async function controlerDialogue(projet) {
         "aucune valeur de plan dans le découpage",
         `planche « ${p.title || p.slug || p.id} »`,
         "dire les cadrages (plan large, gros plan…) : sans eux le modèle choisit, et il choisit le plan moyen de face",
-      );
-    }
-
-    if (majoriteEnA && !(p.footer ?? "").trim()) {
-      signaler(
-        "avertissement",
-        "planche sans ligne d'ambiance alors que l'album en a partout",
-        `planche « ${p.title || p.slug || p.id} »`,
-        "reprendre la ligne d'ambiance des voisines, ou assumer la rupture",
       );
     }
   }

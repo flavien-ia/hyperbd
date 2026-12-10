@@ -34,6 +34,8 @@ node "$S" journal <projet>           # les décisions déjà prises
 node "$S" sources <projet>           # s'il y a des sources
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 `nodes` rend le récit sans les corps. Le texte d'une scène se lit par
 `node <scène>` : une fois la scène découpée, son `dialogue` est **le texte
 lettré sur ses planches**, celui qu'on imprime, assemblé avec une ligne
@@ -59,7 +61,8 @@ Chaque lot reçoit : sa matière, **plus** les bibles et le journal en entier
 ## Étape 3 : lancer les agents
 
 Un subagent par lot, **tous dans un seul message** pour qu'ils travaillent en
-parallèle. Chacun cherche les six mêmes choses :
+parallèle. Chacun cherche les mêmes choses, cinq toujours et une sixième si
+le projet a des sources :
 
 ### `dates et âges`
 Les durées annoncées s'additionnent-elles ? Un personnage a-t-il l'âge qu'il
@@ -164,7 +167,7 @@ bloque, sans emballage.
 - **Un audit qui ne trouve rien est suspect.** Dis-le : soit l'album est
   vraiment propre, soit le découpage était trop grossier.
 - **La gravité n'est pas la fréquence.** Une seule date fausse peut casser un
-  acte ; vingt variations d'orthographe agacent sans rien casser.
+  chapitre ; vingt variations d'orthographe agacent sans rien casser.
 - **Ne réécris pas en auditant.** Un audit signale et corrige des faits ; il ne
   refait pas le style. Si une scène est mal écrite, c'est un autre travail.
 - **Les propositions d'un agent qui contredisent le journal perdent.** Le

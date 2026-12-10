@@ -1,8 +1,8 @@
 ---
 name: bd-connect
-description: Relie Claude Code à l'atelier du Studio Entremondes (app.studio-entremondes.fr) pour qu'il puisse y travailler : enregistre un jeton d'API, vérifie l'accès, et fait le point sur les clés (OpenAI pour générer, Cloudflare R2 pour stocker, Topaz pour agrandir, Bria pour le fond perdu de l'impression). Utiliser quand la personne dit « connecte-toi à l'atelier », « /bd-connect », « relie mon compte », ou quand une autre skill HyperBD constate qu'aucun accès n'est enregistré.
+description: Relie Claude Code à l'atelier du Studio Entremondes (app.studio-entremondes.fr) pour qu'il puisse y travailler : enregistre un jeton d'accès, vérifie l'accès, et fait le point sur les clés (OpenAI pour générer, Cloudflare R2 pour stocker, Topaz pour agrandir, Bria pour le fond perdu de l'impression). Utiliser quand la personne dit « connecte-toi à l'atelier », « /bd-connect », « relie mon compte », ou veut refaire son jeton d'accès.
 argument-hint: "[--url <adresse de l'atelier>]"
-compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
+compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un compte sur l'atelier."
 ---
 
 # Relier l'atelier

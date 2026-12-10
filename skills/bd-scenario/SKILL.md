@@ -35,6 +35,8 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" project <projet>      # plan
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" journal <projet> --limite 20
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 Sans casting retenu dans l'univers, arrête-toi et envoie vers `/bd-univers` (ou
 `/bd-perso`) : un récit s'écrit pour des gens. Les fiches des personnages se
 lisent par `entry <projet> <id>`.
@@ -87,7 +89,7 @@ Ces champs ont un nom, et c'est sous ce nom que l'atelier, le contrôle
       "type": "scene",
       "title": "<ce qui s'y passe>",
       "meta": {
-        "synopsis": "<deux lignes, 400 signes au plus>",
+        "synopsis": "<deux lignes, 1000 signes au plus>",
         "lieu": "<où>",
         "dateDiegetique": "Novembre 2028",
         "dateSort": "2028-11",
@@ -114,9 +116,9 @@ Ces champs ont un nom, et c'est sous ce nom que l'atelier, le contrôle
 - `intrigues` nomme les fils du récit qui traversent la scène (l'intrigue
   principale, l'arc d'un personnage) : c'est facultatif, et cela donne à la
   personne une lecture du récit par fil.
-- `budgetPlanches` compte des PLANCHES de l'atelier. Si l'album est en doubles
-  pages, une planche vaut deux pages imprimées : dis-le quand tu annonces le
-  total, pour que « 24 planches » ne soit pas lu comme 24 pages.
+- `budgetPlanches` compte des PLANCHES de l'atelier. Une planche est toujours
+  une double page : elle vaut deux pages imprimées. Dis-le quand tu annonces
+  le total, pour que « 24 planches » ne soit pas lu comme 24 pages.
 
 **Le budget se pose scène par scène et se somme.** Le total doit tomber sur le
 format visé (`planchesVisees` du projet, réglé au brief) : l'en-tête du fil
@@ -196,8 +198,8 @@ corrige, puis fais une passe de `coherence` sur l'ensemble.
 personnages, la promesse faite au lecteur, et ce que l'album fera de son sujet.
 
 C'est le document qu'on soumet. En guidé, demande la validation : c'est le
-jalon qui engage la suite (la direction artistique coûte de l'argent, le
-scénario non). En `--auto`, écris-le et signale qu'il attend une lecture.
+jalon qui engage la suite (la planche test et les planches coûtent de
+l'argent, le scénario non). En `--auto`, écris-le et signale qu'il attend une lecture.
 
 **La validation s'inscrit dans le fil.** Dès que la personne valide le pitch
 (ou, en `--auto`, dès que l'audit est passé), passe chaque chapitre et chaque
@@ -224,8 +226,9 @@ Un récit invente en route : un personnage secondaire qui revient, un lieu où
 trois scènes se passent. Avant de rendre la main, fais le relevé :
 
 - chaque personnage casté dans une scène (`meta.castingIds`) est-il **retenu**
-  dans l'univers, avec sa fiche (`aFiche`) et des références (des images sur
-  la variante qui servira) ? Et chaque personnage NOMMÉ dans un synopsis ou
+  dans l'univers, avec sa fiche (`aFiche` ; pour un personnage secondaire, la
+  fiche courte suffit) et des références (des images sur la variante qui
+  servira) ? Et chaque personnage NOMMÉ dans un synopsis ou
   un dialogue d'esquisse, sans être casté ?
 - chaque lieu qui revient dans **deux scènes ou plus** (`meta.lieu`,
   `meta.decorIds`) a-t-il son décor dans l'univers, avec des références ?

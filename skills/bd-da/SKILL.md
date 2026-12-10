@@ -1,7 +1,7 @@
 ---
 name: bd-da
 description: Pose la direction artistique de l'univers avec l'atelier. Part d'un profil de la galerie (ligne claire, roman graphique, gouache…) ou la construit avec la personne (des pistes taillées pour l'univers, ou ses consignes et ses images), génère les pistes sur une même image clé, les fait juger sur leur robustesse sur soixante planches, laisse la personne essayer le style et garder ses images de référence, puis verrouille le texte du style, le style des cases, la police et la bible graphique. Deuxième étape de la phase univers (que /bd-univers enchaîne), après la bible et avant les personnages. Utiliser quand la personne dit « la direction artistique », « à quoi ça ressemble », « /bd-da », « le style de l'album ».
-argument-hint: "[projet] [--auto] [--budget 5]"
+argument-hint: "[projet] [--auto] [--budget <dollars>]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
 ---
 
@@ -41,9 +41,10 @@ node "$S" universe <projet>      # un style déjà posé ? (un univers fourni, u
 node "$S" me                     # les clés en place ?
 ```
 
-Si aucun accès n'est enregistré, envoie vers `/bd-connect` et arrête-toi.
-Si les clés d'image ne sont pas configurées, dis-le : rien ne pourra être
-généré, et cette étape n'a pas de version « à blanc » utile.
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+Si les clés d'image ne sont pas configurées, dis-le et arrête-toi : rien ne
+pourra être généré, et cette étape n'a pas de version « à blanc » utile
+(`/start-hyperbd` fait le tour des clés).
 
 Si une bible graphique existe déjà, ne la refais pas en silence : montre ce
 qu'elle dit et demande s'il s'agit de la revoir ou de repartir de zéro.
@@ -65,7 +66,8 @@ n'y a donc pas encore de scène validée. Deux cas :
   (décrites par leur rôle, pas encore par un visage arrêté), son lieu, sa
   lumière, un plan large et un visage. Écris-la en un paragraphe, fais-la
   valider en guidé, consigne-la au journal (c'est elle que la planche test
-  rappellera plus tard) et range-la dans la direction artistique, où
+  rappellera plus tard) et, dès que tu tiens l'entrée de la direction
+  artistique (étape 2, qui la trouve ou la crée), range-la dedans, où
   l'atelier la relit comme image clé :
   `set-entry <projet> <id de la DA> --file cle.json` avec `{"fiche": "<l'image clé>"}`.
 
@@ -111,12 +113,19 @@ Puis propose à la personne **deux chemins**, et laisse-la choisir :
      partent comme inspirations, l'esprit et pas la copie. Tu en tires tes
      pistes, et tu ne nommes jamais un auteur à imiter.
 
+En `--auto`, n'attends pas son choix : prends le second chemin et propose
+tes pistes. C'est entre elles que le juge tranchera à l'étape 4.
+
 ## Étape 3 : générer les pistes (si tu en proposes)
 
 **C'est souvent la première génération du projet : la qualité s'annonce
 maintenant** (`${CLAUDE_SKILL_DIR}/../../templates/qualite.md`) : les pistes en
-brouillon, deux images chacune ; dis le coût, et en guidé attends le feu vert.
-Si un budget est passé, ne le dépasse pas, même d'une image.
+brouillon, deux images chacune. En guidé, dis le coût estimé et attends le oui
+de la personne avant la première génération payante. **En `--auto`, `--budget`
+(en dollars) est OBLIGATOIRE** (sans lui, arrête-toi et demande-le) : pas de
+question à chaque image, le budget donné au lancement vaut accord et plafond,
+jamais dépassé. Un budget passé en guidé est lui aussi un plafond : ne le
+dépasse pas, même d'une image.
 
 Chaque piste se génère **sur l'entrée de la direction artistique**, sur
 l'image clé de l'étape 1, et son prompt suit **exactement** ce format, que
@@ -252,16 +261,20 @@ node "$S" new-doc <projet> --kind bible-graphique --title "Bible graphique" \
    `node "$S" police <projet> --set <id>` (`--essai` d'abord si des planches
    sont déjà lettrées : le bilan dit les bulles qui changeraient de forme).
    Un tome neuf hérite de la police du tome précédent de l'univers.
+   En `--auto`, garde la police héritée ou celle par défaut : ne la change
+   pas de toi-même, et consigne-le au journal.
 
-6. **Les pistes perdantes** écartées avec leur raison, au journal et sur
-   l'établi s'il y en a : leur carte passe en `ecartee` ; la carte de la
-   piste gagnante quitte l'établi (elle vit désormais dans la bible
-   graphique). Les images non gardées des pistes seront purgées après trente
+6. **Les pistes perdantes** écartées avec leur raison, au journal, et là où
+   elles sont : dans la galerie du point de départ (`ecarter <imageId>` sur
+   leurs images). Sur l'établi seulement si une image d'essai y avait été
+   posée : sa carte passe alors en `ecartee`, et la carte de la piste
+   gagnante quitte l'établi (elle vit désormais dans la bible graphique). Les images non gardées des pistes seront purgées après trente
    jours ; celles que la personne a gardées vivent dans la direction
    artistique.
 
 ```bash
-node "$S" etabli-set <carte> --statut ecartee
+node "$S" ecarter <imageId>                      # dans la galerie
+node "$S" etabli-set <carte> --statut ecartee    # sur l'établi, s'il y en avait
 node "$S" drop-etabli <carte de la piste retenue>
 ```
 

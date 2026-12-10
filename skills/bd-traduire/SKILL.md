@@ -44,12 +44,15 @@ node "$S" locales <projet>
 node "$S" planches <projet>
 ```
 
+- **Aucun accès enregistré** : envoie vers `/start-hyperbd` et arrête-toi.
 - **Pas de bible de voix** : arrête-toi et renvoie vers `/bd-voix`. Traduire
   sans elle, c'est donner la même bouche à tous les personnages dans la
   langue cible.
 - **La langue** (`--vers`) est un code court : `en`, `de`, `es`, `pt-br`.
   Sans argument, demande-la.
-- **Les planches** : celles dont le lettrage source est **validé**
+- **Les planches** : le scope est tout l'album, ou seulement les planches que
+  `--planches` désigne par leur id. Dans ce scope, se traduisent celles dont
+  le lettrage source est **validé**
   (`lettrageValidated`, « Textes validés » dans l'atelier). Une planche dont
   les textes ne sont pas validés ne se traduit pas encore : sa source va
   bouger, et la traduction serait en retard avant d'exister. Dis combien de
@@ -88,7 +91,10 @@ node "$S" lettrage <plancheId> --locale <code>  # la copie à traduire
 2. **Traduis les textes des bulles**, et RIEN d'autre : les identifiants,
    les positions, les tailles, les couleurs, les queues restent ceux de la
    source. Un texte libre (titre, onomatopée), un encart, un cartouche se
-   traduisent aussi ; un QR code, jamais (son texte est un lien).
+   traduisent aussi ; un QR code, jamais (son texte est un lien). La
+   couverture et la quatrième sont des planches comme les autres : leur
+   lettrage (le titre, le texte de quatrième, les mentions) reçoit sa copie
+   et se traduit de la même façon.
 
    Trois règles de métier :
 

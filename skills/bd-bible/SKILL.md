@@ -40,8 +40,10 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" universe-prompt <projet>
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" etabli <projet>
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 **Sur un univers déjà fourni** (HELO, ou la copie d'un univers ouvert), le
-monde existe : le prompt d'univers et ses entrées `text` le disent. Ne refais
+monde existe : son prompt d'univers le dit. Ne refais
 pas la prémisse : écris seulement la bible de CE tome (ce qui s'y joue, ce
 qu'il ajoute au monde), et passe à la suite.
 
@@ -76,9 +78,10 @@ En guidé, la personne tranche. En `--auto`, le panel tranche et tu consignes.
 
 ## Étape 2 : la bible
 
-Section par section. Ce qui appartient au MONDE va dans la bibliothèque de
-l'univers (il resservira pour une suite ou un autre medium) ; ce qui appartient
-à CE tome va dans un document de projet.
+Section par section. Ce qui appartient au MONDE (il resservira pour une suite
+ou un autre medium) entre dans l'univers par son prompt d'univers, que tu
+écris à l'étape 4 (`universe-prompt <projet> --file`) ; la bible, avec ce qui
+appartient à CE tome, s'écrit dans un document de projet.
 
 1. **Le cadre** : quand, où, dans quelle société. Assez pour situer, pas plus :
    une bible n'est pas un atlas.
@@ -113,7 +116,9 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" write-doc <id> --body-file b
 ## Étape 3 : la relecture
 
 Fais juger la bible par `coherence` (elle se contredit ?) et `originalite`
-(elle ressemble à quoi ?). Boucle jusqu'à PASS, trois passes au maximum.
+(elle ressemble à quoi ?). Boucle jusqu'à PASS, trois passes au maximum ;
+au-delà, livre la meilleure version avec le verdict honnête et ce qui bloque
+(c'est la boucle de `_juge`).
 
 ## Étape 4 : livrer
 

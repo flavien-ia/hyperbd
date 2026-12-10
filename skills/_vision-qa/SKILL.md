@@ -81,7 +81,7 @@ Un subagent (Agent, type general-purpose), avec cette mission et rien d'autre :
 > X, variante Y », « décor Z », « image de référence de la DA »>.
 > PLANCHE PRÉCÉDENTE (continuité) : <chemin, ou « aucune »>.
 > SCRIPT DEMANDÉ : <le script de la planche, ou la description de l'essai>.
-> TYPE : <planche | personnage | décor | motif | piste DA>.
+> TYPE : <planche | personnage | décor | motif | piste DA | album>.
 > Rends ton évaluation EXACTEMENT au format défini dans ta grille.
 
 Ne recopie jamais la grille dans le prompt : le juge la lit lui-même, avec un
@@ -115,7 +115,7 @@ l'image (`retouch <variante> --case <id> --consigne "<le delta>"`, voir
 - **Trois itérations au maximum par image.** Au-delà, on livre la meilleure
   obtenue avec le verdict honnête et ce qui bloque. Une quatrième itération ne
   produit pas mieux : elle produit une image tiède et une facture.
-- **Affiche le coût cumulé à chaque tour**, en euros ou en dollars réels
+- **Affiche le coût cumulé à chaque tour**, en dollars réels
   (`node "$S" costs <projet>`). Personne ne doit découvrir la dépense à la fin.
 - Si un budget est passé (`--budget`), **arrête net** en l'atteignant, même au
   milieu d'une boucle, et dis-le. Un plafond qu'on dépasse « juste un peu »

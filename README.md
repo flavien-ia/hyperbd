@@ -41,7 +41,7 @@ l'album exporté. Ce qui fonctionne aujourd'hui :
 | `/bd-album` | le pilote : toutes les scènes dans l'ordre (dialogues, planches, lettrage), puis la relecture, la couverture et le point final, sous un budget global, avec trois signatures et la reprise ; enfin, sur accord, les numéros de page, une version figée et le master d'impression |
 | `/bd-audit` | l'album passé au crible par lots parallèles, à tout moment |
 | `/tuto-hyperbd` | le mode tuto, en miroir du Guide de l'atelier : les quatre étapes d'accueil (le harnais, les clés, le premier univers, le premier projet), l'étape courante, le geste des deux côtés |
-| `/update-hyperbd` | met le plugin à jour quand il a été téléversé dans Claude Desktop : vérifie, télécharge, contrôle l'empreinte, remplace |
+| `/update-hyperbd` | met le plugin à jour quand il a été téléversé dans Claude Desktop : vérifie, télécharge, contrôle la signature puis l'empreinte, remplace |
 
 Le détail de chaque temps est dans la documentation de l'atelier :
 <https://app.studio-entremondes.fr/documentation/hyperbd/processus>.
@@ -97,8 +97,8 @@ jeton d'accès, le tour des clés), et `/new-bd` commence un album.
 ## Mise à jour
 
 - Plugin téléversé dans Claude Desktop : `/update-hyperbd` vérifie s'il existe
-  une version plus récente, la télécharge, contrôle son empreinte et la met en
-  place.
+  une version plus récente, la télécharge, vérifie d'abord sa signature, puis
+  son empreinte, et la met en place.
 - Plugin installé par la ligne de commande : `/plugin marketplace update hyperbd`.
 
 ## Ce qu'il faut avoir

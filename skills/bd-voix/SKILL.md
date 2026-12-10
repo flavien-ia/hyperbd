@@ -28,6 +28,8 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" universe <projet>
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" nodes <projet>
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 **Sans casting, arrête-toi** : renvoie vers `/bd-perso`. Une voix se pose
 sur quelqu'un, pas sur un rôle.
 
@@ -36,7 +38,7 @@ compléter plutôt que de la refaire.
 
 ## Étape 1 : les registres
 
-Un registre par personnage qui parle plus de deux fois dans l'album. Les
+Un registre par personnage qui joue dans plus de deux scènes. Les
 autres n'ont pas besoin d'une fiche : ils ont besoin de ne pas parler comme les
 protagonistes.
 
@@ -152,8 +154,10 @@ Propose des valeurs par défaut, ajuste-les au projet, fais valider :
 - **les noms en apostrophe** : par défaut on ne s'appelle pas par son prénom en
   conversation. Le lettrage dit déjà qui parle.
 
-Puis les **quatre réflexes de découpage** à surveiller, hérités de la bible
-graphique : la scène qui finit sur une case muette, l'émotion en gros plan de
+Puis ce que le découpage hérite de la bible graphique (le gabarit, la place
+du lettrage, l'effet de mise en page signature : on le rappelle, on ne le
+redécide pas), et les **quatre réflexes de découpage** à surveiller : la
+scène qui finit sur une case muette, l'émotion en gros plan de
 visage, la double page coupée en deux moitiés symétriques, la silhouette de dos
 en clôture. Chacun est bon une fois et devient un tic à la troisième
 récurrence : chaque emploi devra être un choix.

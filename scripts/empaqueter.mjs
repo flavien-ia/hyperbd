@@ -23,7 +23,9 @@ import { fileURLToPath } from "node:url";
 
 const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DOSSIER_ARCHIVE = "hyperbd";
-const EXCLUS = new Set([".gitignore"]);
+// La fiche de publication est celle de l'auteur (où vont les archives, ce qui se fait après chaque
+// publication) : elle vit dans le dépôt, jamais dans ce que les personnes installent.
+const EXCLUS = new Set([".gitignore", ".harnessignore", "PUBLICATION.md"]);
 
 const args = process.argv.slice(2);
 function arg(nom) {

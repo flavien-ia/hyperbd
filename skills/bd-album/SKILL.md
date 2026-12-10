@@ -53,6 +53,8 @@ node "$S" costs <projet>
 node "$S" journal <projet> --limite 30
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 **Rien ne se lit d'un fichier local.** L'état de l'album, c'est : pour chaque
 scène validée (`type` scène, `status` valide, dans l'ordre du récit), ses
 planches (celles dont `sceneId` est la scène), et pour chaque planche son
@@ -65,12 +67,16 @@ pas finie.
 Le pré-vol, sinon arrêt net avec la raison :
 
 1. **Une planche test validée** existe (une planche avec image validée et
-   lettrage validé, hors scènes ou dans la scène étalon). Sinon :
+   lettrage validé, dans la scène que `/bd-planche-test` a retenue, la scène
+   étalon ou une autre ; hors scènes sur un album plus ancien). Sinon :
    `/bd-planche-test`.
 2. **La bible de voix** et **la bible graphique** existent. Sinon `/bd-voix`,
    `/bd-da`.
-3. **Le budget**, en dollars. `--auto` et `--full-auto` l'exigent ; en guidé,
-   demande-le : un album sans plafond est un défaut, pas une liberté.
+3. **Le budget**, en dollars. `--auto` et `--full-auto` l'exigent : pas de
+   question à chaque image, le budget donné au lancement vaut accord et
+   plafond, jamais dépassé. En guidé, demande-le (un album sans plafond est
+   un défaut, pas une liberté), puis annonce l'estimation du plan et attends
+   le oui de la personne avant la première génération payante (étape 1).
 4. **Les clés** : `me` dit si OpenAI et R2 sont là. Sans elles, rien ne se
    dessine.
 
@@ -94,8 +100,9 @@ Compose, sans rien dépenser :
   multiplié par 1,5 pour les reprises) ;
 - **l'ordre** : le récit, toujours. Produire dans l'ordre est ce qui permet
   de juger la continuité contre la planche précédente validée.
-- avec `--depuis <scène>` : le plan commence à cette scène, les précédentes
-  sont considérées acquises (dis-le).
+- avec `--depuis <scène>` (son nom ou son id, comme le `--scene` de
+  `/bd-dialogues`) : le plan commence à cette scène, les précédentes sont
+  considérées acquises (dis-le).
 
 Si l'estimation dépasse le budget, dis-le maintenant et propose : réduire
 le scope (des scènes), baisser la qualité, ou relever le budget. **On ne
@@ -169,8 +176,9 @@ Toutes les scènes faites, avant la couverture :
    lots (dates, noms, mécaniques, arcs, rappels, sources).
 2. **La relecture d'ensemble** : fais rendre les pages lettrées de l'album,
    dans l'ordre, allégées (`rendu <plancheId> --out ... --largeur 900`), et
-   fais-les regarder par le juge `vision` avec, en références, la planche de
-   style et les fiches des personnages principaux, `TYPE : album`, en lui
+   fais-les regarder par le juge `vision` avec, en références, les images de
+   référence de la direction artistique et les fiches des personnages
+   principaux, `TYPE : album`, en lui
    demandant UNE chose : **la dérive**. Un personnage a-t-il changé de visage
    entre le chapitre 1 et le chapitre 4 ? La palette a-t-elle glissé ? Un
    album se produit planche par planche, et c'est le seul moment où quelqu'un
@@ -216,7 +224,8 @@ Une dernière entrée de journal.
 
 Ce qui reste à faire entre un album produit et un album imprimé. En guidé et
 en `--auto`, propose chaque geste et fais-le sur accord ; en `--full-auto`,
-fais les deux premiers et chiffre les autres, sans rien dépenser de plus.
+fais les deux premiers et l'assemblage, qui ne coûtent rien, et chiffre les
+autres, sans rien dépenser de plus.
 
 1. **Les numéros de page.** Un réglage d'album, pas un travail de lettrage :
    l'atelier les calcule d'après la place de chaque planche. Beaucoup

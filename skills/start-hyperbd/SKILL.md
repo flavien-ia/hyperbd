@@ -1,7 +1,7 @@
 ---
 name: start-hyperbd
 description: Prépare tout, une seule fois, pour travailler avec HyperBD : installe Node.js s'il manque, avec l'accord de la personne (winget sur Windows, Homebrew sur macOS), relie Claude Code à l'atelier avec un jeton d'accès, puis fait le tour des clés d'API (OpenAI et Cloudflare R2, indispensables ; Topaz et Bria, pour l'impression) en expliquant pour chacune à quoi elle sert, ce qu'elle coûte et comment l'obtenir. Utiliser quand la personne dit « /start-hyperbd », « installe HyperBD », « prépare tout », « on commence », ou juste après avoir installé le plugin.
-compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js si nécessaire, rien d'autre."
+compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js si nécessaire et, avec l'accord de la personne, l'installateur du système quand il manque (winget sur Windows, Homebrew sur macOS), rien d'autre."
 ---
 
 # Démarrer : la machine, l'atelier, les clés
@@ -11,7 +11,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js s
 - Détecte la langue de la personne et réponds TOUJOURS dans cette langue (par défaut : français). Cela vaut pour tout : questions, avancement, confirmations, résumés, erreurs.
 - En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle un langage simple et concret. N'expose jamais de nom de script (`*.mjs`), de chemin interne ni de jargon : décris ce que tu fais en clair.
-- Montre l'avancement sous forme d'une courte liste à cocher : la machine, l'atelier, les clés, le premier album.
+- Montre l'avancement sous forme d'une courte liste à cocher : la machine, l'atelier, les clés, le tour du propriétaire.
 - **Un seul secret se colle dans la conversation : le jeton d'accès de l'étape 2.** Les clés d'API (OpenAI, Cloudflare, Topaz, Bria) se collent dans **Mon compte**, sur l'atelier, et nulle part ailleurs. Ne demande jamais la valeur d'une clé, n'écris jamais « colle-la ici » à propos d'une clé, et n'essaie jamais d'en saisir une.
 
 La personne vient d'installer le plugin. À la fin de cette skill, sa machine sait parler à l'atelier, son compte a ce qu'il faut pour dessiner, et elle sait quoi taper pour commencer un album.
@@ -108,6 +108,8 @@ FIN
 
 Le jeton passe par l'entrée standard, jamais en argument de la commande. Il est vérifié avant d'être enregistré, dans le dossier personnel de la personne. En cas de refus, le plus souvent le jeton a été tronqué à la copie : propose de recommencer.
 
+Vérifie aussi **les droits du jeton** (`token.scopes` dans la réponse) : il en faut trois pour tout le métier, `read` (lire l'atelier), `write` (écrire les textes, le scénario, le lettrage, lancer les exports) et `generate` (dessiner, retoucher, agrandir une image). Un jeton créé sans `generate` suffit pour écrire un scénario, pas pour produire : dis-le tout de suite, et propose d'en créer un avec les trois droits plutôt que de le découvrir au premier dessin.
+
 ## Étape 3 : les clés, une par une, dans Mon compte
 
 La réponse de l'atelier dit quelles clés sont en place. L'atelier ne dépense jamais rien à la place de la personne : chaque clé est la sienne, sur son propre compte, et c'est elle qui paie ce qu'elle génère.
@@ -128,7 +130,7 @@ Le mode d'emploi détaillé est aussi écrit dans chaque carte, une fois ouverte
 ### OpenAI (indispensable pour dessiner)
 
 - **À quoi ça sert** : générer les images des planches, des personnages, des décors (GPT Image).
-- **Ce que ça coûte** : facturé à l'image, sur son compte OpenAI. Quelques centimes par image en qualité de travail, quelques dizaines de centimes en haute qualité. Une double page aboutie demande de 6 à 20 générations ; un strip revient à quelques euros, un album de 24 pages à une vingtaine d'euros, un album de 48 à 64 pages à 40 à 80 euros. Le harnais annonce un devis avant toute dépense.
+- **Ce que ça coûte** : facturé à l'image, sur son compte OpenAI. Quelques centimes par image en qualité de travail, quelques dizaines de centimes en haute qualité. Une double page aboutie demande de 6 à 20 générations ; un strip revient à quelques euros, un album de 24 pages à une vingtaine de dollars, un album de 48 à 64 pages à 40 à 80 euros. Le harnais annonce un devis avant toute dépense.
 - **Comment l'obtenir** : un compte sur platform.openai.com avec un moyen de paiement (sans crédit, l'API refuse) ; page **API keys**, « Create new secret key », un nom parlant ; copier la clé tout de suite (elle commence par `sk-` et ne sera plus affichée).
 
 ### Cloudflare R2 (indispensable pour ranger les images)
@@ -166,7 +168,7 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" projects
 
 Présente les projets sous forme de courte liste (titre, nombre de planches), ou dis qu'il n'y en a pas encore.
 
-Termine par `🎉 PRÊT`.
+Annonce `🎉 PRÊT`, puis passe à l'étape 5.
 
 ## Étape 5 : l'accompagnement
 

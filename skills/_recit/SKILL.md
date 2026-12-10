@@ -99,7 +99,7 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" etabli-add <projet> --file <
   prémisses, angles imposés »). Pas de carte « d'annonce » à part.
 - La **première ligne** d'une idée est son titre : c'est ce qui deviendra le
   titre de la scène si elle passe dans le fil. Le reste est son synopsis
-  (400 caractères gardés), puis ses notes.
+  (1000 caractères gardés), puis ses notes.
 - Une carte que tu poses porte ta marque et un bouton Écarter. Sur l’établi,
   on ne « retient » pas une carte : la garder, c’est la ranger dans le fil.
   Une carte écartée disparaît de la vue (« Écartées » la montre).
@@ -170,7 +170,7 @@ réplique ajoutée sous un intertitre fait naître sa bulle au bord droit de
 cette planche, une réplique retirée emporte la sienne. Une planche qui gagne
 une bulle perd sa validation.
 
-Trois règles en découlent :
+Quatre règles en découlent :
 
 - **Garde les intertitres intacts**, un par planche, dans l'ordre : l'atelier
   refuse un dialogue qui n'a pas autant de lignes « ## Planche : » que la
@@ -178,8 +178,12 @@ Trois règles en découlent :
 - **Une planche verrouillée ne se réécrit pas.** Si ton dialogue change le
   texte d'une planche verrouillée, l'atelier refuse l'écriture entière.
   Demande à la personne d'ouvrir le cadenas. Ne cherche pas à contourner.
-- **C'est ICI qu'une réplique se corrige une fois la scène découpée**, et
-  plus dans le script des cases (voir `/bd-lettrage`).
+- **Entre le découpage et la naissance du lettrage** (la planche n'est pas
+  encore produite), la vérité est le script des cases : c'est là qu'une
+  réplique se corrige (voir `/bd-dialogues`), et le dialogue de la scène ne
+  se retouche pas.
+- **Une fois le lettrage né, c'est ICI qu'une réplique se corrige**, et plus
+  dans le script des cases (voir `/bd-lettrage`).
 
 Dans la vue, un clic sur un personnage ou un décor de la palette met ses
 scènes en lumière dans le fil : c'est ainsi que la personne vérifie qui

@@ -51,7 +51,7 @@
 //   validate <variante> [--case ID]        retenir une variante (relancer ne défait rien)
 //   unvalidate <variante> [--case ID]      retirer la validation
 //   upscale <variante> [--scale 2|4]       agrandir (Topaz)
-//   lettrage <planche>                     lire le lettrage
+//   lettrage <planche> [--locale xx]       lire le lettrage (d'une langue, avec --locale)
 //   derive-lettrage <planche> [--positional] [--remplacer] [--rederiver]
 //                  (une fois : ensuite le lettrage fait foi, et un lettrage
 //                   retouché depuis ne se re-dérive qu'avec --rederiver)
@@ -71,7 +71,9 @@
 //   locales <projet>                       les langues, et où elles en sont
 //   add-locale <projet> --locale xx        ouvre une langue : copie la source de chaque planche
 //   drop-locale <projet> --locale xx       retire une langue de tout l'album (la source reste)
-//   repliques <projet> [--scene <id>]      les répliques du script, case par case
+//   repliques <projet> [--scene <id>] [--planche <id>] [--scripts]
+//                                          les répliques du script, case par case
+//                                          (--scripts ajoute le découpage : en-tête, ambiance, script des cases)
 //   shares <projet>                        les liens de lecture
 //   share-locale <lienId> [--locale xx]    la langue qu'un lien sert
 //   versions <projet>                      les versions figées de l'album
@@ -239,7 +241,7 @@ const FICHIER_ACCES = join(homedir(), ".hyperbd", "acces.json");
 function lireAcces() {
   if (!existsSync(FICHIER_ACCES)) {
     throw new Error(
-      "Aucun accès enregistré. Lancer `/bd-connect` pour relier un compte de l'atelier.",
+      "Aucun accès enregistré. Lancer `/start-hyperbd` pour relier un compte de l'atelier.",
     );
   }
   return JSON.parse(readFileSync(FICHIER_ACCES, "utf8"));

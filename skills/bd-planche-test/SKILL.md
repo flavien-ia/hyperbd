@@ -29,6 +29,8 @@ node "$S" nodes <projet>
 node "$S" costs <projet>
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 - **Sans bible graphique**, envoie vers `/bd-da`.
 - **Sans scène validée**, envoie vers `/bd-scenario` : il faut une vraie scène.
 - **La scène** : celle que `--scene` désigne, sinon la scène étalon de la DA
@@ -37,7 +39,8 @@ node "$S" costs <projet>
   dialogue).
 - **Les références** : pour chaque personnage casté dans la scène
   (`meta.castingIds`) et chaque décor (`meta.decorIds`), la variante a-t-elle
-  ses images étoilées et son texte de rappel ? **Ne pars pas s'il en manque** :
+  ses images étoilées et son texte de rappel (sa description en quelques
+  mots précis, écrite par `/bd-perso` ou `/bd-decors`) ? **Ne pars pas s'il en manque** :
   dis ce qui manque et renvoie vers `/bd-perso` ou `/bd-decors`.
 
 ## Étape 1 : la planche
@@ -49,6 +52,9 @@ node "$S" costs <projet>
 3. Caste les variantes, case par case.
 4. Génère comme en production, **des cases à la planche** : chaque case
    seule, retiens-les, puis la planche entière, qui part de ses cases.
+   En guidé, annonce l'estimation et attends le oui de la personne avant la
+   première génération payante. En `--auto`, annonce-la et continue : pas de
+   `--budget` ici, il n'y a qu'une planche.
 
 ```bash
 node "$S" create-planche <projet> --title "<titre de la scène>"
@@ -61,7 +67,9 @@ node "$S" generate <plancheId> --mode planche --quality high --wait
 La qualité est celle que la personne a retenue : elle s'annonce et se demande
 à la première génération du projet, puis se consigne au journal (voir
 `${CLAUDE_SKILL_DIR}/../../templates/qualite.md`). Par défaut : les cases en
-moyenne, la planche entière en haute définition. Ne donne aucune taille :
+moyenne, la planche entière en haute définition. En `--auto`, pas de
+question : applique l'entrée du journal s'il y en a une, sinon ces réglages
+par défaut, et dis-le. Ne donne aucune taille :
 l'atelier connaît la double page, et chaque case sort au ratio de son
 emplacement.
 
@@ -79,8 +87,9 @@ node "$S" set-lettrage <plancheId> --valider   # 3. une fois les bulles à leur 
 ```
 
 Entre 2 et 3, les bulles se posent comme le dit `/bd-lettrage` (rendu avec
-repères, contrôle, juge). En `--auto`, valide si le regard a rendu VALIDER,
-et dis-le.
+repères, contrôle, juge). En guidé, arrête-toi avant de valider le lettrage :
+montre la planche lettrée et attends le oui de la personne. En `--auto`,
+valide si le regard a rendu VALIDER, et dis-le.
 
 Si la planche test échoue, ce n'est pas un échec de l'étape : c'est
 exactement ce à quoi elle sert. Dis ce qui a cassé, et où : la DA, une

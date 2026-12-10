@@ -43,6 +43,7 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" universe <projet>
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" journal <projet> --limite 20
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
 Sans brief, invoque d'abord `bd-brief`.
 
 Ce que tu en tires, étape par étape :
@@ -77,9 +78,24 @@ l'auteur :
 
 Entre deux étapes, coche la liste et dis en une phrase ce qui vient d'être
 posé et ce qui vient. En `--auto`, tu enchaînes sans attendre, le panel de
-juges tranche à la place de l'auteur, et tout va au journal. Le `--budget`
-se partage entre les étapes qui génèrent des images (la DA, les personnages,
-les lieux) : annonce le partage avant la première génération.
+juges tranche à la place de l'auteur, et tout va au journal.
+
+**Une dépense est toujours annoncée et validée par la personne.** En guidé,
+chaque étape qui génère des images annonce son estimation et attend le oui
+avant la première génération payante. En `--auto`, il n'y a pas de question à
+chaque image : `--budget` (en dollars) est OBLIGATOIRE, il vaut accord et
+plafond, jamais dépassé.
+
+Le `--budget`, en guidé comme en `--auto`, se partage entre les étapes qui
+génèrent des images (la DA, les personnages, les lieux), sans pourcentages
+fixes : estime chaque étape d'après ce que la bible demande (les essais de la
+direction artistique, le nombre de personnages et de lieux à dessiner), avec
+les ordres de grandeur de `${CLAUDE_SKILL_DIR}/../../templates/qualite.md`,
+annonce ce partage avant la première génération, et tiens-t'y. Chaque part
+est un plafond : la skill qui la reçoit ne la dépasse pas, même d'une image.
+Quand une part est épuisée : en guidé, arrête-toi, dis ce qui manque et
+demande ; en `--auto`, arrête cette étape, consigne-le au journal et passe à
+la suivante. Ne prends jamais sur la part d'une autre étape sans le dire.
 
 ## Livrer
 

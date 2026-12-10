@@ -1,7 +1,7 @@
 ---
 name: bd-planches
 description: Le gros œuvre : produit les planches d'une scène en images, une par une. Vérifie que tout est prêt avant de dépenser (bible graphique, variantes castées, scripts, budget), génère, fait regarder chaque planche par un juge multimodal avec les références sous les yeux, itère ou régénère selon son verdict, valide et dérive le lettrage. Affiche le coût à chaque pas. Utiliser après les dialogues, quand la personne dit « produis les planches », « dessine la scène », « /bd-planches ».
-argument-hint: "[projet] [--scene <id>] [--planches id,id] [--budget 5] [--auto]"
+argument-hint: "[projet] [--scene <id>] [--planches id,id] [--budget <dollars>] [--auto]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et une clé d'images configurée dans l'atelier."
 ---
 
@@ -14,8 +14,9 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js
 - Parle un langage simple et concret. N'expose jamais de nom de script ni de jargon technique.
 - Montre l'avancement sous forme d'une courte liste à cocher, et **le coût cumulé à chaque planche**.
 
-C'est la seule skill qui dépense vraiment. Tout ce qui précède est du texte et
-ne coûte rien ; ici, chaque tour se paie. La discipline n'est donc pas une
+C'est la skill qui dépense à chaque pas. L'écriture (le brief, le scénario, les
+dialogues) est du texte et ne coûte rien ; ici, comme pour les images de
+l'univers, la planche test et la couverture, chaque tour se paie. La discipline n'est donc pas une
 précaution, c'est le cœur du métier : une planche mal préparée coûte le même
 prix qu'une bonne, et se découvre après.
 
@@ -31,6 +32,8 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" planches <projet>
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" costs <projet>
 ```
 
+Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
+
 1. **La bible graphique existe et le style est verrouillé.** Sinon : `/bd-da`.
    Dessiner avant d'avoir arrêté le style, c'est produire des images à jeter.
 2. **Les variantes sont castées et ont leurs images de référence étoilées.**
@@ -40,9 +43,12 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" costs <projet>
 3. **Les scripts modulaires et le gabarit sont posés** : cases, répliques,
    et l'emplacement de chaque case sur la double page. Sinon :
    `/bd-dialogues`.
-4. **Le budget.** En guidé, annonce le coût estimé du scope et attends l'accord.
-   **En `--auto`, `--budget` est OBLIGATOIRE** : une boucle qui dépense sans
-   plafond est un défaut, pas une commodité.
+4. **Le budget.** En guidé, annonce le coût estimé du scope et attends le oui
+   de la personne avant la première génération payante.
+   **En `--auto`, `--budget` (en dollars) est OBLIGATOIRE** : pas de question
+   à chaque image, le budget donné au lancement vaut accord et plafond, jamais
+   dépassé. Une boucle qui dépense sans plafond est un défaut, pas une
+   commodité.
 
 Annonce ensuite, en clair : le nombre de planches du scope, le coût estimé, le
 coût déjà dépensé sur le projet.
@@ -56,6 +62,11 @@ tout moment (en te le demandant, ou dans l'atelier), demande si ça lui
 convient, et consigne sa réponse. Si l'entrée existe, applique-la.
 
 ## Étape 1 : planche par planche, dans l'ordre du récit
+
+Le scope : les planches de la scène (`--scene`), ou seulement celles que
+`--planches` désigne par leur id (c'est ainsi que `/bd-album` fait reprendre
+une planche après la relecture). Sans `--scene` ni `--planches`, demande à la
+personne, en proposant la première scène non produite.
 
 Pour chaque planche du scope, dans l'ordre où on la lira :
 
@@ -146,6 +157,9 @@ Trois pièges appris à la production, qui coûtent cher si on les ignore :
 
 ### 3. Trancher, selon le verdict
 
+Le juge rend trois verdicts (VALIDER, ITÉRER, REGÉNÉRER) ; RETOUCHER est la
+façon de répondre à un ITÉRER dont le delta ne concerne qu'une case.
+
 - **VALIDER** : retiens la variante.
   ```bash
   node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" validate <varianteId>
@@ -176,6 +190,8 @@ Trois pièges appris à la production, qui coûtent cher si on les ignore :
   que recommencer, et donne moins bien.
 
 ### 4. Faire naître le lettrage, une fois
+
+Une fois l'image de la planche validée :
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" derive-lettrage <plancheId>
