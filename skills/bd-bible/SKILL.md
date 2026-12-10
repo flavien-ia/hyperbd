@@ -30,20 +30,21 @@ cite-la dans le chat, dis d'où elle vient, et laisse la personne décider.
 ## Étape 0 : reprendre le fil
 
 Lis le brief, l'architecture du message s'il y en a une, une bible déjà
-commencée, le prompt d'univers, et l'établi (les conventions de travail sont
-dans `_recit`).
+commencée, le prompt d'univers et les textes de l'univers, et l'établi (les
+conventions de travail sont dans `_recit`).
 
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" docs <projet> --kind brief
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" docs <projet> --kind bible
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" universe-prompt <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" universe <projet>          # ses textes (champ `textes`)
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" etabli <projet>
 ```
 
 Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
 
 **Sur un univers déjà fourni** (HELO, ou la copie d'un univers ouvert), le
-monde existe : son prompt d'univers le dit. Ne refais
+monde existe : son prompt d'univers et ses textes le disent. Ne refais
 pas la prémisse : écris seulement la bible de CE tome (ce qui s'y joue, ce
 qu'il ajoute au monde), et passe à la suite.
 
@@ -79,9 +80,10 @@ En guidé, la personne tranche. En `--auto`, le panel tranche et tu consignes.
 ## Étape 2 : la bible
 
 Section par section. Ce qui appartient au MONDE (il resservira pour une suite
-ou un autre medium) entre dans l'univers par son prompt d'univers, que tu
-écris à l'étape 4 (`universe-prompt <projet> --file`) ; la bible, avec ce qui
-appartient à CE tome, s'écrit dans un document de projet.
+ou un autre medium) va dans l'univers : le prompt d'univers pour ce que chaque
+génération doit redire (étape 4), un texte de l'univers pour un document du
+monde qu'on relit (onglet Textes) ; la bible, avec ce qui appartient à CE
+tome, s'écrit dans un document de projet.
 
 1. **Le cadre** : quand, où, dans quelle société. Assez pour situer, pas plus :
    une bible n'est pas un atlas.
@@ -111,6 +113,12 @@ fichier : créée une fois, puis réécrite à chaque avancée.
 ```bash
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-doc <projet> --kind bible --title "Bible" --body-file bible.md
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" write-doc <id> --body-file bible.md
+```
+
+Un texte de l'univers s'écrit ainsi (le fichier donné est son contenu) :
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" new-entry <projet> --kind text --name "<titre du texte>" --snippet-file monde.md
 ```
 
 ## Étape 3 : la relecture

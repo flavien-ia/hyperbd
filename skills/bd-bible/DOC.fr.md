@@ -14,7 +14,7 @@ Si ton projet s'appuie sur un univers déjà fourni (HELO, ou la copie d'un univ
 
 Claude montre l'avancement sous la forme d'une courte liste à cocher.
 
-1. **Le point de départ** : Claude relit le brief, l'architecture du message s'il y en a une, une bible déjà commencée, le prompt d'univers et l'établi.
+1. **Le point de départ** : Claude relit le brief, l'architecture du message s'il y en a une, une bible déjà commencée, le prompt d'univers, les textes de l'univers et l'établi.
 2. **Les pistes de prémisse** : Claude n'en reste jamais à la première idée, qui est aussi la plus commune. Il écrit 3 à 5 pistes, chacune sous un angle différent, choisi selon ton sujet et la distance de transposition retenue. Chaque piste tient en un paragraphe : la prémisse, ce qu'elle permet de raconter, ce qu'elle coûte. Elles sont posées sur l'établi, en un groupe nommé « Prémisses, angles imposés », une carte par piste : tu les vois côte à côte dans la vue Scénario.
 3. **Le jugement** : des relecteurs jugent les pistes sur leur originalité et leur incarnation, et sur leur fidélité si ton projet a une source.
 4. **Le choix** : c'est toi qui tranches. La prémisse retenue est la meilleure piste, renforcée par ce que les autres avaient de meilleur. Les pistes écartées sont marquées comme écartées sur l'établi et leur raison est notée au journal : une piste abandonnée pour ce tome devient souvent la graine du suivant. La piste retenue entre dans la bible et sa carte quitte l'établi.
@@ -25,7 +25,7 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher.
    - Les conventions verrouillées : comment on nomme les choses, la typographie du projet, ce qu'on n'écrit jamais. Elles se décident maintenant, pour ne pas avoir à reprendre des planches plus tard.
    - Les graines : ce qu'on installe sans l'exploiter, pour plus tard, dans une section à part.
 
-   Ce qui appartient au monde (il resservira pour une suite ou un autre medium) entre dans l'univers par son prompt d'univers, écrit à l'étape 7. La bible, avec ce qui appartient à ce tome, s'écrit dans un document du projet.
+   Ce qui appartient au monde (il resservira pour une suite ou un autre medium) va dans l'univers : le prompt d'univers pour ce que chaque génération doit redire (étape 7), un texte de l'univers pour un document du monde qu'on relit (onglet « Textes »). La bible, avec ce qui appartient à ce tome, s'écrit dans un document du projet.
 6. **La relecture** : la bible est jugée sur sa cohérence (se contredit-elle ?) et sur son originalité (à quoi ressemble-t-elle ?), puis corrigée, en trois passes au maximum. Au-delà, Claude te livre la meilleure version, avec le verdict honnête et ce qui bloque.
 7. **Le prompt d'univers** : Claude écrit en quelques lignes ce qui part avec chaque génération d'image (l'époque, le ton, ce qu'on ne montre jamais).
 8. **Le récapitulatif** : la prémisse retenue et pourquoi, les trois ou quatre mécaniques qui structurent le monde, les forces en présence. Claude te dit où lire la bible (le Dossier de l'atelier) et annonce la suite : la direction artistique, avec `/bd-da`.
@@ -38,6 +38,7 @@ Tu peux nommer le projet en lançant la commande. Avec l'option `--auto`, tu ne 
 
 - La bible du monde, lisible dans le Dossier de l'atelier
 - Le prompt d'univers
+- Les textes du monde, s'il y en a, dans l'onglet « Textes » de l'univers
 - Les pistes de prémisse écartées, gardées sur l'établi avec leur raison notée au journal
 
 Ce qui n'est pas fait :

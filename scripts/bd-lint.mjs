@@ -31,7 +31,7 @@ const lire = (nom) => {
 
 /**
  * Deux lignes de synopsis : au-delà, c'est de la mise en scène. La limite est
- * celle des skills (1000 caractères, décision du 10/12/2026).
+ * celle que l'atelier applique lui-même (1000 caractères).
  */
 const SYNOPSIS_MAX = 1000;
 /** Une question ouverte depuis plus longtemps mérite qu'on la relance. */
