@@ -251,10 +251,12 @@ node "$S" style-cases <projet> --set "<le style des cases>"
    `${CLAUDE_SKILL_DIR}/../../templates/bible-graphique-squelette.md` :
    le cadre, le style des cases, les codes couleur par fil, les motifs, les négatifs,
    la police, et **ce qui a été écarté avec sa raison**. La grammaire de mise
-   en page et le traitement des récitatifs ne se décident pas ici : garde
-   leurs sections et écris-y « à trancher ». Le découpage (`/bd-dialogues`)
-   arrêtera la première, le lettrage (`/bd-lettrage`) le second, et chacun
-   l'écrira dans la bible à ce moment-là.
+   en page, le traitement des récitatifs et celui des cris et des
+   onomatopées ne se décident pas ici : garde leurs sections et écris-y
+   « à trancher ». La planche test (`/bd-planche-test`) les arrêtera la
+   première ; sinon le découpage (`/bd-dialogues`) pour la mise en page, le
+   lettrage (`/bd-lettrage`) pour les deux traitements. Chacun l'écrira dans
+   la bible à ce moment-là.
 
 ```bash
 node "$S" new-doc <projet> --kind bible-graphique --title "Bible graphique" \
@@ -263,8 +265,9 @@ node "$S" new-doc <projet> --kind bible-graphique --title "Bible graphique" \
 
    Si une bible graphique existe déjà (on la revoit), réécris-la plutôt que
    d'en créer une seconde : `write-doc <id> --body-file bible-graphique.md`.
-   Si elle porte déjà sa grammaire de mise en page ou son traitement des
-   récitatifs, garde-les tels quels : on ne redécide pas.
+   Si elle porte déjà sa grammaire de mise en page, son traitement des
+   récitatifs ou celui des cris et des onomatopées, garde-les tels quels :
+   on ne redécide pas.
 
 4. **Les images de référence** sont celles que la personne a gardées à
    « Essayer et garder » (étoilées, trois au plus). **Relis chacune contre les

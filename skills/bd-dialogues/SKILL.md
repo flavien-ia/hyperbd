@@ -106,11 +106,12 @@ et ce que chaque famille graphique en faisait.
 **La mise en page s'arrête ici, et s'écrit dans la bible graphique.** Relis sa
 section « Grammaire de mise en page » :
 
-- **Elle est déjà remplie** (un album commencé, une scène déjà découpée) :
-  elle fait foi, on ne redécide pas.
+- **Elle est déjà remplie** (la planche test l'a arrêtée, une scène est déjà
+  découpée, ou l'album est commencé) : elle fait foi, on ne redécide pas.
 - **Elle dit « à trancher »** : arrête-la avec la personne avant de poser la
   grille de cette scène (les cases par planche, ce qui autorise une pleine
-  page, les seuils de variété, la place réservée au lettrage). En `--auto`,
+  page, les seuils de variété, la place réservée au lettrage, l'effet de
+  mise en page signature). En `--auto`,
   c'est toi qui l'arrêtes. Puis écris-la dans la bible graphique : relis le
   document entier, remplis cette section sans toucher au reste, réécris-le,
   et consigne-le au journal.

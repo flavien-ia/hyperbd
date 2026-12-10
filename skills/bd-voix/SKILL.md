@@ -162,7 +162,7 @@ Propose des valeurs par défaut, ajuste-les au projet, fais valider :
 Puis ce que le découpage hérite de la bible graphique (le gabarit, la place
 du lettrage, l'effet de mise en page signature : on le rappelle, on ne le
 redécide pas ; si sa grammaire de mise en page est encore « à trancher »,
-écris-le tel quel, c'est le découpage, `/bd-dialogues`, qui l'arrêtera), et
+écris-le tel quel : la planche test ou le découpage l'arrêtera), et
 les **quatre réflexes de découpage** à surveiller : la scène qui finit sur
 une case muette, l'émotion en gros plan de
 visage, la double page coupée en deux moitiés symétriques, la silhouette de dos

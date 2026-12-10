@@ -50,6 +50,25 @@ Si aucun accès n'est enregistré, envoie vers `/start-hyperbd` et arrête-toi.
 
 ## Étape 1 : la planche
 
+**C'est ici que la mise en page s'arrête pour la première fois.** La planche
+test prouve que tout tient sur une vraie scène : un choix de mise en page s'y
+voit en image, au moment où le changer coûte le moins. Relis la section
+« Grammaire de mise en page » de la bible graphique :
+
+- **Elle est déjà remplie** : elle fait foi, on ne redécide pas.
+- **Elle dit « à trancher »** : arrête-la avec la personne avant de composer
+  le gabarit (les cases par planche, ce qui autorise une pleine page, les
+  seuils de variété, la place réservée au lettrage, l'effet de mise en page
+  signature ; `${CLAUDE_SKILL_DIR}/../../templates/choix-album.md`
+  dit ce qui s'y joue). En `--auto`, c'est toi qui l'arrêtes. Puis écris-la
+  dans la bible graphique : relis le document entier, remplis cette section
+  sans toucher au reste, réécris-le, et consigne-le au journal.
+
+```bash
+node "$S" doc <id>                               # la bible graphique, son texte entier
+node "$S" write-doc <id> --body-file bible-graphique.md
+```
+
 1. Crée une planche réelle dans le projet, rattachée à la scène.
 2. Écris son **gabarit de double page** (voir `/bd-dialogues` : la place et
    la taille de chaque case, ses personnages, son décor) et un **court
@@ -92,13 +111,18 @@ node "$S" set-lettrage <plancheId> --valider   # 3. une fois les bulles à leur 
 ```
 
 Entre 2 et 3, les bulles se posent comme le dit `/bd-lettrage` (rendu avec
-repères, contrôle, juge). En guidé, arrête-toi avant de valider le lettrage :
+repères, contrôle, juge). Avant de les poser, arrête de même ce que la bible
+graphique dit encore « à trancher » pour le lettrage : le traitement des
+récitatifs et des cartouches, et celui des cris et des onomatopées. Écris-les
+dans la bible graphique, du même geste, et consigne-le au journal. En guidé, arrête-toi avant de valider le lettrage :
 montre la planche lettrée et attends le oui de la personne. En `--auto`,
 valide si le regard a rendu VALIDER, et dis-le.
 
 Si la planche test échoue, ce n'est pas un échec de l'étape : c'est
 exactement ce à quoi elle sert. Dis ce qui a cassé, et où : la DA, une
-variante, le script, ou le pipeline.
+variante, le script, la mise en page, ou le pipeline. Si l'essai montre
+qu'un choix de mise en page ou de lettrage ne marche pas, il se corrige ici,
+dans la bible graphique, avant l'album.
 
 ## Étape 2 : le bilan
 

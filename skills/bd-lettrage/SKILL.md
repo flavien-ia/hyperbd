@@ -172,13 +172,17 @@ l'`id` et tous les champs de chaque bulle, ne change que `x`, `y`, `w` et
 direction artistique (boîtes franches, intégrés au décor, absents ; leur
 couleur, leur position) :
 `${CLAUDE_SKILL_DIR}/../../templates/choix-album.md` dit ce qui s'y joue.
-Relis la ligne « Traitement des récitatifs » de la bible graphique :
+**Celui des cris et des onomatopées aussi**, au même moment : le texte ne se
+dessine jamais dans l'image, c'est le lettrage qui le pose, donc une
+onomatopée est du lettrage. Relis les lignes « Traitement des récitatifs » et
+« Traitement des cris et des onomatopées » de la bible graphique :
 
-- **Elle est déjà remplie** : elle fait foi, on ne redécide pas.
-- **Elle dit « à trancher »** : arrête-le avec la personne avant de poser le
-  premier (en `--auto`, c'est toi qui l'arrêtes). Puis écris-le dans la bible
-  graphique : relis le document entier, remplis cette ligne sans toucher au
-  reste, réécris-le, et consigne-le au journal.
+- **Elles sont déjà remplies** (la planche test les a arrêtées, ou un album
+  commencé) : elles font foi, on ne redécide pas.
+- **Elles disent « à trancher »** : arrête-les ensemble avec la personne
+  avant de poser le premier (en `--auto`, c'est toi qui les arrêtes). Puis
+  écris-les dans la bible graphique : relis le document entier, remplis ces
+  lignes sans toucher au reste, réécris-le, et consigne-le au journal.
 
 ```bash
 node "$S" docs <projet> --kind bible-graphique   # son id

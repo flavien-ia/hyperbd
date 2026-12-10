@@ -275,7 +275,11 @@ node "$S" validate <varianteId>     # relancé, il reste validé ; lis `validee`
 
 Le titre est un **texte libre** du lettrage : il se pose sur l'image, dans la
 police de l'album, et se change sans rien regénérer. Lis d'abord ce que la
-bible graphique dit de la police et de la place réservée au texte.
+bible graphique dit de la police. La place du titre est un choix de
+couverture, composée comme une affiche : si la bible graphique a arrêté la
+place réservée au lettrage, respecte-la ; si elle est encore « à trancher »,
+réserve toi-même la place du titre, et n'écris rien dans sa section de mise
+en page.
 
 Écris le lettrage de la page, puis valide-le :
 

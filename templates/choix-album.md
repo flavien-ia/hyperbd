@@ -6,21 +6,24 @@
 > posent plus tard, chacun à l'étape où il sert. La lecture, elle, se fait de
 > gauche à droite : ce n'est pas un choix.
 >
-> Lu par `/bd-dialogues` (la mise en page, l'unité de production) et par
+> Lu par `/bd-planche-test` (la mise en page, la première fois), par
+> `/bd-dialogues` (la mise en page, l'unité de production) et par
 > `/bd-lettrage` (les cartouches).
 
 ## Les trois choix
 
 | Choix | La question | Ce qui se joue | Où il se pose |
 |---|---|---|---|
-| **Mise en page** | Gaufrier régulier, cases libres, pleine page, débordements ? | La grammaire du rythme : elle dit la vitesse de lecture. | Au découpage (`/bd-dialogues`), qui l'arrête et l'écrit dans la bible graphique (« Grammaire de mise en page »). Elle se tient aux planches. |
-| **Cartouches** | Boîtes franches, intégrées au décor, absentes ? | Ils portent la voix narrative : leur traitement dit qui parle. | Au lettrage (`/bd-lettrage`), qui l'arrête et l'écrit dans la bible graphique (« Traitement des récitatifs »). |
+| **Mise en page** | Gaufrier régulier, cases libres, pleine page, débordements ? | La grammaire du rythme : elle dit la vitesse de lecture. | À la planche test (`/bd-planche-test`), sinon au découpage (`/bd-dialogues`) : le premier des deux l'arrête et l'écrit dans la bible graphique (« Grammaire de mise en page »). Elle se tient aux planches. |
+| **Cartouches** | Boîtes franches, intégrées au décor, absentes ? | Ils portent la voix narrative : leur traitement dit qui parle. | Au lettrage de la planche test, sinon au lettrage (`/bd-lettrage`) : le premier des deux l'arrête et l'écrit dans la bible graphique (« Traitement des récitatifs »). |
 | **Unité de production** | La planche, la case, la double page ? | Ce que le modèle fabrique d'un coup. Décide de la cohérence possible. | Au découpage (`/bd-dialogues`), et elle se tient aux planches (`/bd-planches`). |
 
 La mise en page et le traitement des cartouches ne se décident plus à la
 direction artistique : `/bd-da` laisse leurs sections de la bible graphique
-« à trancher », et le découpage, puis le lettrage, les remplissent au moment où
-ils les arrêtent. Pour un album dont la bible graphique les porte déjà, ce
+« à trancher », et la planche test, sinon le découpage puis le lettrage, les
+remplissent au moment où ils les arrêtent. Le traitement des cris et des
+onomatopées s'arrête au même moment que celui des cartouches ; il ne vit que
+dans la bible graphique, les profils n'en disaient rien. Pour un album dont la bible graphique les porte déjà, ce
 qu'elle a arrêté fait foi : on le rappelle, on ne le redécide pas.
 
 ## L'unité de production, aujourd'hui

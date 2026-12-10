@@ -100,8 +100,9 @@ et le noter évite qu'on en invente un plus tard.]
 ## Grammaire de mise en page
 
 > Cette section ne se décide pas à la direction artistique : `/bd-da` y écrit
-> « à trancher ». C'est le découpage (`/bd-dialogues`) qui arrête la mise en
-> page, à la première scène découpée, et qui la remplit ici. Une fois
+> « à trancher ». C'est la planche test (`/bd-planche-test`) qui arrête la
+> mise en page pour la première fois, et qui la remplit ici ; sinon le
+> découpage (`/bd-dialogues`), à la première scène découpée. Une fois
 > remplie, elle fait foi : on ne la redécide pas.
 
 - **Cases par planche** : [fourchette, et la valeur courante]
@@ -113,6 +114,9 @@ et le noter évite qu'on en invente un plus tard.]
 - **Place réservée au lettrage** : [où les bulles vont vivre, pour que la
   génération leur laisse de la place. Un visage couvert par une bulle est une
   planche à refaire.]
+- **Effet de mise en page signature** : [l'effet qui donne à l'album son air,
+  planche après planche : une case qui déborde, un fond perdu, une bande
+  muette, un cadre brisé.]
 
 ---
 
@@ -121,10 +125,13 @@ et le noter évite qu'on en invente un plus tard.]
 - **Police retenue** : [son nom dans le catalogue, ou celle qui a été importée]
 - **Pourquoi elle** : [ce qu'elle fait à la voix des personnages]
 - **Traitement des récitatifs** : [boîtes, couleur, position. « À trancher »
-  à la direction artistique : c'est le lettrage (`/bd-lettrage`) qui
-  l'arrête et le remplit ici. Une fois rempli, il fait foi.]
-- **Traitement des cris et des onomatopées** : [une autre police ? intégrés au
-  dessin ?]
+  à la direction artistique : c'est la planche test (`/bd-planche-test`),
+  sinon le lettrage (`/bd-lettrage`), qui l'arrête et le remplit ici. Une
+  fois rempli, il fait foi.]
+- **Traitement des cris et des onomatopées** : [une autre police ? Le texte ne
+  se dessine jamais dans l'image : c'est le lettrage qui le pose. « À
+  trancher » à la direction artistique, et arrêté au même moment que les
+  récitatifs. Une fois rempli, il fait foi.]
 
 ---
 
