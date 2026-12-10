@@ -19,9 +19,9 @@ Beforehand, the workshop must be linked to Claude Code, which `/start-hyperbd` d
 ## How it works
 
 1. **Does the workshop answer?** Claude checks that it has access to your workshop. If not, it tells you to type `/start-hyperbd` and stops.
-2. **Reading the path**: Claude reads in the workshop, for each of the four steps, whether it is done, what is still missing, and which one is the current step. It also reads whether the tutorial is active, set aside or finished. Nothing is counted by Claude: a step is done when the workshop's data says so.
+2. **Reading the path**: Claude reads in the workshop, for each of the four steps, whether it is done, what is still missing, and which one is the current step. It also reads whether the tutorial is active, stopped, set aside or finished. Nothing is counted by Claude: a step is done when the workshop's data says so.
 3. **Your request**:
-   - with `--stop`, the tutorial is stopped: it becomes "set aside". Claude tells you that the workshop's Guide stays in its header, and that `/tuto-hyperbd --activer` resumes it;
+   - with `--stop`, the tutorial is stopped: it becomes inactive and you resume it whenever you want (this is not setting it aside, which you choose in the workshop). Claude tells you that the workshop's Guide stays in its header, and that `/tuto-hyperbd --activer` resumes it;
    - with `--activer`, or if the tutorial is not active and you ask to be guided, the tutorial is switched on, then Claude shows you the state;
    - with nothing, Claude shows you the state.
 4. **The presentation**: three parts, not a dashboard.
@@ -29,7 +29,7 @@ Beforehand, the workshop must be linked to Claude Code, which `/start-hyperbd` d
    - the current step, highlighted: its title, the place where it is done (in the workshop, in Claude Code, or on both sides), the gesture to make, and the command to type if there is one. If it is blocked (the keys), it says what to do first;
    - one sentence about the workshop: what its Guide shows right now (it is the same step), and where to click.
 5. **If the tutorial is finished** (the four steps are done; a project created without the keys does not finish it, the keys step remains): Claude tells you so, congratulates you in one sentence and gives you what comes next: `/bd-brief` in the project, then the world, the characters, the scenario, the pages, and the process documentation for the rest.
-6. **If the tutorial is set aside** (you stopped it with `--stop`, or you chose "Ne plus l'ouvrir de lui-même", do not open it by itself any more, in the workshop): Claude still shows you the state, without switching it back on. It only offers to switch it on if you ask.
+6. **If the tutorial is stopped or set aside** (you stopped it with `--stop`, or you chose "Ne plus l'ouvrir de lui-même", do not open it by itself any more, in the workshop): Claude still shows you the state, without switching it back on. It only offers to switch it on if you ask.
 
 Claude never runs two steps at once: you are the one who types the next command, and that is how you learn. The tutorial is a guided mode, it has no automatic mode.
 

@@ -19,9 +19,9 @@ Avant, l'atelier doit être relié à Claude Code, ce que fait `/start-hyperbd`.
 ## Comment ça se passe
 
 1. **L'atelier répond-il ?** Claude vérifie qu'il a accès à ton atelier. Sinon, il te dit de taper `/start-hyperbd` et s'arrête.
-2. **La lecture du parcours** : Claude lit dans l'atelier, pour chacune des quatre étapes, si elle est faite, ce qui manque encore, et laquelle est l'étape courante. Il lit aussi si le tuto est actif, écarté ou terminé. Rien n'est compté par Claude : une étape est faite quand les données de l'atelier le disent.
+2. **La lecture du parcours** : Claude lit dans l'atelier, pour chacune des quatre étapes, si elle est faite, ce qui manque encore, et laquelle est l'étape courante. Il lit aussi si le tuto est actif, arrêté, écarté ou terminé. Rien n'est compté par Claude : une étape est faite quand les données de l'atelier le disent.
 3. **Ta demande** :
-   - avec `--stop`, le tuto est arrêté : il passe à « écarté ». Claude te dit que le Guide de l'atelier reste dans son en-tête, et que `/tuto-hyperbd --activer` le reprend ;
+   - avec `--stop`, le tuto est arrêté : il devient inactif et tu le reprends quand tu veux (ce n'est pas l'écarter, ce que tu choisis dans l'atelier). Claude te dit que le Guide de l'atelier reste dans son en-tête, et que `/tuto-hyperbd --activer` le reprend ;
    - avec `--activer`, ou si le tuto n'est pas actif et que tu demandes à te faire guider, le tuto est activé, puis Claude te présente l'état ;
    - sans rien, Claude te présente l'état.
 4. **La présentation** : trois temps, pas un tableau de bord.
@@ -29,7 +29,7 @@ Avant, l'atelier doit être relié à Claude Code, ce que fait `/start-hyperbd`.
    - l'étape courante, mise en avant : son titre, le lieu où elle se fait (dans l'atelier, dans Claude Code, ou des deux côtés), le geste à faire, et la commande à taper s'il y en a une. Si elle est bloquée (les clés), il dit quoi faire d'abord ;
    - une phrase sur l'atelier : ce que son Guide montre en ce moment (c'est la même étape), et où cliquer.
 5. **Si le tuto est terminé** (les quatre étapes sont faites ; un projet créé sans les clés ne le termine pas, il reste l'étape des clés) : Claude te le dit, te félicite en une phrase et te donne la suite : `/bd-brief` dans le projet, puis l'univers, les personnages, le scénario, les planches, et la documentation du processus pour le reste.
-6. **Si le tuto est écarté** (tu l'as arrêté avec `--stop`, ou tu as choisi « Ne plus l'ouvrir de lui-même » dans l'atelier) : Claude te présente quand même l'état, sans le réactiver. Il ne propose de l'activer que si tu le demandes.
+6. **Si le tuto est arrêté ou écarté** (tu l'as arrêté avec `--stop`, ou tu as choisi « Ne plus l'ouvrir de lui-même » dans l'atelier) : Claude te présente quand même l'état, sans le réactiver. Il ne propose de l'activer que si tu le demandes.
 
 Claude ne déroule jamais deux étapes d'un coup : c'est toi qui tapes la commande suivante, et c'est à cela que tu apprends. Le tuto est un mode guidé, il n'a pas de mode automatique.
 

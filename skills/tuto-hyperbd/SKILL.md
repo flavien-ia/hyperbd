@@ -39,11 +39,11 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" parcours
 La réponse dit, pour chacune des quatre étapes : si elle est faite (dérivé des
 données), ce qui manque encore (`reste`), laquelle est courante, et pour
 chacune le texte de l'atelier et celui de Claude. Elle dit aussi si le tuto est
-actif, écarté, ou terminé.
+actif, arrêté (inactif : on peut le reprendre), écarté, ou terminé.
 
 ## Étape 2 : selon l'argument
 
-- **`--stop`** : `parcours --arreter`. Le tuto passe à « écarté ». Dis que le Guide de l'atelier reste
+- **`--stop`** : `parcours --arreter`. Le tuto est arrêté : il devient inactif, rien de plus, et se reprend quand on veut. Ce n'est pas l'écarter (cela, la personne le choisit dans l'atelier, et le Guide ne s'ouvre alors plus de lui-même). Dis que le Guide de l'atelier reste
   dans l'en-tête, et que `/tuto-hyperbd --activer` reprend.
 - **`--activer`** (ou le tuto n'est pas actif et la personne veut être
   guidée) : `parcours --activer`. Puis présente comme ci-dessous.
@@ -67,7 +67,7 @@ phrase, et donne la suite : `/bd-brief` dans le projet, puis l'univers, les
 personnages, le scénario, les planches ; la documentation du processus pour le
 reste.
 
-Si le tuto est **écarté** (la personne l'a arrêté avec `--stop`, ou a choisi
+Si le tuto est **arrêté** (avec `--stop`) ou **écarté** (la personne a choisi
 « Ne plus l'ouvrir de lui-même » dans l'atelier) : présente quand même l'état, sans réactiver ; propose `--activer`
 seulement si elle le demande.
 
