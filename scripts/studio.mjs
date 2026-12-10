@@ -75,6 +75,8 @@
 //                                          les répliques du script, case par case
 //                                          (--scripts ajoute le découpage : en-tête, ambiance, script des cases)
 //   shares <projet>                        les liens de lecture
+//   retours <projet> [--tous]              les retours des relecteurs non traités, planche
+//                                          par planche (--tous : les traités aussi)
 //   share-locale <lienId> [--locale xx]    la langue qu'un lien sert
 //   versions <projet>                      les versions figées de l'album
 //   new-version <projet> [--label V1] [--note "..." | --note-file F]   figer l'album
@@ -1612,6 +1614,15 @@ const commandes = {
 
   /** Les liens de lecture de l'album. */
   shares: () => appel(`/projects/${arg(0)}/shares`),
+
+  /**
+   * Les retours des relecteurs sur les planches, posés depuis un lien de
+   * lecture ou dans l'atelier : ceux qui ne sont pas encore traités, chacun
+   * avec sa planche, son texte, son auteur et la version qu'on lisait.
+   * `--tous` rend aussi les traités. Lecture seule : un retour se traite
+   * dans l'atelier.
+   */
+  retours: () => appel(`/projects/${arg(0)}/retours${o.tous ? "?tous=1" : ""}`),
 
   /** La langue qu'un lien de partage sert. Sans `--locale` : celle du script. */
   "share-locale": () =>

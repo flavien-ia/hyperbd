@@ -20,7 +20,7 @@ Tu peux nommer le projet en la lançant, par son titre ou par le nom qui figure 
    - pas de scène validée : `/bd-scenario` ;
    - des scènes validées sans planche : `/bd-planche-test` tant qu'aucune planche test n'est validée, ensuite `/bd-album`, qui exige cette planche test.
 
-4. **L'album et ses coûts** : Claude lit les planches, les coûts, les langues et les versions.
+4. **L'album et ses coûts** : Claude lit les planches, les coûts, les langues, les versions et les retours des relecteurs.
 
    Une planche passe par quatre états, et c'est le plus bas qui compte :
    - aucune image : rien n'a encore été dessiné ;
@@ -33,6 +33,8 @@ Tu peux nommer le projet en la lançant, par son titre ou par le nom qui figure 
    Les planches sont désignées par leur numéro d'atelier (« 01 », « 12 »), celui que tu vois à l'écran. Les chapitres ne sont pas des planches et sont comptés à part. La couverture et la quatrième, quand l'album en a, sont aussi des pages à part : Claude te dit si elles existent et où elles en sont, sans les compter dans les planches. Une couverture à plat porte sa quatrième : Claude te le dit, avec la largeur de son dos.
 
    Pour chaque langue, Claude te dit combien de planches sont traduites, combien sont en retard sur le texte d'origine (une réplique corrigée depuis la traduction) et combien sont validées. Pour les versions, il te dit la dernière version figée, s'il y en a une, et ce qui a bougé depuis.
+
+   Il lit aussi les retours des relecteurs qui ne sont pas encore traités, posés depuis un lien de lecture ou dans l'atelier : leur nombre et, pour chacun, sa planche, son texte, son auteur, d'où il vient et la version qu'on lisait. Il les compte par planche. Il les lit seulement : marquer un retour comme traité se fait dans l'atelier.
 
    Il relève aussi les planches dont la dernière génération a échoué, avec la raison :
    - refusée par le filtre de sécurité : elle est à reformuler, avec `/bd-planches`. Claude te dit ce qui a déplu (par exemple « refusée pour violence ») ;
@@ -47,6 +49,7 @@ Tu peux nommer le projet en la lançant, par son titre ou par le nom qui figure 
    - une phrase d'état, par exemple « 62 planches, 41 finies, 12 en cours de lettrage, 9 à dessiner » ;
    - ce que l'album a coûté : le total, et la part encore en cours s'il y en a une. Une génération en cours n'est qu'une estimation, et Claude te le dit ;
    - les prochaines planches à traiter : les 3 à 5 premières, dans l'ordre de l'album, qui ne sont pas finies, avec ce qui leur manque ;
+   - les retours de relecteurs non traités, s'il y en a : combien, et sur quelles planches. C'est du travail en attente que les chiffres ne montrent pas ;
    - les planches refusées ou arrêtées, avec leur raison en clair et ce qu'il faut faire. Une planche refusée par le filtre ne se compte pas « à dessiner » comme les autres : elle demande une reformulation, et le dire évite de la relancer telle quelle.
 
    Si l'album est terminé, Claude te le dit franchement et te propose la suite : les numéros de page, figer une version, agrandir les images, sortir le master d'impression, que `/bd-album` enchaîne.
@@ -55,7 +58,7 @@ Le point reste court et factuel : des chiffres et une phrase, pas un tableau de 
 
 ## Ce que ça crée pour vous
 
-- Un point d'étape dans la conversation : l'état de l'album, son coût, les prochaines planches, ce qui bloque
+- Un point d'étape dans la conversation : l'état de l'album, son coût, les prochaines planches, les retours de relecteurs en attente, ce qui bloque
 - L'étape suivante, nommée avec sa commande
 
 Cette commande lit et rend compte : elle ne dessine rien, ne valide rien et ne relance rien.

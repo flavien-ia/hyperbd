@@ -20,7 +20,7 @@ You can name the project when you run it, by its title or by the name that appea
    - no validated scene: `/bd-scenario`;
    - validated scenes with no page: `/bd-planche-test` as long as no test page is validated, then `/bd-album`, which requires that test page.
 
-4. **The album and its costs**: Claude reads the pages, the costs, the languages and the versions.
+4. **The album and its costs**: Claude reads the pages, the costs, the languages, the versions and the reviewers' feedback.
 
    A page goes through four states, and the lowest one is what counts:
    - no image: nothing has been drawn yet;
@@ -33,6 +33,8 @@ You can name the project when you run it, by its title or by the name that appea
    Pages are referred to by their workshop number ("01", "12"), the one you see on screen. Chapters are not pages and are counted separately. The front cover and the back cover, when the album has them, are also separate pages: Claude tells you whether they exist and where they stand, without counting them among the pages. A flat cover carries its back cover: Claude tells you so, with the width of its spine.
 
    For each language, Claude tells you how many pages are translated, how many are behind the original text (a line corrected since the translation) and how many are validated. For versions, it tells you the last frozen version, if there is one, and what has moved since.
+
+   It also reads the reviewers' feedback that has not been handled yet, left from a reading link or in the workshop: how many there are and, for each one, its page, its text, its author, where it comes from and the version that was being read. It counts them per page. It only reads them: marking a piece of feedback as handled is done in the workshop.
 
    It also notes the pages whose last generation failed, with the reason:
    - refused by the safety filter: it must be reworded, with `/bd-planches`. Claude tells you what was objected to (for instance "refused for violence");
@@ -47,6 +49,7 @@ You can name the project when you run it, by its title or by the name that appea
    - a status sentence, for instance "62 pages, 41 finished, 12 being lettered, 9 to draw";
    - what the album has cost: the total, and the share still in progress if there is one. A generation in progress is only an estimate, and Claude tells you so;
    - the next pages to handle: the first 3 to 5, in album order, that are not finished, with what they are missing;
+   - unhandled feedback from reviewers, if there is any: how many, and on which pages. It is pending work that the figures do not show;
    - the refused or stopped pages, with their reason in plain words and what to do. A page refused by the filter is not counted "to draw" like the others: it needs rewording, and saying so avoids running it again as it is.
 
    If the album is finished, Claude tells you so frankly and offers what comes next: page numbers, freezing a version, enlarging the images, producing the print master, which `/bd-album` chains together.
@@ -55,7 +58,7 @@ The review stays short and factual: figures and a sentence, not a dashboard. The
 
 ## What it creates for you
 
-- A progress report in the conversation: the state of the album, its cost, the next pages, what is blocking
+- A progress report in the conversation: the state of the album, its cost, the next pages, the reviewers' feedback still pending, what is blocking
 - The next step, named with its command
 
 This command reads and reports: it draws nothing, validates nothing and reruns nothing.

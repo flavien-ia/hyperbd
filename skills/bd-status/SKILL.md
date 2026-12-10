@@ -55,6 +55,7 @@ node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" planches <projet>
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" costs <projet>
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" locales <projet>
 node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" versions <projet>
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" retours <projet>
 ```
 
 Une planche passe par quatre états, et c'est **le plus bas qui compte** : une planche dont l'image est validée mais dont les textes ne sont pas validés reste « en cours de lettrage ».
@@ -83,6 +84,14 @@ en retard sur le texte source (une réplique source corrigée depuis), combien
 validées. **Les versions** : la dernière version figée, s'il y en a une, et
 ce qui a bougé depuis.
 
+**Les retours des relecteurs** (`retours`) : ceux qui ne sont pas encore
+traités, posés depuis un lien de lecture ou dans l'atelier. La réponse donne
+leur nombre (`nonTraites`) et, pour chacun, sa planche (`plancheId`), son
+texte, son auteur, d'où il vient (`source`) et la version qu'on lisait
+(`version`). Compte-les par planche, désignée par son numéro d'atelier (celui
+que `planches` donne pour ce `plancheId`). Tu les lis, tu ne les marques pas
+traités : cela se fait dans l'atelier.
+
 **Les refus.** Chaque planche porte sa dernière génération
 (`derniereGeneration`) : quand son `status` est `error`, la raison
 (`errorReason`) dit ce qui s'est passé, `erreur.conduite` ce qu'il faut en
@@ -108,7 +117,8 @@ Donne, dans cet ordre :
 1. **Une phrase d'état** : « 62 planches, 41 finies, 12 en cours de lettrage, 9 à dessiner. »
 2. **Ce qui a coûté** : le total, et la part encore en cours s'il y en a une (une génération en cours n'est qu'une estimation, dis-le).
 3. **Les prochaines planches à traiter** : les 3 à 5 premières dans l'ordre de l'album qui ne sont pas finies, avec ce qui leur manque.
-4. **Les planches refusées ou arrêtées**, avec leur raison en clair et ce qu'il faut faire (voir « Les refus » plus haut). Une planche refusée par le filtre ne se compte pas « à dessiner » comme les autres : elle demande une reformulation, et le dire évite de la relancer telle quelle.
+4. **S'il y a des retours de relecteurs non traités**, signale-le : combien, et sur quelles planches. C'est du travail en attente que les chiffres ne montrent pas.
+5. **Les planches refusées ou arrêtées**, avec leur raison en clair et ce qu'il faut faire (voir « Les refus » plus haut). Une planche refusée par le filtre ne se compte pas « à dessiner » comme les autres : elle demande une reformulation, et le dire évite de la relancer telle quelle.
 
 Reste factuel et court. Si l'album est terminé, dis-le franchement et propose la suite : les numéros de page, figer une version, agrandir les images, sortir le master (`/bd-album` les enchaîne).
 
