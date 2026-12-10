@@ -304,10 +304,13 @@ couleur à tenir sobre.
 
 ---
 
-## Ce que montre l'atelier
+## Ce que l'atelier en fait
 
-La galerie du point de départ (onglet Direction artistique) en montre onze,
-chacun sur la même scène : ligne claire (1), roman graphique (2), comics (3),
+L'atelier ne montre aucune image de ces profils : une image de catalogue
+pouvait faire penser au style d'un artiste en particulier. À « Composer mon
+style » (onglet Direction artistique), onze d'entre eux servent de raccourci,
+« Préremplir avec une famille… », qui préremplit le texte des cinq dimensions
+et ne donne jamais d'image de référence : ligne claire (1), roman graphique (2), comics (3),
 manga (4), jeunesse (5), carnet de reportage (7), aquarelle (8), gouache mate
 (10), gravure (11), eau-forte rehaussée (12), minimaliste (9). L'humour de
 presse (6) n'y est pas : il reste un point de départ pour composer une piste.

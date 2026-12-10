@@ -1,6 +1,6 @@
 ---
 name: bd-da
-description: Pose la direction artistique de l'univers avec l'atelier. Part d'un profil de la galerie (ligne claire, roman graphique, gouache…) ou la construit avec la personne (des pistes taillées pour l'univers, ou ses consignes et ses images), génère les pistes sur une même image clé, les fait juger sur leur robustesse sur soixante planches, laisse la personne essayer le style et garder ses images de référence, puis verrouille le texte du style, le style des cases, la police et la bible graphique. Deuxième étape de la phase univers (que /bd-univers enchaîne), après la bible et avant les personnages. Utiliser quand la personne dit « la direction artistique », « à quoi ça ressemble », « /bd-da », « le style de l'album ».
+description: Pose la direction artistique de l'univers avec l'atelier. Part des images de la personne (ses croquis, ses dessins, ses photos) ou d'un style composé en mots, dimension par dimension (les familles ligne claire, roman graphique, gouache… n'y servent qu'à préremplir le texte, sans aucune image de catalogue), ou la construit avec elle (des pistes taillées pour l'univers, d'après ses consignes et ses images), génère les pistes sur une même image clé, les fait juger sur leur robustesse sur soixante planches, laisse la personne essayer le style et garder ses images de référence, puis verrouille le texte du style, le style des cases, la police et la bible graphique. Deuxième étape de la phase univers (que /bd-univers enchaîne), après la bible et avant les personnages. Utiliser quand la personne dit « la direction artistique », « à quoi ça ressemble », « /bd-da », « le style de l'album ».
 argument-hint: "[projet] [--auto] [--budget <dollars>]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
 ---
@@ -99,26 +99,35 @@ node "$S" set-entry <projet> <id> --file da.json      # {"styleDefault": true}
 Une seule DA est principale : en cocher une décoche les autres. Les autres
 (un flashback, un rêve) se créent de même, sans `styleDefault`.
 
-Puis propose à la personne **deux chemins**, et laisse-la choisir :
+Puis propose à la personne **trois chemins**, et laisse-la choisir. L'atelier
+ne montre aucune image de catalogue : à « D'où pars-tu ? », il ouvre deux
+portes, et tes pistes s'y ajoutent.
 
-1. **Partir d'un profil.** L'atelier en montre onze (ligne claire, roman
-   graphique, comics, manga, jeunesse, carnet, aquarelle, gouache mate,
-   gravure, eau-forte rehaussée, minimaliste), chacun sur la même scène. Lis
-   `${CLAUDE_SKILL_DIR}/../../templates/profils-graphiques.md`, conseille-en
-   deux ou trois selon le récit et dis pourquoi, puis envoie-la choisir dans
-   la galerie (« Point de départ »).
-2. **Construire avec toi, de toutes pièces.** Deux façons :
-   - **Tu proposes des pistes** taillées pour l'univers : 3 à 5, franchement
-     contrastées (il faut pouvoir dire « celle-là n'est pas du tout mon
-     album »). Déforme les profils plutôt que de les recopier : prends-en un
-     et change deux dimensions. Pour chacune, une **justification
-     d'ingénierie** : pourquoi elle survivra aux variations du modèle.
-   - **Elle te donne des consignes ou des images qu'elle aime.** Les images,
-     elle les importe elle-même dans l'atelier (« Partir de zéro ») : elles
-     partent comme inspirations, l'esprit et pas la copie. Tu en tires tes
-     pistes, et tu ne nommes jamais un auteur à imiter.
+1. **Partir de ses images** (« Partir de mes images »), à conseiller en
+   premier : c'est le chemin le plus sûr vers un style à elle. Ses croquis,
+   ses dessins, ses photos, qu'elle importe elle-même dans l'atelier, avec
+   quelques mots si elle veut. Ils partent comme inspirations, l'esprit et pas
+   la copie.
+2. **Composer son style en mots** (« Composer mon style ») : pour chacune des
+   cinq dimensions (trait, couleur, lumière, matière, réalisme), des réponses
+   à cocher et à combiner, puis le texte, qu'elle retouche. Les profils de
+   `${CLAUDE_SKILL_DIR}/../../templates/profils-graphiques.md` n'y sont qu'un
+   raccourci (« Préremplir avec une famille… ») : ils préremplissent le
+   texte, et ne donnent jamais d'image de référence. Lis ce fichier,
+   conseille-lui deux ou trois familles selon le récit et dis pourquoi : elle
+   les ajustera ensuite.
+3. **Construire avec toi.** **Tu proposes des pistes** taillées pour
+   l'univers : 3 à 5, franchement contrastées (il faut pouvoir dire
+   « celle-là n'est pas du tout mon album »). Déforme les profils plutôt que
+   de les recopier : prends-en un et change deux dimensions. Pour chacune,
+   une **justification d'ingénierie** : pourquoi elle survivra aux variations
+   du modèle. Si elle t'a donné des consignes ou importé des images qu'elle
+   aime, tu en tires tes pistes.
 
-En `--auto`, n'attends pas son choix : prends le second chemin et propose
+Sur les trois chemins, tu ne nommes jamais un artiste ni un auteur à imiter :
+un style à soi, sans plagiat.
+
+En `--auto`, n'attends pas son choix : prends le troisième chemin et propose
 tes pistes. C'est entre elles que le juge tranchera à l'étape 4.
 
 ## Étape 3 : générer les pistes (si tu en proposes)
@@ -170,8 +179,9 @@ sous « Proposées par Claude », avec sa première image. Si un essai revient e
 2. Restitue en clair : pour chaque piste, à quoi ça ressemble, **où ça
    cassera**, et son verdict. Rappelle, sans insister, que le critère qui
    coûte le plus cher plus tard est la robustesse, pas la beauté.
-3. **La personne choisit dans l'atelier** : un clic sur une carte (profil ou
-   piste) écrit le style et l'emmène à « Essayer et garder ». En `--auto`,
+3. **La personne choisit dans l'atelier** : un clic sur la carte d'une piste
+   écrit le style et l'emmène à « Essayer et garder » (par l'une des deux
+   portes, c'est « Continuer » qui l'y emmène). En `--auto`,
    suis le verdict du juge (une seule `PORTEUSE` : elle ; plusieurs : la
    meilleure robustesse ; aucune : refais un tour avec le bloc corrigé), puis
    fais ce que fait le clic : garde l'image de la piste comme image de

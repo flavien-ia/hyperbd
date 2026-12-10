@@ -75,8 +75,9 @@ suis-la** pour ce projet. Chacune s'arrête aux décisions qui reviennent à
 l'auteur :
 
 1. `/bd-bible` : le choix de la prémisse parmi les pistes posées sur l'établi.
-2. `/bd-da` : le point de départ de la direction artistique (un profil, ou des
-   pistes construites avec toi), puis les images de référence gardées.
+2. `/bd-da` : le point de départ de la direction artistique (ses images, un
+   style composé en mots, ou des pistes construites avec toi), puis les
+   images de référence gardées.
 3. `/bd-perso` : le casting (retenir ou écarter chaque proposition), puis les
    références de chaque personnage retenu.
 4. `/bd-decors` : les lieux à dessiner, puis leurs références.

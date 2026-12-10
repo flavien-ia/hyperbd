@@ -32,7 +32,7 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher : les quat
 
 2. **La bible du monde** : Claude passe la main à `/bd-bible`. Ta décision : le choix de la prémisse, parmi les pistes posées sur l'établi.
 
-3. **La direction artistique** : Claude passe la main à `/bd-da`. Tes décisions : le point de départ de la direction artistique (un profil, ou des pistes construites avec Claude), puis les images de référence que tu gardes.
+3. **La direction artistique** : Claude passe la main à `/bd-da`. Tes décisions : le point de départ de la direction artistique (tes images, un style composé en mots, ou des pistes construites avec Claude), puis les images de référence que tu gardes.
 
 4. **Les personnages** : Claude passe la main à `/bd-perso`. Tes décisions : le casting (retenir ou écarter chaque proposition), puis les références de chaque personnage retenu.
 

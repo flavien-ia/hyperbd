@@ -32,7 +32,7 @@ Claude shows progress as a short checklist: the four steps of the world.
 
 2. **The bible of the world**: Claude hands over to `/bd-bible`. Your decision: the choice of the premise, among the leads placed on the workbench.
 
-3. **The art direction**: Claude hands over to `/bd-da`. Your decisions: the starting point of the art direction (a profile, or leads built with Claude), then the reference images you keep.
+3. **The art direction**: Claude hands over to `/bd-da`. Your decisions: the starting point of the art direction (your images, a style composed in words, or leads built with Claude), then the reference images you keep.
 
 4. **The characters**: Claude hands over to `/bd-perso`. Your decisions: the casting (retaining or discarding each proposal), then the references of each retained character.
 
