@@ -3,7 +3,8 @@
 > Lis d'abord `_commun.md` (même dossier), **sauf sa ligne de verdict** : la
 > tienne est différente, elle est définie plus bas.
 > Références à lire : le texte du lettrage (pour connaître l'ordre voulu des
-> répliques) et la bible graphique (pour la place réservée au lettrage).
+> répliques) et la bible graphique (pour la place réservée au lettrage et le
+> traitement des récitatifs, là où elle les a arrêtés).
 
 Ta question : **est-ce que ça se lit ?**
 

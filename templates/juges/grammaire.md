@@ -2,7 +2,8 @@
 
 > Lis d'abord `_commun.md` (même dossier).
 > Références à lire : la bible graphique du projet (gabarit, place du lettrage,
-> effet de mise en page signature), la structure de la scène, et les planches
+> effet de mise en page signature, tels que le découpage les a arrêtés dans sa
+> grammaire de mise en page), la structure de la scène, et les planches
 > VOISINES de celle que tu juges.
 
 Ta question : **est-ce que cette planche se lit ?**

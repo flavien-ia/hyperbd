@@ -18,6 +18,7 @@ n'avaient pas de journal : l'historique git en tient lieu.
 
 ### Améliorations
 - **La direction artistique part de toi** : l'atelier ne montre plus aucune image de catalogue, qui pouvait faire penser au style d'un artiste. `/bd-da` te conseille d'abord de partir de tes propres images (croquis, dessins, photos), sinon de composer ton style en mots, dimension par dimension ; les familles (ligne claire, gouache…) ne font plus que préremplir le texte. Les pistes que Claude construit sur ton univers restent.
+- **Chaque choix d'album se pose à son étape** : `/bd-da` ne décide plus que le style de l'image, en cinq dimensions (trait, couleur, lumière, matière, réalisme). La mise en page s'arrête au découpage (`/bd-dialogues`), le traitement des récitatifs et des cartouches au lettrage (`/bd-lettrage`), et chacun l'écrit dans ta bible graphique à ce moment-là. Si ta bible graphique les porte déjà, rien ne change : on ne redécide pas. La lecture se fait de gauche à droite, ce n'est plus proposé comme un choix.
 - **Un synopsis de scène plus ample** : il tient maintenant en 1000 caractères, comme dans l'atelier.
 - **Sans accès à l'atelier, un seul chemin** : une skill qui ne trouve pas ton accès te renvoie vers `/start-hyperbd`, qui prépare tout.
 

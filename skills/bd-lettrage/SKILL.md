@@ -168,11 +168,23 @@ Réécris la liste COMPLÈTE (`set-lettrage <planche> --file bulles.json`, avec
 l'`id` et tous les champs de chaque bulle, ne change que `x`, `y`, `w` et
 `tail`). Respecte **la place que la bible graphique réserve au lettrage**.
 
-Les cartouches (boîtes franches, intégrés au décor, absents) sont un choix
-d'album, qui se pose ici et non à la direction artistique :
-`${CLAUDE_SKILL_DIR}/../../templates/choix-album.md` dit ce qui s'y joue ;
-ce que la bible graphique a déjà arrêté (le traitement des récitatifs) fait
-foi.
+**Le traitement des récitatifs et des cartouches s'arrête ici**, et non à la
+direction artistique (boîtes franches, intégrés au décor, absents ; leur
+couleur, leur position) :
+`${CLAUDE_SKILL_DIR}/../../templates/choix-album.md` dit ce qui s'y joue.
+Relis la ligne « Traitement des récitatifs » de la bible graphique :
+
+- **Elle est déjà remplie** : elle fait foi, on ne redécide pas.
+- **Elle dit « à trancher »** : arrête-le avec la personne avant de poser le
+  premier (en `--auto`, c'est toi qui l'arrêtes). Puis écris-le dans la bible
+  graphique : relis le document entier, remplis cette ligne sans toucher au
+  reste, réécris-le, et consigne-le au journal.
+
+```bash
+node "$S" docs <projet> --kind bible-graphique   # son id
+node "$S" doc <id>                               # son texte entier
+node "$S" write-doc <id> --body-file bible-graphique.md
+```
 
 **3. Faire contrôler par le calcul.**
 

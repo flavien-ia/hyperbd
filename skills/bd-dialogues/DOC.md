@@ -34,7 +34,9 @@ Claude shows progress as a short checklist.
 
    Each panel also carries its own characters and its own setting.
 
-   This is also where three album choices are made, which do not belong to the art direction: the layout (regular grid, free panels, full page, panels that overflow), the production unit (what is made in one go) and the reading direction. What the graphic bible has already settled prevails. The workshop has no setting for the reading direction: reading goes from left to right by default, and a right-to-left choice would today only be a written instruction, not a setting.
+   This is also where two album choices are made, which do not belong to the art direction: the layout (regular grid, free panels, full page, panels that overflow) and the production unit (what is made in one go).
+
+   The layout is settled here, and written in the graphic bible. If its "Grammaire de mise en page" (Layout grammar) section is already filled in (an album already started, a scene already broken down), it prevails: nothing is decided again. If it says "à trancher" (to be decided), Claude settles it with you before placing the grid of the scene (the panels per page, what allows a full page, what must not repeat, the room reserved for the lettering), then writes it in the graphic bible, without touching the rest, and writes it in the journal.
 4. **Writing in the panels**: Claude creates the pages and attaches them to their scene. Each panel is self-sufficient: it contains its description (shot, angle, gesture, setting, light) and its lines, one per row, preceded by the name of whoever speaks. It sticks to two to four constraints per panel, and writes in the journal, for each page, what is blocking (without which the panel no longer tells anything: a gesture, a look, an object that will come back) and what is tolerated (a detail of the setting, an approximate colour): it is this list that will decide, later, whether an image is accepted. A line carries the exact text that will be lettered, nothing else: a tone indication goes in brackets after the name of whoever speaks, and is not printed. Claude checks that the writing has indeed been saved before going further.
 5. **The refusal pre-check**: Claude rereads each panel to spot what an image provider would refuse (an explicit violent act, a naked body, a recognisable real person, a brand, a minor in an ambiguous situation) and rewrites it now, choosing what the image shows and what it lets you guess (off-frame, suggestion, consequence rather than act). It is a staging choice, written in the journal, not a watering-down of the story.
 6. **The mechanical check**: it does not say whether it is well written. It says that a speech bubble overflows its panel, that a page tells nothing, that a framing has not been chosen, that a forbidden dash has slipped into a line. Claude corrects until it has nothing left to report on the scene.
@@ -51,13 +53,14 @@ A few guidelines Claude applies while writing. A line that neither shifts, revea
 You can name the project when launching the command, and add two options:
 
 - `--scene` followed by the name of the scene: the scene to handle. Without it, Claude takes the first validated scene that has no pages yet.
-- `--auto`: Claude does not stop to have you validate the grid. It decides on it itself, and writes it in the journal of the scene. This is how `/bd-album` calls it when it is itself in automatic mode.
+- `--auto`: Claude does not stop to have you validate the grid, nor to settle the layout if it was still to be decided. It decides itself, and writes it in the journal of the scene. This is how `/bd-album` calls it when it is itself in automatic mode.
 
 ## What it creates for you
 
 - The pages of the scene in the workshop, attached to their scene, each with its panels: their place in the double page, their shot, their description and their lines
 - In the journal, one entry for the scene: the breakdown decided, the deliberate departures, what is blocking and tolerated for each page, the attribution rate, the judges' verdicts
 - If your project has sources: the link between the sourced lines and their sources
+- The layout grammar written in the graphic bible, if it was still to be decided there
 
 What is not done:
 

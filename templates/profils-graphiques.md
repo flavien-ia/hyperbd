@@ -26,7 +26,7 @@ La **robustesse** n'est pas une dimension : c'est le critère sur lequel une
 piste se juge, celui qui ne se voit pas mais décide de tout. Ce style
 survit-il aux variations du modèle sur soixante planches ?
 
-La mise en page, les cartouches, le sens de lecture et l'unité de production
+La mise en page, les cartouches et l'unité de production
 ne relèvent pas de la direction artistique : ce sont des choix d'album, qui se
 posent plus tard, chacun à l'étape où il sert. `choix-album.md` (même dossier)
 les porte, avec ce que chaque profil en faisait.

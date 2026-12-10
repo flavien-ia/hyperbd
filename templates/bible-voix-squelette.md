@@ -87,9 +87,11 @@ conversation. Le lettrage identifie déjà qui parle.
 
 ## 3. Le découpage : ce dont on hérite, et ce qu'on s'interdit
 
-> La bible graphique a déjà arrêté le gabarit, la place du lettrage et l'effet
-> de mise en page signature. On ne les redécide pas ici : on rappelle ce qui
-> contraint l'écriture des scènes.
+> Ce que la bible graphique a arrêté du gabarit, de la place du lettrage et de
+> l'effet de mise en page signature ne se redécide pas ici : on rappelle ce
+> qui contraint l'écriture des scènes. Sa grammaire de mise en page s'arrête
+> au découpage (`/bd-dialogues`) : tant qu'elle y est « à trancher », on
+> l'écrit tel quel.
 
 **Hérité de la bible graphique** : gabarit et nombre de cases par planche ;
 place du lettrage (et donc l'air à laisser dans les cadrages) ; l'effet de mise

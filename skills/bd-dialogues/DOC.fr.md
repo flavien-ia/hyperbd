@@ -34,7 +34,9 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher.
 
    Chaque case porte aussi ses propres personnages et son propre décor.
 
-   C'est aussi là que se posent trois choix d'album, qui ne relèvent pas de la direction artistique : la mise en page (gaufrier régulier, cases libres, pleine page, débordements), l'unité de production (ce qui se fabrique d'un coup) et le sens de lecture. Ce que la bible graphique a déjà arrêté fait foi. L'atelier n'a aucun réglage du sens de lecture : la lecture se fait de gauche à droite par défaut, et un choix droite-gauche ne serait aujourd'hui qu'une consigne écrite, pas un réglage.
+   C'est aussi là que se posent deux choix d'album, qui ne relèvent pas de la direction artistique : la mise en page (gaufrier régulier, cases libres, pleine page, débordements) et l'unité de production (ce qui se fabrique d'un coup).
+
+   La mise en page s'arrête ici, et s'écrit dans la bible graphique. Si sa section « Grammaire de mise en page » est déjà remplie (un album commencé, une scène déjà découpée), elle fait foi : on ne redécide pas. Si elle dit « à trancher », Claude l'arrête avec toi avant de poser la grille de la scène (les cases par planche, ce qui autorise une pleine page, ce qui ne doit pas se répéter, la place réservée au lettrage), puis l'écrit dans la bible graphique, sans toucher au reste, et le note au journal.
 4. **L'écriture dans les cases** : Claude crée les planches et les rattache à leur scène. Chaque case se suffit à elle-même : elle contient sa description (plan, angle, geste, décor, lumière) et ses répliques, une par ligne, précédées du nom de qui parle. Il s'en tient à deux à quatre contraintes par case, et note au journal, pour chaque planche, ce qui est bloquant (sans quoi la case ne raconte plus rien : un geste, un regard, un objet qui reviendra) et ce qui est toléré (un détail de décor, une couleur approximative) : c'est cette liste qui décidera, plus tard, si une image est acceptée. Une réplique porte le texte exact qui sera lettré, rien d'autre : une indication de ton se met entre parenthèses après le nom de qui parle, et ne s'imprime pas. Claude vérifie que l'écriture a bien été enregistrée avant d'aller plus loin.
 5. **Le pré-contrôle des refus** : Claude relit chaque case pour repérer ce qu'un fournisseur d'images refuserait (un acte violent explicite, un corps dénudé, une personne réelle reconnaissable, une marque, un mineur en situation ambiguë) et le réécrit maintenant, en choisissant ce que l'image montre et ce qu'elle laisse deviner (hors champ, suggestion, conséquence plutôt qu'acte). C'est un choix de mise en scène, noté au journal, pas une édulcoration du récit.
 6. **Le contrôle mécanique** : il ne dit pas si c'est bien écrit. Il dit qu'une bulle déborde de sa case, qu'une planche ne raconte rien, qu'un cadrage n'a pas été choisi, qu'un tiret interdit s'est glissé dans une réplique. Claude corrige jusqu'à ce qu'il n'ait plus rien à signaler sur la scène.
@@ -51,13 +53,14 @@ Quelques repères que Claude applique en écrivant. Une réplique qui ne déplac
 Tu peux nommer le projet en lançant la commande, et lui ajouter deux options :
 
 - `--scene` suivie du nom de la scène : la scène à traiter. Sans elle, Claude prend la première scène validée qui n'a pas encore de planches.
-- `--auto` : Claude ne s'arrête pas pour te faire valider la grille. C'est lui qui la tranche, et il le note au journal de la scène. C'est ainsi que `/bd-album` l'appelle quand il est lui-même en automatique.
+- `--auto` : Claude ne s'arrête pas pour te faire valider la grille, ni pour arrêter la mise en page si elle était encore à trancher. C'est lui qui tranche, et il le note au journal de la scène. C'est ainsi que `/bd-album` l'appelle quand il est lui-même en automatique.
 
 ## Ce que ça crée pour vous
 
 - Les planches de la scène dans l'atelier, rattachées à leur scène, chacune avec ses cases : leur place dans la double page, leur plan, leur description et leurs répliques
 - Au journal, une entrée pour la scène : le découpage tranché, les écarts assumés, ce qui est bloquant et toléré pour chaque planche, le taux d'attribution, les verdicts des juges
 - Si ton projet a des sources : le lien entre les répliques sourcées et leurs sources
+- La grammaire de mise en page écrite dans la bible graphique, si elle y était encore à trancher
 
 Ce qui n'est pas fait :
 

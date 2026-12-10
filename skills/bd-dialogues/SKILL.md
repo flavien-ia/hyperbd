@@ -84,8 +84,9 @@ Trois choses à tenir en composant :
   plate même si chaque case est juste.
 - **La dernière case.** C'est elle qui donne envie de tourner la page. Elle doit
   finir sur quelque chose, pas s'arrêter parce que la place est finie.
-- **La place du lettrage.** La bible graphique dit où les bulles se posent :
-  laisse-leur l'air correspondant dans les cadrages.
+- **La place du lettrage.** La bible graphique dit où les bulles se posent,
+  une fois sa grammaire de mise en page arrêtée (plus bas) : laisse-leur
+  l'air correspondant dans les cadrages.
 
 ### Le gabarit : la structure de la double page
 
@@ -96,14 +97,29 @@ remplit case par case, puis qu'il envoie à l'IA pour intégrer la planche
 (`/bd-planches`), et c'est en haut de leur case que les bulles naissent.
 Sans gabarit, le générateur décide seul de la mise en page.
 
-Trois choix d'album se posent ici, et non à la direction artistique : la mise
-en page (gaufrier régulier, cases libres, pleine page, débordements), l'unité
-de production et le sens de lecture.
+Deux choix d'album se posent ici, et non à la direction artistique : la mise
+en page (gaufrier régulier, cases libres, pleine page, débordements) et
+l'unité de production.
 `${CLAUDE_SKILL_DIR}/../../templates/choix-album.md` dit ce qui s'y joue,
-et ce que chaque famille graphique en faisait ; ce que la bible graphique a
-déjà arrêté fait foi. L'atelier n'a aucun réglage du sens de lecture : la
-lecture se fait de gauche à droite par défaut, et un choix droite-gauche ne
-serait aujourd'hui qu'une consigne écrite, pas un réglage.
+et ce que chaque famille graphique en faisait.
+
+**La mise en page s'arrête ici, et s'écrit dans la bible graphique.** Relis sa
+section « Grammaire de mise en page » :
+
+- **Elle est déjà remplie** (un album commencé, une scène déjà découpée) :
+  elle fait foi, on ne redécide pas.
+- **Elle dit « à trancher »** : arrête-la avec la personne avant de poser la
+  grille de cette scène (les cases par planche, ce qui autorise une pleine
+  page, les seuils de variété, la place réservée au lettrage). En `--auto`,
+  c'est toi qui l'arrêtes. Puis écris-la dans la bible graphique : relis le
+  document entier, remplis cette section sans toucher au reste, réécris-le,
+  et consigne-le au journal.
+
+```bash
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" docs <projet> --kind bible-graphique   # son id
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" doc <id>                               # son texte entier
+node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" write-doc <id> --body-file bible-graphique.md
+```
 
 Pense la structure de chaque double page AVANT de la poser, et montre-la :
 

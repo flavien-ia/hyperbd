@@ -99,6 +99,11 @@ et le noter évite qu'on en invente un plus tard.]
 
 ## Grammaire de mise en page
 
+> Cette section ne se décide pas à la direction artistique : `/bd-da` y écrit
+> « à trancher ». C'est le découpage (`/bd-dialogues`) qui arrête la mise en
+> page, à la première scène découpée, et qui la remplit ici. Une fois
+> remplie, elle fait foi : on ne la redécide pas.
+
 - **Cases par planche** : [fourchette, et la valeur courante]
 - **Ce qui autorise une pleine page** : [le critère. Une pleine page qui ne
   répond à aucun critère est une pleine page gratuite.]
@@ -115,7 +120,9 @@ et le noter évite qu'on en invente un plus tard.]
 
 - **Police retenue** : [son nom dans le catalogue, ou celle qui a été importée]
 - **Pourquoi elle** : [ce qu'elle fait à la voix des personnages]
-- **Traitement des récitatifs** : [boîtes, couleur, position]
+- **Traitement des récitatifs** : [boîtes, couleur, position. « À trancher »
+  à la direction artistique : c'est le lettrage (`/bd-lettrage`) qui
+  l'arrête et le remplit ici. Une fois rempli, il fait foi.]
 - **Traitement des cris et des onomatopées** : [une autre police ? intégrés au
   dessin ?]
 
