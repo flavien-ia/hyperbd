@@ -20,9 +20,9 @@ l'album exporté. Ce qui fonctionne aujourd'hui :
 
 | Skill | Ce qu'elle fait |
 |---|---|
-| `/start-hyperbd` | prépare tout, une fois : Node.js s'il manque, le jeton, le tour des clés en expliquant chacune |
+| `/start-hyperbd` | prépare tout, une fois : Node.js s'il manque, la connexion à l'atelier, le tour des clés en expliquant chacune |
 | `/new-bd` | commence une bande dessinée : crée le projet dans l'atelier et enchaîne sur le brief |
-| `/bd-connect` | relie Claude Code à l'atelier (jeton d'accès, état des clés) |
+| `/bd-connect` | relie Claude à l'atelier (le connecteur, ou un jeton d'accès ; état des clés) |
 | `/bd-status` | fait le point sur un album : l'univers, le récit, l'avancement (jusqu'aux pages verrouillées), langues, versions, coûts, prochaines planches |
 | `/bd-brief` | le point de départ : source, message, format, distance de transposition, devis |
 | `/bd-univers` | le pilote de la phase univers : fait le point, puis enchaîne la bible, la direction artistique, les personnages et les lieux, en s'arrêtant à chaque décision |
@@ -91,8 +91,12 @@ Ou en ligne de commande, dans Claude Code :
 /plugin install hyperbd
 ```
 
-Puis, dans les deux cas, `/start-hyperbd` prépare tout (Node.js s'il manque, le
-jeton d'accès, le tour des clés), et `/new-bd` commence un album.
+Puis, dans les deux cas, `/start-hyperbd` prépare tout (Node.js s'il manque, la
+connexion à l'atelier, le tour des clés), et `/new-bd` commence un album.
+
+Le plugin déclare le connecteur **studio-entremondes** : vous le connectez une
+fois avec votre compte de l'atelier (dans Claude Code, `/mcp` ; dans
+l'application Claude, les connecteurs), sans jeton à copier.
 
 ## Mise à jour
 

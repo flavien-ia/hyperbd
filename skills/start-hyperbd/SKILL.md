@@ -1,6 +1,6 @@
 ---
 name: start-hyperbd
-description: Prépare tout, une seule fois, pour travailler avec HyperBD : installe Node.js s'il manque, d'office et en le disant, relie Claude Code à l'atelier avec un jeton d'accès, puis fait le tour des clés d'API (OpenAI et Cloudflare R2, indispensables ; Topaz et Bria, pour l'impression) en expliquant pour chacune à quoi elle sert, ce qu'elle coûte et comment l'obtenir. Utiliser quand la personne dit « /start-hyperbd », « installe HyperBD », « prépare tout », « on commence », ou juste après avoir installé le plugin.
+description: Prépare tout, une seule fois, pour travailler avec HyperBD : installe Node.js s'il manque, d'office et en le disant, relie Claude à l'atelier par le connecteur studio-entremondes (connexion par le compte, rien à copier) ou, si la personne le préfère, par un jeton d'accès, puis fait le tour des clés d'API (OpenAI et Cloudflare R2, indispensables ; Topaz et Bria, pour l'impression) en expliquant pour chacune à quoi elle sert, ce qu'elle coûte et comment l'obtenir. Utiliser quand la personne dit « /start-hyperbd », « installe HyperBD », « prépare tout », « on commence », ou juste après avoir installé le plugin.
 compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js d'office quand il manque, en le disant à la personne, et rien d'autre : ni winget, ni Homebrew."
 ---
 
@@ -12,7 +12,7 @@ compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js d
 - En français, tutoie la personne, comme le fait l'atelier (sauf si elle te demande le vouvoiement).
 - Parle un langage simple et concret. N'expose jamais de nom de script (`*.mjs`), de chemin interne ni de jargon : décris ce que tu fais en clair.
 - Montre l'avancement sous forme d'une courte liste à cocher : la machine, l'atelier, les clés, le tour du propriétaire.
-- **Un seul secret se colle dans la conversation : le jeton d'accès de l'étape 2.** Les clés d'API (OpenAI, Cloudflare, Topaz, Bria) se collent dans **Mon compte**, sur l'atelier, et nulle part ailleurs. Ne demande jamais la valeur d'une clé, n'écris jamais « colle-la ici » à propos d'une clé, et n'essaie jamais d'en saisir une.
+- **Par le connecteur, aucun secret ne passe par la conversation.** Sans lui, un seul s'y colle : le jeton d'accès de l'étape 2. Les clés d'API (OpenAI, Cloudflare, Topaz, Bria) se collent dans **Mon compte**, sur l'atelier, et nulle part ailleurs. Ne demande jamais la valeur d'une clé, n'écris jamais « colle-la ici » à propos d'une clé, et n'essaie jamais d'en saisir une.
 
 La personne vient d'installer le plugin. À la fin de cette skill, sa machine sait parler à l'atelier, son compte a ce qu'il faut pour dessiner, et elle sait quoi taper pour commencer un album.
 
@@ -30,37 +30,23 @@ Rien d'autre ne s'installe : ni winget, ni Homebrew, ni aucune bibliothèque.
 
 ## Étape 2 : l'atelier
 
-```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" me
-```
+HyperBD déclare le connecteur **studio-entremondes** : la personne se connecte avec son compte de l'atelier et n'a rien à copier. Appelle l'outil `moi` de ce connecteur.
 
-- **Ça répond avec un compte** : l'accès existe. Dis à qui il appartient et passe à l'étape 3.
-- **Ça répond une erreur** : il faut un jeton. Dis-le dans ces termes :
+- **Il répond avec un compte** : l'accès existe. Dis à qui il appartient et passe à l'étape 3.
+- **Le connecteur demande une connexion, ou ses outils ne sont pas là** : dis-le dans ces termes :
 
-> Pour que je puisse travailler dans ton atelier, il me faut un jeton d'accès.
+> Pour que je travaille dans ton atelier, connecte-le une fois avec ton compte : rien à copier.
 >
-> 1. Ouvre **https://app.studio-entremondes.fr/compte?onglet=cles** (Mon compte, onglet « Clés API »)
-> 2. Dans **Jetons d'API**, clique « Créer un jeton » (nomme-le par exemple « Claude Code », garde les trois droits cochés : Lire, Écrire, Générer)
-> 3. Copie-le et colle-le ici : il ne sera plus affiché ensuite
+> - **Dans Claude Code** : tape `/mcp`, choisis « studio-entremondes », puis « Authenticate ».
+> - **Dans l'application Claude** : ouvre les connecteurs (Paramètres, Connecteurs), trouve « studio-entremondes » et clique sur « Connecter ».
+>
+> L'atelier s'ouvre : connecte-toi, laisse les trois droits cochés (Lire, Écrire, Générer), et clique sur « Autoriser ».
 
-C'est le seul moment où quelque chose se colle ici : dis-le, pour que la
-personne ne croie pas que les clés suivront le même chemin. Dis aussi,
-franchement, que le jeton restera dans l'historique de la conversation : c'est
-pour cela qu'on en crée un exprès pour Claude Code, révocable d'un clic. Si la
-personne préfère qu'il ne passe jamais par la conversation, suis l'étape 1 de
-la skill `bd-connect` (elle le tape elle-même dans un terminal).
+Attends qu'elle te dise que c'est fait, puis rappelle `moi`. Le script de l'atelier, que les autres skills appellent, travaille alors avec un jeton de session d'une heure : l'outil `jeton_session` en donne un, que tu passes en tête de chaque commande (`STUDIO_SESSION=<jeton> node …`) sans jamais l'écrire dans un fichier ni le montrer ; périmé, tu en redemandes un.
 
-Attends le jeton (il commence par `sek_`), puis :
+**Si la personne préfère une clé d'API**, ou si son assistant ne sait pas brancher un connecteur, suis l'étape 1 de la skill `bd-connect` : un jeton créé dans **Mon compte**, onglet **Connecter Claude** (https://app.studio-entremondes.fr/compte?onglet=claude), donné dans la conversation ou tapé dans un terminal.
 
-```bash
-node "${CLAUDE_SKILL_DIR}/../../scripts/studio.mjs" connect --url "https://app.studio-entremondes.fr" --token - <<'FIN'
-<jeton>
-FIN
-```
-
-Le jeton passe par l'entrée standard, jamais en argument de la commande. Il est vérifié avant d'être enregistré, dans le dossier personnel de la personne. En cas de refus, le plus souvent le jeton a été tronqué à la copie : propose de recommencer.
-
-Vérifie aussi **les droits du jeton** (`token.scopes` dans la réponse) : il en faut trois pour tout le métier, `read` (lire l'atelier), `write` (écrire les textes, le scénario, le lettrage, lancer les exports) et `generate` (dessiner, retoucher, agrandir une image). Un jeton créé sans `generate` suffit pour écrire un scénario, pas pour produire : dis-le tout de suite, et propose d'en créer un avec les trois droits plutôt que de le découvrir au premier dessin.
+Vérifie aussi **les droits de l'accès** (`token.scopes` dans la réponse de `moi`) : il en faut trois pour tout le métier, `read` (lire l'atelier), `write` (écrire les textes, le scénario, le lettrage, lancer les exports) et `generate` (dessiner, retoucher, agrandir une image). Un accès sans `generate` suffit pour écrire un scénario, pas pour produire : dis-le tout de suite, et propose de refaire la connexion avec les trois droits plutôt que de le découvrir au premier dessin.
 
 ## Étape 3 : les clés, une par une, dans Mon compte
 
@@ -143,7 +129,8 @@ protocole du tuto est dans `${CLAUDE_SKILL_DIR}/../../templates/tuto.md`.
 
 ## Règles
 
-- Le jeton ne s'écrit jamais dans un fichier du projet, ni dans un récapitulatif, ni dans un commit : il vit dans le dossier personnel de la personne, et lui seul.
-- Jamais de mot de passe, jamais de valeur de clé dans la conversation : le jeton d'accès est le seul secret qui s'y colle.
-- Un jeton perdu ne se retrouve pas : on en crée un nouveau et on révoque l'ancien, dans Mon compte, où l'accès se coupe aussi d'un clic.
+- Le jeton de session du connecteur ne s'écrit jamais dans un fichier ni dans un message : il ne vit que dans la commande qui l'emploie.
+- Un jeton d'accès (sans connecteur) ne s'écrit jamais dans un fichier du projet, ni dans un récapitulatif, ni dans un commit : il vit dans le dossier personnel de la personne, et lui seul.
+- Jamais de mot de passe, jamais de valeur de clé dans la conversation : sans connecteur, le jeton d'accès est le seul secret qui s'y colle.
+- Un accès se retire d'un clic dans Mon compte, onglet Connecter Claude ; un jeton perdu ne se retrouve pas : on en crée un nouveau et on révoque l'ancien.
 - Cette skill n'a pas de mode `--auto` : elle est faite de gestes que seule la personne peut faire.

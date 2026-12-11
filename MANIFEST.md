@@ -21,6 +21,7 @@ Les outils que le harnais touche, le droit qu'il se donne sur chacun et par où 
 
 | Outil | Droit | Voie | Accès | Item du coffre | Hôtes gardés | Commandes gardées |
 |---|---|---|---|---|---|---|
+| connecteur-studio | ecriture | mcp | compte | - | - | - |
 | github | lecture | api | compte | - | - | update-hyperbd.mjs |
 | studio-entremondes | ecriture | api | compte | - | app.studio-entremondes.fr, *.r2.cloudflarestorage.com | studio.mjs, bd-lint.mjs |
 

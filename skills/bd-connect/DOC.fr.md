@@ -1,6 +1,6 @@
 # /bd-connect
 
-Relie Claude Code à l'atelier du Studio Entremondes pour qu'il puisse y travailler : enregistre un jeton d'accès, vérifie qu'il fonctionne, et fait le point sur tes clés.
+Relie Claude à l'atelier du Studio Entremondes pour qu'il puisse y travailler : par le connecteur studio-entremondes, où tu te connectes avec ton compte sans rien copier, ou par un jeton d'accès si tu le préfères. Vérifie que l'accès fonctionne et fait le point sur tes clés.
 
 ## Quand l'utiliser
 
@@ -14,11 +14,15 @@ Une option : `--url` suivi d'une adresse relie une autre adresse que l'atelier o
 
 Claude montre l'avancement sous la forme d'une courte liste à cocher.
 
-1. **Y a-t-il déjà un accès ?** Claude vérifie. S'il y en a un, il te dit à quel compte il appartient et où en sont tes clés, puis te propose de le garder tel quel ou de relier un autre compte. Si tu le gardes, c'est fini.
+1. **Le connecteur** : HyperBD déclare le connecteur « studio-entremondes ». Claude regarde s'il est branché. S'il l'est, il te dit à quel compte il appartient, ses droits et où en sont tes clés. Sinon, il te dit comment le connecter une fois, sans rien copier :
+   - dans Claude Code, tu tapes `/mcp`, tu choisis « studio-entremondes », puis « Authenticate » ;
+   - dans l'application Claude, tu ouvres les connecteurs (Paramètres, Connecteurs), tu trouves « studio-entremondes » et tu cliques sur « Connecter ».
 
-2. **Obtenir un jeton** : le jeton est ce qui permet à Claude d'agir en ton nom. Tu le crées toi-même :
-   - tu ouvres « Mon compte » dans l'atelier, onglet « Clés API » ;
-   - dans « Jetons d'API », tu cliques « Créer un jeton » (tu le nommes par exemple « Claude Code », et tu gardes les trois droits cochés : Lire, Écrire, Générer) ;
+   L'atelier s'ouvre : tu te connectes, tu laisses les trois droits cochés (Lire, Écrire, Générer) et tu cliques sur « Autoriser ». Pour les fichiers et les commandes qui enchaînent plusieurs gestes, Claude demande au connecteur un jeton de session d'une heure, qu'il passe à son script sans jamais l'écrire dans un fichier.
+
+2. **Par un jeton, si tu le préfères** (ou si ton assistant ne sait pas brancher un connecteur) : le jeton est ce qui permet à Claude d'agir en ton nom. Claude vérifie d'abord s'il y en a déjà un. Sinon, tu le crées toi-même :
+   - tu ouvres « Mon compte » dans l'atelier, onglet « Connecter Claude », partie « Clé d'API » ;
+   - tu cliques « Créer un jeton » (tu le nommes par exemple « Claude Code », et tu gardes les trois droits cochés : Lire, Écrire, Générer) ;
    - tu le copies : il n'est affiché qu'une fois. Garde-le pour Claude Code seulement : si un jour tu veux couper cet accès, il suffira de révoquer ce jeton-là.
 
    Claude te propose ensuite deux façons de le lui donner, en te disant ce que chacune implique :
@@ -33,27 +37,29 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher.
    - Topaz sert à agrandir les images avant l'impression. Sans elle, tout marche, sauf l'agrandissement final ;
    - Bria sert à prolonger les pages au-delà de la coupe (le fond perdu du master d'impression). Sans elle, le fond perdu se fait en miroir, gratuitement.
 
-   Les clés se collent dans « Mon compte », chacune avec sa marche à suivre. Claude ne les saisit jamais lui-même et ne te demande jamais leur valeur. Si tu en colles une dans la conversation, il ne l'utilise pas et te renvoie vers « Mon compte ». Le jeton d'accès est le seul secret qui peut passer par la conversation.
+   Les clés se collent dans « Mon compte », onglet « Clés API », chacune avec sa marche à suivre. Claude ne les saisit jamais lui-même et ne te demande jamais leur valeur. Si tu en colles une dans la conversation, il ne l'utilise pas et te renvoie vers « Mon compte ». Par le connecteur, aucun secret ne passe par la conversation ; sans lui, le jeton d'accès est le seul.
 
-   Claude vérifie aussi les droits de ton jeton. Il en faut trois pour tout le métier : lire l'atelier, écrire (les textes, le scénario, le lettrage, lancer les exports) et générer (dessiner, retoucher, agrandir une image). Un jeton créé sans le droit de générer suffit pour écrire un scénario, pas pour produire : Claude te le dit tout de suite, et te propose d'en créer un avec les trois droits plutôt que de le découvrir au premier dessin.
+   Claude vérifie aussi les droits de ton accès. Il en faut trois pour tout le métier : lire l'atelier, écrire (les textes, le scénario, le lettrage, lancer les exports) et générer (dessiner, retoucher, agrandir une image). Un accès sans le droit de générer suffit pour écrire un scénario, pas pour produire : Claude te le dit tout de suite, et te propose de refaire la connexion (ou un jeton) avec les trois droits plutôt que de le découvrir au premier dessin.
 
 5. **Ce qui est accessible** : Claude te présente tes projets en une courte liste (titre, nombre de planches). S'il n'y en a aucun, il te dit qu'on pourra en créer un au moment de démarrer une bande dessinée. Il termine en t'annonçant que l'atelier est relié, avec une phrase sur ce qui est possible maintenant.
 
 ## Ce que ça crée pour vous
 
-- Le jeton d'accès enregistré dans ton dossier personnel, et là seulement : jamais dans un fichier du projet ni dans un récapitulatif. Si tu l'as collé dans la conversation, il reste aussi dans son historique
-- Un point clair sur tes clés et sur les droits de ton jeton
+- Par le connecteur : un accès accordé par ton compte, visible et retirable dans « Mon compte », onglet « Connecter Claude ». Rien n'est enregistré sur ton ordinateur
+- Par un jeton : le jeton enregistré dans ton dossier personnel, et là seulement, jamais dans un fichier du projet ni dans un récapitulatif. Si tu l'as collé dans la conversation, il reste aussi dans son historique
+- Un point clair sur tes clés et sur les droits de ton accès
 - La liste de tes projets dans l'atelier
 
 Ce qui n'est pas fait :
 
 - Aucune clé n'est saisie par Claude : c'est toi qui les colles dans « Mon compte »
 - Aucun projet n'est créé
-- Aucun mot de passe ne t'est demandé : le jeton suffit
+- Claude ne te demande jamais ton mot de passe : tu te connectes toi-même sur la page de l'atelier
 
-Un jeton perdu ne se retrouve pas : tu en crées un nouveau et tu révoques l'ancien. Pour couper l'accès de Claude, tu révoques le jeton dans « Mon compte » : c'est immédiat.
+Un jeton perdu ne se retrouve pas : tu en crées un nouveau et tu révoques l'ancien. Pour couper l'accès de Claude, tu le retires dans « Mon compte », onglet « Connecter Claude » : c'est immédiat.
 
 ## Prérequis
 
 - Node.js sur ton ordinateur
-- Un compte sur l'atelier : le jeton se crée dans son « Mon compte »
+- Un compte sur l'atelier
+- Pour le connecteur : un assistant qui sait brancher un connecteur (Claude Code, l'application Claude)

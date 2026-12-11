@@ -62,9 +62,34 @@ que vous avez installé est bien ce qui a été publié.
   sous Windows, la conversation en cours ne voit pas encore Node.js : Claude
   vous demande de le relancer plutôt que de continuer sans son garde-fou.
 
+## Le connecteur de l'atelier
+
+Le plugin déclare un connecteur, **studio-entremondes**
+(`https://app.studio-entremondes.fr/mcp`, fichier `.mcp.json`). Vous le
+connectez une fois avec votre compte de l'atelier, dans votre navigateur, en
+choisissant ce que Claude peut faire (lire, écrire, générer) : aucun jeton à
+copier, rien d'enregistré sur votre ordinateur. L'accès se retire d'un clic
+dans Mon compte, onglet « Connecter Claude ».
+
+Pour son script (les fichiers, les commandes qui enchaînent plusieurs gestes),
+Claude demande au connecteur un **jeton de session d'une heure**, avec les
+mêmes droits, qu'il passe à chaque commande en variable d'environnement
+(`STUDIO_SESSION`). Ce jeton n'est jamais écrit dans un fichier ; il passe par
+la conversation, le temps de sa vie, et cesse de valoir dès que l'accès est
+retiré.
+
+Le connecteur annonce ses retraits (outil `retirer`) comme destructeurs : Claude
+vous demande votre accord avant. Le garde-fou du plugin, lui, ne voit que les
+commandes et les fichiers : un retrait fait par le connecteur ne passe pas par
+lui.
+
+Le jeton d'accès d'avant (`/bd-connect`, ci-dessous) reste possible, pour qui
+préfère une clé ou pour un assistant qui ne sait pas brancher un connecteur.
+
 ## Ce qu'il touche sur votre machine
 
-- `~/.hyperbd/acces.json` : l'adresse de l'atelier et le jeton d'accès que vous
+- `~/.hyperbd/acces.json`, seulement si vous passez par un jeton plutôt que par
+  le connecteur : l'adresse de l'atelier et le jeton d'accès que vous
   avez donné à `/bd-connect`. Sur macOS et Linux, le fichier est réservé à
   votre compte (mode 0600, réappliqué à chaque écriture). Sous Windows, ce mode
   ne protège rien : le fichier est protégé seulement par les droits de votre
@@ -92,7 +117,7 @@ que vous avez installé est bien ce qui a été publié.
 ## Ce qu'il fait sur le réseau
 
 - **L'atelier**, et lui seul : `app.studio-entremondes.fr` (ou l'adresse que vous
-  avez donnée à `/bd-connect`), avec votre jeton. C'est là que vivent les
+  avez donnée à `/bd-connect`), par le connecteur ou avec votre jeton. C'est là que vivent les
   scénarios, les planches et les images.
 - Pour la mise à jour : l'atelier et `github.com`, sans jeton, pour lire la
   version publiée et télécharger l'archive et sa signature.

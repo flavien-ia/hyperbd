@@ -8,7 +8,7 @@ Juste après avoir installé le plugin, avant ta première bande dessinée. Tu p
 
 Tu la relances telle quelle si une installation s'est arrêtée en route : elle reprend ses vérifications depuis le début et passe ce qui est déjà en place.
 
-Cette commande n'a pas de mode automatique : elle est faite de gestes qui ne reviennent qu'à toi (créer un jeton, renseigner tes clés).
+Cette commande n'a pas de mode automatique : elle est faite de gestes qui ne reviennent qu'à toi (te connecter à l'atelier, renseigner tes clés).
 
 ## Comment ça se passe
 
@@ -20,16 +20,11 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher.
 
    Sur un ordinateur protégé par une entreprise, Claude ne fait qu'une tentative : si elle est refusée, il ne cherche aucun contournement et te prépare un message pour ton service informatique. Si Node.js ne répond toujours pas après son installation, Claude te demande de fermer et rouvrir Claude, puis de relancer `/start-hyperbd`.
 
-2. **L'atelier** : Claude regarde s'il a déjà un accès à ton atelier. Si oui, il te dit à quel compte il appartient et passe aux clés. Sinon, il lui faut un jeton d'accès, que tu crées toi-même :
-   - tu ouvres « Mon compte » dans l'atelier, onglet « Clés API » ;
-   - dans « Jetons d'API », tu cliques « Créer un jeton » (tu le nommes par exemple « Claude Code », et tu gardes les trois droits cochés : Lire, Écrire, Générer) ;
-   - tu le copies et tu le colles dans la conversation. Il ne sera plus affiché ensuite.
+2. **L'atelier** : HyperBD déclare le connecteur « studio-entremondes ». Claude regarde s'il est branché. Si oui, il te dit à quel compte il appartient et passe aux clés. Sinon, il te dit comment le connecter une fois, sans rien copier : dans Claude Code, `/mcp`, puis « studio-entremondes » et « Authenticate » ; dans l'application Claude, les connecteurs (Paramètres, Connecteurs), puis « Connecter » sur « studio-entremondes ». L'atelier s'ouvre : tu te connectes, tu laisses les trois droits cochés (Lire, Écrire, Générer) et tu cliques sur « Autoriser ».
 
-   C'est le seul moment où quelque chose de secret se colle dans la conversation, et Claude te le dit. Il te dit aussi que le jeton restera dans l'historique de la conversation : c'est pour cela qu'on en crée un exprès pour Claude Code, que tu révoques d'un clic. Si tu préfères qu'il ne passe jamais par la conversation, tu peux le taper toi-même dans un terminal, comme le propose `/bd-connect`.
+   Si tu préfères une clé d'API, ou si ton assistant ne sait pas brancher un connecteur, Claude passe par un jeton d'accès, que tu crées dans « Mon compte », onglet « Connecter Claude », et que tu lui donnes dans la conversation ou tapes toi-même dans un terminal, comme le propose `/bd-connect`.
 
-   Le jeton est vérifié avant d'être enregistré, dans ton dossier personnel. S'il est refusé, c'est le plus souvent qu'il a été tronqué à la copie : Claude te propose de recommencer.
-
-   Claude vérifie aussi les droits de ton jeton. Il en faut trois pour tout le métier : lire l'atelier, écrire (les textes, le scénario, le lettrage, lancer les exports) et générer (dessiner, retoucher, agrandir une image). Un jeton créé sans le droit de générer suffit pour écrire un scénario, pas pour produire : Claude te le dit tout de suite, et te propose d'en créer un avec les trois droits plutôt que de le découvrir au premier dessin.
+   Claude vérifie aussi les droits de ton accès. Il en faut trois pour tout le métier : lire l'atelier, écrire (les textes, le scénario, le lettrage, lancer les exports) et générer (dessiner, retoucher, agrandir une image). Un accès sans le droit de générer suffit pour écrire un scénario, pas pour produire : Claude te le dit tout de suite, et te propose de refaire la connexion avec les trois droits plutôt que de le découvrir au premier dessin.
 
 3. **Les clés** : l'atelier dit lesquelles sont déjà en place. Pour chaque clé absente, Claude t'explique à quoi elle sert, ce qu'elle coûte et comment l'obtenir. Puis c'est toi qui la colles dans « Mon compte », onglet « Clés API » : tu cliques sur la carte du service pour l'ouvrir, tu colles la clé, puis « Vérifier et enregistrer ». Le mode d'emploi détaillé est aussi écrit dans chaque carte, une fois ouverte (« Comment obtenir la clé »). Tu dis à Claude quand c'est fait, et il revérifie.
 
@@ -50,8 +45,8 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher.
 ## Ce que ça crée pour vous
 
 - Node.js sur ton ordinateur, s'il manquait
-- Le jeton d'accès à l'atelier, enregistré dans ton dossier personnel et nulle part ailleurs : ni dans un fichier du projet, ni dans un récapitulatif
-- Un point clair sur les droits de ton jeton et sur tes clés : lesquelles sont en place, lesquelles manquent, lesquelles peuvent attendre
+- L'accès de Claude à ton atelier : par le connecteur, un accès accordé par ton compte, retirable dans « Mon compte », sans rien d'enregistré sur ton ordinateur ; par un jeton, le jeton enregistré dans ton dossier personnel et nulle part ailleurs
+- Un point clair sur les droits de ton accès et sur tes clés : lesquelles sont en place, lesquelles manquent, lesquelles peuvent attendre
 - Le mode tuto activé, si tu l'as demandé
 
 Ce qui n'est pas fait :
@@ -62,7 +57,7 @@ Ce qui n'est pas fait :
 ## Prérequis
 
 - Le plugin HyperBD installé
-- Un compte sur l'atelier : le jeton et les clés se règlent dans son « Mon compte »
+- Un compte sur l'atelier : l'accès de Claude et les clés se règlent dans son « Mon compte »
 - Pour la clé OpenAI : un compte OpenAI avec un moyen de paiement (sans crédit, elle est refusée)
 - Pour la clé Cloudflare R2 : un compte Cloudflare, avec une carte bancaire même pour l'offre gratuite
 - Pour Topaz et Bria, le jour de l'impression : un compte chez chacun, avec un premier lot de crédits pour Topaz et un moyen de paiement pour Bria

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "studio-entremondes": {
+      "type": "http",
+      "url": "https://app.studio-entremondes.fr/mcp"
+    }
+  }
+}

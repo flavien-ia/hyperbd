@@ -8,7 +8,7 @@ Right after installing the plugin, before your first comic book. You can also sa
 
 Run it again as it is if an installation stopped halfway: it goes through its checks from the start and skips what is already in place.
 
-This command has no automatic mode: it is made of gestures that are yours alone (creating a token, entering your keys).
+This command has no automatic mode: it is made of gestures that are yours alone (connecting to the workshop, entering your keys).
 
 ## How it works
 
@@ -20,16 +20,11 @@ Claude shows progress as a short checklist.
 
    On a computer protected by a company, Claude tries once only: if it is refused, it looks for no way around and prepares a message for your IT team. If Node.js still does not answer after its installation, Claude asks you to close and reopen Claude, then to run `/start-hyperbd` again.
 
-2. **The workshop**: Claude checks whether it already has access to your workshop. If it does, it tells you which account the access belongs to and moves on to the keys. Otherwise it needs an access token, which you create yourself:
-   - you open "Mon compte" (My account) in the workshop, "Clés API" (API keys) tab;
-   - under "Jetons d'API" (API tokens), you click "Créer un jeton" (Create a token), name it for instance "Claude Code", and keep the three rights ticked: Read, Write, Generate;
-   - you copy it and paste it into the conversation. It will not be shown again.
+2. **The workshop**: HyperBD declares the "studio-entremondes" connector. Claude checks whether it is connected. If it is, it tells you which account it belongs to and moves on to the keys. If not, it tells you how to connect it once, without copying anything: in Claude Code, `/mcp`, then "studio-entremondes" and "Authenticate"; in the Claude app, the connectors (Settings, Connectors), then "Connect" on "studio-entremondes". The workshop opens: you sign in, keep the three rights ticked (Read, Write, Generate) and click "Autoriser" (Authorize).
 
-   This is the only moment when something secret is pasted into the conversation, and Claude tells you so. It also tells you that the token will stay in the conversation history: that is why you create one just for Claude Code, which you can revoke in one click. If you would rather it never went through the conversation, you can type it yourself in a terminal, as `/bd-connect` offers.
+   If you prefer an API key, or if your assistant cannot connect a connector, Claude uses an access token, which you create in "Mon compte" (My account), "Connecter Claude" (Connect Claude) tab, and give it in the conversation or type yourself in a terminal, as `/bd-connect` offers.
 
-   The token is checked before it is saved, in your personal folder. If it is refused, most often it was cut short when copied: Claude offers to start again.
-
-   Claude also checks the rights of your token. Three are needed for the whole craft: reading the workshop, writing (the texts, the scenario, the lettering, launching exports) and generating (drawing, retouching, enlarging an image). A token created without the right to generate is enough to write a scenario, not to produce: Claude tells you right away, and offers to create one with all three rights rather than finding out at the first drawing.
+   Claude also checks the rights of your access. Three are needed for the whole craft: reading the workshop, writing (the texts, the scenario, the lettering, launching exports) and generating (drawing, retouching, enlarging an image). An access without the right to generate is enough to write a scenario, not to produce: Claude tells you right away, and offers to redo the connection with all three rights rather than finding out at the first drawing.
 
 3. **The keys**: the workshop says which ones are already in place. For each missing key, Claude explains what it is for, what it costs and how to get it. Then you paste it yourself into "Mon compte", "Clés API" tab: you click the service's card to open it, paste the key, then "Vérifier et enregistrer" (Check and save). The detailed instructions are also written in each card, once opened ("Comment obtenir la clé", How to get the key). You tell Claude when it is done, and it checks again.
 
@@ -50,8 +45,8 @@ Claude shows progress as a short checklist.
 ## What it creates for you
 
 - Node.js on your computer, if it was missing
-- The access token to the workshop, saved in your personal folder and nowhere else: not in a project file, not in a summary
-- A clear picture of your token's rights and of your keys: which are in place, which are missing, which can wait
+- Claude's access to your workshop: through the connector, an access granted by your account, removable in "Mon compte", with nothing saved on your computer; through a token, the token saved in your personal folder and nowhere else
+- A clear picture of your access rights and of your keys: which are in place, which are missing, which can wait
 - The tutorial mode switched on, if you asked for it
 
 What is not done:
@@ -62,7 +57,7 @@ What is not done:
 ## Prerequisites
 
 - The HyperBD plugin installed
-- An account on the workshop: the token and the keys are set in its "Mon compte"
+- An account on the workshop: Claude's access and the keys are set in its "Mon compte"
 - For the OpenAI key: an OpenAI account with a payment method (without credit, it is refused)
 - For the Cloudflare R2 key: a Cloudflare account, with a bank card even for the free offer
 - For Topaz and Bria, on printing day: an account with each, with a first batch of credits for Topaz and a payment method for Bria

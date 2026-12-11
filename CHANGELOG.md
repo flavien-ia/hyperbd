@@ -6,6 +6,9 @@ n'avaient pas de journal : l'historique git en tient lieu.
 
 ## À venir
 
+### Nouveautés
+- **Le connecteur de l'atelier.** HyperBD se branche à l'atelier par le connecteur « studio-entremondes » : tu le connectes une fois avec ton compte (dans Claude Code, `/mcp` ; dans l'application Claude, les connecteurs), en choisissant ce que Claude peut faire. Plus de jeton à créer ni à coller, rien d'enregistré sur ton ordinateur, et l'accès se retire d'un clic dans Mon compte, onglet « Connecter Claude ». Le jeton d'accès reste possible si tu le préfères.
+
 ### Améliorations
 - **Node.js s'installe d'office quand il manque.** `/start-hyperbd` ne demande plus ton accord avant de l'installer : il te dit ce qui s'installe, puis le fait. Il n'installe plus winget ni Homebrew : sans eux, c'est l'installateur officiel de nodejs.org qui sert.
 

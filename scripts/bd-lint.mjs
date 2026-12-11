@@ -215,8 +215,14 @@ function adresseAtelier(url, autreHote) {
 
 async function appel(chemin) {
   const f = join(homedir(), ".hyperbd", "acces.json");
-  if (!existsSync(f)) throw new Error("Aucun accès enregistré (`/start-hyperbd`).");
-  const { url, token, autreHote } = JSON.parse(readFileSync(f, "utf8"));
+  // Branché au connecteur : le jeton de session passé en variable, jamais écrit sur le disque.
+  const session = process.env.STUDIO_SESSION?.trim();
+  if (!session && !existsSync(f)) {
+    throw new Error("Aucun accès : le jeton de session du connecteur (STUDIO_SESSION), ou `/start-hyperbd`.");
+  }
+  const { url, token, autreHote } = session
+    ? { url: `https://${ATELIER_OFFICIEL}`, token: session, autreHote: false }
+    : JSON.parse(readFileSync(f, "utf8"));
   const r = await fetch(`${adresseAtelier(url, autreHote === true)}/api/v1${chemin}`, {
     headers: { authorization: `Bearer ${token}` },
   });
