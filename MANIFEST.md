@@ -12,7 +12,7 @@ L'identifiant est aussi le nom du plugin.
 |---|---|
 | Identifiant | hyperbd |
 | Nom | HyperBD |
-| Version | 0.18.0 |
+| Version | 0.19.0 |
 | Langue | fr |
 
 ## Outils

@@ -4,7 +4,7 @@ Chaque version publiée a son entrée ici, écrite pour les gens qui utilisent l
 plugin, pas pour ceux qui le développent. Les versions antérieures à la 0.5.0
 n'avaient pas de journal : l'historique git en tient lieu.
 
-## À venir
+## 0.19.0 (2026-12-11)
 
 ### Nouveautés
 - **Le connecteur de l'atelier.** HyperBD se branche à l'atelier par le connecteur « studio-entremondes » : tu le connectes une fois avec ton compte (dans Claude Code, `/mcp` ; dans l'application Claude, les connecteurs), en choisissant ce que Claude peut faire. Plus de jeton à créer ni à coller, rien d'enregistré sur ton ordinateur, et l'accès se retire d'un clic dans Mon compte, onglet « Connecter Claude ». Le jeton d'accès reste possible si tu le préfères.
