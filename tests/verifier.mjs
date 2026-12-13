@@ -1,5 +1,5 @@
 // Vérification STATIQUE du plugin : tout ce qui se contrôle sans serveur.
-// À lancer avant chaque version : node scripts/verifier.mjs Chaque contrôle dit ce qu'il vérifie et échoue en nommant le
+// À lancer avant chaque version : node tests/verifier.mjs Chaque contrôle dit ce qu'il vérifie et échoue en nommant le
 // fichier fautif, pas en comptant des erreurs anonymes.
 
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
@@ -82,7 +82,7 @@ function* scriptsDe(dir) {
     else if (e.endsWith(".mjs")) yield p;
   }
 }
-const scripts = [...scriptsDe(join(RACINE, "scripts"))];
+const scripts = [...scriptsDe(join(RACINE, "scripts")), ...scriptsDe(join(RACINE, "tests"))];
 for (const f of scripts) {
   try {
     execFileSync(process.execPath, ["--check", f], { stdio: "pipe" });
@@ -263,15 +263,15 @@ ok(avecDroits.length === 0, "aucune skill ne s'accorde de droits d'office", avec
 }
 
 // ── La mise à jour : ce qu'elle promet selon l'endroit où vit le plugin ────
-// Une vraie installation, dans des dossiers jetables (scripts/update/recette-place.mjs),
+// Une vraie installation, dans des dossiers jetables (tests/recette-place.mjs),
 // signature comprise : une clé jetable signe, une archive modifiée est refusée.
-const recettePlace = spawnSync(process.execPath, [join(RACINE, "scripts/update/recette-place.mjs")], { encoding: "utf8" });
+const recettePlace = spawnSync(process.execPath, [join(RACINE, "tests/recette-place.mjs")], { encoding: "utf8" });
 if (recettePlace.status !== 0) console.log(recettePlace.stdout + recettePlace.stderr);
 ok(recettePlace.status === 0, "la mise à jour ne promet une sauvegarde que là où elle dure, et n'installe que ce qui est signé");
 
-// ── Le client, contre un faux atelier local (scripts/recette-client.mjs) ────
+// ── Le client, contre un faux atelier local (tests/recette-client.mjs) ────
 // Ce que le client envoie ou refuse d'envoyer, sans réseau et sans dépense.
-const recetteClient = spawnSync(process.execPath, [join(RACINE, "scripts/recette-client.mjs")], { encoding: "utf8" });
+const recetteClient = spawnSync(process.execPath, [join(RACINE, "tests/recette-client.mjs")], { encoding: "utf8" });
 if (recetteClient.status !== 0) console.log(recetteClient.stdout + recetteClient.stderr);
 ok(recetteClient.status === 0, "le client envoie ce qu'il doit (couverture, rangement des lots, options retirées)");
 

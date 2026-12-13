@@ -1,6 +1,6 @@
 // archive-projet.mjs : l'archive complète d'un projet de l'atelier, fabriquée
 // sur cette machine. Commun à HyperBD et HyperMovie (fichier identique dans les
-// deux plugins, comparé par `scripts/verifier.mjs` d'HyperMovie).
+// deux plugins, comparé par le vérificateur d'HyperMovie).
 //
 // La même archive que le bouton « Exporter le projet » de l'atelier : les
 // lignes du projet (et de son univers), tous ses fichiers, et un sommaire

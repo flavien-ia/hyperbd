@@ -1,2 +1,4 @@
 # Ce qui ne sert qu'à publier HyperBD reste chez son auteur, hors de l'archive.
 scripts/publication/
+# Les tests restent dans le dépôt : un harnais se distribue sans eux.
+tests/

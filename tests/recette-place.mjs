@@ -16,9 +16,9 @@
 // signature passe, qu'une archive modifiée, une signature d'une autre clé, une signature
 // absente, une clé installée absente ou un ssh-keygen introuvable sont refusés.
 //
-//   node scripts/update/recette-place.mjs
+//   node tests/recette-place.mjs
 //
-// Lancée aussi par scripts/verifier.mjs. Aucun réseau, rien d'écrit hors du dossier jetable.
+// Lancée aussi par tests/verifier.mjs. Aucun réseau, rien d'écrit hors du dossier jetable.
 
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -29,7 +29,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const NOM = "hyperbd";
-const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const { placeDuPlugin } = await import(pathToFileURL(join(RACINE, "scripts", "plugin-place.mjs")).href);
 const { verifierSignature, trouverSshKeygen, PRINCIPAL } = await import(pathToFileURL(join(RACINE, "scripts", "update", "signature.mjs")).href);
 

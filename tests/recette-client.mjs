@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const STUDIO = join(dirname(fileURLToPath(import.meta.url)), "studio.mjs");
+const STUDIO = join(dirname(fileURLToPath(import.meta.url)), "..", "scripts", "studio.mjs");
 const maison = mkdtempSync(join(tmpdir(), "hyperbd-essai-"));
 mkdirSync(join(maison, ".hyperbd"));
 
