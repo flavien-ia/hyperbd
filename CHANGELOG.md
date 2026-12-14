@@ -4,6 +4,11 @@ Chaque version publiée a son entrée ici, écrite pour les gens qui utilisent l
 plugin, pas pour ceux qui le développent. Les versions antérieures à la 0.5.0
 n'avaient pas de journal : l'historique git en tient lieu.
 
+## À venir
+
+### Corrections
+- Les descriptions de 16 commandes s'écrivent dans un format que toutes les IA savent lire.
+
 ## 0.19.0 (2026-12-11)
 
 ### Nouveautés

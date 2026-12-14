@@ -20,12 +20,21 @@
 //
 // Exit codes: 0 no error, 1 at least one error, 2 usage.
 
+import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { listOption, parseArgs, usage } from "./lib/args.mjs";
-import { isTextFile, listFiles, readIgnore, readJson, readText, sizeOf } from "./lib/fs.mjs";
+import { testGaps } from "./lib/archive.mjs";
+import { isTextFile, listFiles, listWorkingCopies, readIgnore, readJson, readText, sizeOf, WORKING_COPIES } from "./lib/fs.mjs";
 import { guardsWithoutFallback, hasNodeAlert } from "./lib/node-alert.mjs";
-import { inspect, isManifestText, manifestPath } from "./lib/manifest.mjs";
+import { inspect, isManifestText, manifestPath, PENDING_HEADING } from "./lib/manifest.mjs";
+
+/** True when version a comes before version b (three numbers each). */
+const olderVersion = (a, b) => {
+  const [x, y] = [a, b].map((s) => String(s).split(".").map(Number));
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] < y[i];
+  return false;
+};
 import { findPersonalPaths, findSecrets } from "./lib/scan.mjs";
 import { commonSkillName, docProblems, frontmatterProblems, leftOut, listSkills, MAX_PLUGIN_DESCRIPTION, missingUseRules, NAMED_SKILLS, needsUseRules } from "./lib/skills.mjs";
 import { findLongDashes, findUnicodeEscapes } from "./lib/words.mjs";
@@ -213,6 +222,28 @@ if (wants("structure")) {
       if (/\{\{[a-z_]+\}\}/.test(l)) add("structure", "S09", "Marqueur du gabarit non remplacé.", { file: f, line: i + 1 });
     });
   }
+  // The tests of a harness stay with its author: in the `tests` folder of its root, saved with
+  // the rest, never in what people install (lib/archive.mjs says what is left out).
+  {
+    const gaps = testGaps(dir);
+    for (const f of gaps.shipped)
+      add("structure", "S14", `Fichier de test hors d'un dossier « tests » : ${f}. Il partirait dans l'archive et dans la copie posée sur un poste.`, {
+        file: f,
+        fix: "Le ranger dans le dossier tests, à la racine du harnais.",
+      });
+    for (const d of gaps.elsewhere)
+      add("structure", "S15", `Des tests sont rangés ailleurs que dans le dossier « tests » de la racine : ${d}.`, {
+        file: /\.[a-z0-9]+$/i.test(d) ? d : `${d}/`,
+        level: "avertissement",
+        fix: "Les remonter dans le dossier tests de la racine, avec l'accord de l'auteur : un seul endroit pour les tests d'un harnais.",
+      });
+    for (const c of gaps.cited)
+      add("structure", "S16", `Ce fichier part avec le harnais et cite ${c.what}, qui est dans un dossier « tests » et ne part pas : chez la personne, il le chercherait en vain.`, {
+        file: c.file,
+        line: c.line,
+        fix: "Sortir du dossier tests ce dont le harnais a besoin pour tourner, ou retirer la mention.",
+      });
+  }
 }
 
 // ── Hygiene ──────────────────────────────────────────────────────────
@@ -231,6 +262,24 @@ if (wants("hygiene")) {
     for (const l of findUnicodeEscapes(t)) add("hygiene", "H05", "Échappement \\uXXXX au lieu du vrai caractère.", { file: f, line: l });
     if (f.endsWith(".md") && !ignored(f)) for (const l of findLongDashes(t)) add("hygiene", "H06", "Tiret cadratin ou demi-cadratin.", { file: f, line: l, level: "avertissement" });
   }
+  // A working copy of Claude Code is not read (it is another copy of the repository), but work it
+  // alone holds would stay behind an export: files not committed, commits the harness lacks.
+  for (const name of listWorkingCopies(dir)) {
+    const copy = join(dir, WORKING_COPIES, name);
+    const git = (where, ...args) => spawnSync("git", ["-C", where, ...args], { encoding: "utf8", windowsHide: true });
+    const status = git(copy, "status", "--porcelain");
+    if (status.error || status.status !== 0) continue;
+    const pending = status.stdout.split("\n").filter(Boolean).length;
+    const head = git(copy, "rev-parse", "--verify", "-q", "HEAD").stdout?.trim();
+    const ahead = head ? Number(git(dir, "rev-list", "--count", `HEAD..${head}`).stdout?.trim() || 0) : 0;
+    if (!pending && !ahead) continue;
+    const what = [pending ? `${pending} fichier(s) non commité(s)` : null, ahead ? `${ahead} commit(s) absent(s) de la branche courante` : null].filter(Boolean).join(", ");
+    add("hygiene", "H07", `Copie de travail ${name} : ${what}. Ce travail n'est pas dans le harnais et ne partirait pas avec lui.`, {
+      file: `${WORKING_COPIES}/${name}/`,
+      level: "avertissement",
+      fix: "Le commiter et le fusionner d'abord, ou confirmer qu'il attend la version suivante.",
+    });
+  }
   // One version everywhere.
   const v = manifest?.identity.version ?? plugin?.version ?? null;
   if (v) {
@@ -247,8 +296,15 @@ if (wants("hygiene")) {
     }
     const log = read("CHANGELOG.md");
     if (log !== null) {
-      const m = log.split("\n").find((l) => /^##\s.*\d+\.\d+\.\d+/.test(l));
-      seen.push(["CHANGELOG.md", m ? /(\d+\.\d+\.\d+)/.exec(m)[1] : "absente"]);
+      const lines = log.split("\n");
+      const m = lines.find((l) => /^##\s.*\d+\.\d+\.\d+/.test(l));
+      const x = m ? /(\d+\.\d+\.\d+)/.exec(m)[1] : "absente";
+      // A changelog that opens with what is to come ("À venir", "Unreleased") has not written the
+      // entry of the manifest's version yet: the export turns that section into it. Its last
+      // numbered entry may then be older than the manifest's version, never newer.
+      const head = lines.find((l) => /^##\s/.test(l));
+      const pending = head !== undefined && PENDING_HEADING.test(head.trimEnd());
+      if (!(pending && (x === "absente" || olderVersion(x, v)))) seen.push(["CHANGELOG.md", x]);
     }
     for (const [f, x] of seen) {
       if (x !== v) add("hygiene", "H04", `Version ${x} dans ${f}, ${v} dans ${manifest ? "le manifest" : "plugin.json"}.`, { file: f, fix: "Monter la version par le script du manifest (commande bump), qui l'écrit partout." });

@@ -1,6 +1,6 @@
 ---
 name: bd-status
-description: Fait le point sur une bande dessinée en cours dans l'atelier : où en est l'album planche par planche (rien, en cours, image validée, textes validés, page verrouillée), ses langues et ses versions, ce qu'il a coûté jusqu'ici, et ce qu'il reste à faire. Utiliser quand la personne dit « où on en est », « /bd-status », « fais le point sur l'album », « combien ça a coûté », ou avant de reprendre le travail après une pause.
+description: "Fait le point sur une bande dessinée en cours dans l'atelier : où en est l'album planche par planche (rien, en cours, image validée, textes validés, page verrouillée), ses langues et ses versions, ce qu'il a coûté jusqu'ici, et ce qu'il reste à faire. Utiliser quand la personne dit « où on en est », « /bd-status », « fais le point sur l'album », « combien ça a coûté », ou avant de reprendre le travail après une pause."
 argument-hint: "[projet] (nom d'adresse ou titre ; par défaut le seul projet, ou on demande)"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
 ---

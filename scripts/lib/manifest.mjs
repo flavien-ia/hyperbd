@@ -9,7 +9,8 @@
 // A manifest of this Creator has three sections: identity, tools, forbidden.
 // Everything a harness knows, the person who builds it said it. The technical
 // values (lecture, ecriture, mcp, api, compte, coffre, bloquer, demander, the
-// names of the guards) are the same as in the Harness Creator Enterprise, word
+// names of the guards) are the same as in the Harness Creator Enterprise (but the way `cli` and the
+// access `projet`, added here on 2026-12-10, which the Enterprise does not know yet), word
 // for word: a harness may move to the Enterprise one day without its rows
 // being translated. A manifest of the Enterprise (it has sections this one has
 // not) is not read here, and the guards of this Creator leave it alone.
@@ -21,10 +22,15 @@ import { join } from "node:path";
 import { readText, writeText } from "./fs.mjs";
 
 export const MANIFEST_FILE = "MANIFEST.md";
+/** The heading of a changelog section that holds what the next version will bring. */
+export const PENDING_HEADING = /^##\s+\[?(?:à venir|a venir|prochaine version|unreleased|to come|next version)\]?\s*$/i;
 
 export const RIGHTS = ["lecture", "ecriture"];
-export const WAYS = ["mcp", "api", "graphql", "sql", "export", "fichiers"];
-export const ACCESSES = ["compte", "coffre"];
+// `cli`: the command line of the service itself, signed in by the person (a forge, a host).
+export const WAYS = ["mcp", "api", "graphql", "sql", "export", "fichiers", "cli"];
+// `projet`: a key that lives in the project the harness works on (its own environment file), never
+// in the vault of the computer: the manifest names no item for it.
+export const ACCESSES = ["compte", "coffre", "projet"];
 export const TARGETS = ["commande", "chemin"];
 export const RESPONSES = ["bloquer", "demander"];
 export const LANGUAGES = ["fr", "en"];
@@ -314,6 +320,7 @@ export function validateModel(m) {
     if (!WAYS.includes(t.way)) err("M02", `Outil « ${t.id} » : la voie vaut ${WAYS.join(", ")}.`);
     if (!ACCESSES.includes(t.access)) err("M02", `Outil « ${t.id} » : l'accès vaut ${ACCESSES.join(" ou ")}.`);
     if (t.access === "compte" && t.item) err("M02", `Outil « ${t.id} » : un accès par compte n'a pas d'item du coffre.`);
+    if (t.access === "projet" && t.item) err("M02", `Outil « ${t.id} » : une clé qui vit dans le projet n'a pas d'item du coffre.`);
     for (const h of t.hosts) if (!/^[a-z0-9.*-]+(:\d+)?$/i.test(h)) err("M02", `Outil « ${t.id} » : hôte gardé « ${h} » invalide.`);
   }
   const ids = m.tools.map((x) => x.id);

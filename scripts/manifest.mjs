@@ -8,7 +8,7 @@
 //   node scripts/manifest.mjs init --id <id> --name "<name>" [--language fr|en] [--version 0.1.0] [--force]
 //   node scripts/manifest.mjs get [--json] [field]          (field: id, name, version, language, tools, forbidden)
 //   node scripts/manifest.mjs set id|name|version|language <value>
-//   node scripts/manifest.mjs add-tool <tool> --right lecture|ecriture --way <way> --access compte|coffre [--item "<vault item>"] [--hosts a,b] [--commands a,b]
+//   node scripts/manifest.mjs add-tool <tool> --right lecture|ecriture --way <way> --access compte|coffre|projet [--item "<vault item>"] [--hosts a,b] [--commands a,b]
 //   node scripts/manifest.mjs add-forbidden "<text>" [--hook guard-forbidden] [--target commande|chemin] [--pattern "<regex>"] [--response bloquer|demander]
 //   node scripts/manifest.mjs remove-tool <tool>   remove-forbidden "<text>"
 //   node scripts/manifest.mjs validate [--json]
@@ -21,6 +21,7 @@ import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { listOption, parseArgs, usage } from "./lib/args.mjs";
 import { readJson, readText, writeJson, writeText } from "./lib/fs.mjs";
+import { PENDING_HEADING } from "./lib/manifest.mjs";
 import {
   emptyManifest,
   inspect,
@@ -31,6 +32,7 @@ import {
   validateModel,
   VERSION_RE,
   WAYS,
+  ACCESSES,
 } from "./lib/manifest.mjs";
 
 // Git Bash on Windows rewrites an argument that looks like a POSIX path
@@ -55,8 +57,6 @@ const fail = (msg, code = 1) => {
   process.exit(code);
 };
 // The local date: the person reads it in their own day, not in UTC (a release after midnight bore the day before).
-/** The heading of a changelog section that holds what the next version will bring. */
-const PENDING_HEADING = /^##\s+\[?(?:à venir|a venir|prochaine version|unreleased|to come|next version)\]?\s*$/i;
 const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 function load() {
@@ -131,7 +131,7 @@ switch (command) {
   }
   case "add-tool": {
     const id = rest[0];
-    if (!id) usage(`add-tool <outil> --right lecture|ecriture --way <${WAYS.join("|")}> --access compte|coffre [--item ...] [--hosts ...] [--commands ...]`);
+    if (!id) usage(`add-tool <outil> --right lecture|ecriture --way <${WAYS.join("|")}> --access ${ACCESSES.join("|")} [--item ...] [--hosts ...] [--commands ...]`);
     const m = load();
     const existing = m.tools.find((t) => t.id === id);
     const t = existing ?? { id, right: "lecture", way: "", access: "", item: "", hosts: [], commands: [] };
@@ -141,7 +141,7 @@ switch (command) {
     if (args.item !== undefined) t.item = args.item === true ? "" : args.item;
     if (args.hosts !== undefined) t.hosts = listOption(args.hosts);
     if (args.commands !== undefined) t.commands = listOption(args.commands);
-    if (t.access === "compte") t.item = "";
+    if (t.access === "compte" || t.access === "projet") t.item = "";
     if (t.right === "lecture" && !t.hosts.length && !t.commands.length) {
       process.stderr.write(
         `Attention : « ${id} » est ouvert en lecture sans hôte ni commande à surveiller : le garde-fou du plafond ne pourra rien bloquer. ` +

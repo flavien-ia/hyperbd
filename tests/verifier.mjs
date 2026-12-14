@@ -49,6 +49,9 @@ for (const s of skills) {
   // une description porte un chevron, flèches comprises, sans que rien d'autre
   // ne le signale.
   if (desc && /[<>]/.test(desc)) ok(false, `chevron dans la description (Claude Desktop refuse le zip)`, s);
+  // Un « : » ou un « # » dans une valeur sans guillemets n'est pas du YAML : une IA stricte
+  // ne lit pas l'en-tête, et Claude Desktop réécrit le fichier au téléversement.
+  if (desc && !/^["']/.test(desc) && /:(\s|$)|\s#/.test(desc)) ok(false, "description à mettre entre guillemets", s);
 }
 console.log("  ok   frontmatters des 25 skills (nom = dossier, description, sans chevron)");
 

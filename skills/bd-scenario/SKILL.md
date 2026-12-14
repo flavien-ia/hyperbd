@@ -1,6 +1,6 @@
 ---
 name: bd-scenario
-description: Construit le récit dans la vue Scénario de l'atelier : les chapitres et les scènes dans le fil (leurs personnages, leurs lieux, leur budget de planches, qui doit tomber sur le format visé), les alternatives sur l'établi, la mise en scène, les rappels qui relient un setup à son écho, les documents du monde ; puis un audit de cohérence mené par plusieurs relecteurs en parallèle, le pitch d'une page à valider, et le relevé des personnages et des lieux que le récit a fait naître. Vient après l'univers (/bd-univers). Utiliser quand la personne dit « écris le scénario », « /bd-scenario », « on structure l'histoire ».
+description: "Construit le récit dans la vue Scénario de l'atelier : les chapitres et les scènes dans le fil (leurs personnages, leurs lieux, leur budget de planches, qui doit tomber sur le format visé), les alternatives sur l'établi, la mise en scène, les rappels qui relient un setup à son écho, les documents du monde ; puis un audit de cohérence mené par plusieurs relecteurs en parallèle, le pitch d'une page à valider, et le relevé des personnages et des lieux que le récit a fait naître. Vient après l'univers (/bd-univers). Utiliser quand la personne dit « écris le scénario », « /bd-scenario », « on structure l'histoire »."
 argument-hint: "[projet] [--auto]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
 ---

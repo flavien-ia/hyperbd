@@ -1,6 +1,6 @@
 ---
 name: bd-planche-test
-description: La planche test, sur une vraie scène du récit : la preuve que tout le pipeline tient (la direction artistique, les personnages, les décors, la génération des cases puis de la planche, le lettrage). Son pré-vol vérifie que chaque personnage et chaque décor que la scène montre a ses références. Vient après le scénario signé ; c'est elle que le pilote d'album attend, validée, avant de commencer. Utiliser quand la personne dit « la planche test », « /bd-planche-test », « on essaie une planche ».
+description: "La planche test, sur une vraie scène du récit : la preuve que tout le pipeline tient (la direction artistique, les personnages, les décors, la génération des cases puis de la planche, le lettrage). Son pré-vol vérifie que chaque personnage et chaque décor que la scène montre a ses références. Vient après le scénario signé ; c'est elle que le pilote d'album attend, validée, avant de commencer. Utiliser quand la personne dit « la planche test », « /bd-planche-test », « on essaie une planche »."
 argument-hint: "[projet] [--scene <id>] [--auto]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et une clé d'images configurée dans l'atelier."
 ---

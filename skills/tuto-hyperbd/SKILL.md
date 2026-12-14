@@ -1,6 +1,6 @@
 ---
 name: tuto-hyperbd
-description: Le mode tuto, en miroir de l'atelier. Dit où l'on en est des quatre étapes d'accueil (harnais, clés et connexion, premier univers, premier projet : la liste cochée, l'étape courante, le geste à faire des deux côtés), active ou reprend l'accompagnement pas à pas, ou l'arrête. L'avancement est celui que l'atelier affiche dans son Guide, dérivé des mêmes données. Utiliser quand la personne dit « /tuto-hyperbd », « où j'en suis », « guide-moi », « reprends le tuto », « arrête le tuto ».
+description: "Le mode tuto, en miroir de l'atelier. Dit où l'on en est des quatre étapes d'accueil (harnais, clés et connexion, premier univers, premier projet : la liste cochée, l'étape courante, le geste à faire des deux côtés), active ou reprend l'accompagnement pas à pas, ou l'arrête. L'avancement est celui que l'atelier affiche dans son Guide, dérivé des mêmes données. Utiliser quand la personne dit « /tuto-hyperbd », « où j'en suis », « guide-moi », « reprends le tuto », « arrête le tuto »."
 argument-hint: "[--activer | --stop]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un accès à l'atelier (/start-hyperbd)."
 ---

@@ -1,6 +1,6 @@
 ---
 name: start-hyperbd
-description: Prépare tout, une seule fois, pour travailler avec HyperBD : installe Node.js s'il manque, d'office et en le disant, relie Claude à l'atelier par le connecteur studio-entremondes (connexion par le compte, rien à copier) ou, si la personne le préfère, par un jeton d'accès, puis fait le tour des clés d'API (OpenAI et Cloudflare R2, indispensables ; Topaz et Bria, pour l'impression) en expliquant pour chacune à quoi elle sert, ce qu'elle coûte et comment l'obtenir. Utiliser quand la personne dit « /start-hyperbd », « installe HyperBD », « prépare tout », « on commence », ou juste après avoir installé le plugin.
+description: "Prépare tout, une seule fois, pour travailler avec HyperBD : installe Node.js s'il manque, d'office et en le disant, relie Claude à l'atelier par le connecteur studio-entremondes (connexion par le compte, rien à copier) ou, si la personne le préfère, par un jeton d'accès, puis fait le tour des clés d'API (OpenAI et Cloudflare R2, indispensables ; Topaz et Bria, pour l'impression) en expliquant pour chacune à quoi elle sert, ce qu'elle coûte et comment l'obtenir. Utiliser quand la personne dit « /start-hyperbd », « installe HyperBD », « prépare tout », « on commence », ou juste après avoir installé le plugin."
 compatibility: "Agent Skills standard (Claude Code ou Codex). Installe Node.js d'office quand il manque, en le disant à la personne, et rien d'autre : ni winget, ni Homebrew."
 ---
 

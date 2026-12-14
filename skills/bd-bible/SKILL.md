@@ -1,6 +1,6 @@
 ---
 name: bd-bible
-description: Écrit la bible du monde de la bande dessinée, par écrit et sans aucune image : la prémisse (plusieurs pistes contrastées posées sur l'établi, jamais la première venue), puis la bible (cadre, mécaniques et leur coût, forces en présence, conventions verrouillées, graines pour la suite) et le prompt d'univers. Première étape de la phase univers (que /bd-univers enchaîne). Utiliser après le brief, quand la personne dit « la bible », « /bd-bible », « on invente le monde », « la prémisse ».
+description: "Écrit la bible du monde de la bande dessinée, par écrit et sans aucune image : la prémisse (plusieurs pistes contrastées posées sur l'établi, jamais la première venue), puis la bible (cadre, mécaniques et leur coût, forces en présence, conventions verrouillées, graines pour la suite) et le prompt d'univers. Première étape de la phase univers (que /bd-univers enchaîne). Utiliser après le brief, quand la personne dit « la bible », « /bd-bible », « on invente le monde », « la prémisse »."
 argument-hint: "[projet] [--auto]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
 ---

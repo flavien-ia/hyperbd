@@ -56,6 +56,10 @@ export function findSecrets(text) {
       }
       for (const m of line.matchAll(CONNECTION)) {
         const pass = m[2];
+        // The grammar of an address, as a documentation writes it, with its optional parts between
+        // square brackets: one opens right before the colon, and closes right before the at sign.
+        // No password is written there, only the word that stands for it.
+        if (m[1].endsWith("[") && pass.endsWith("]")) continue;
         if (!PLACEHOLDER.test(pass) && !/^(password|motdepasse|pass|secret|pwd)$/i.test(pass) && entropy(pass) >= 2.5) {
           out.push({ line: i + 1, kind: "adresse de connexion avec mot de passe" });
           return;
@@ -77,7 +81,9 @@ const PERSONAL = [
   /(?:^|[\s"'(=`])\/home\/([^/\s"'<>{}$`]+)/,
 ];
 // The names that stand for "someone" in an example: a path with them is not anyone's computer.
-const GENERIC_USERS = new Set(["public", "default", "user", "username", "you", "name", "me", "moi", "utilisateur", "votre-nom", "your-name", "nom", "runner", "runner~1", "shared", "x", "foo", "bar", "first", "prenom", "prénom", "someone", "quelqu-un", "..."]);
+// `runner` and `node` are the accounts of a machine made for one run (a forge's runner, the
+// container of the official Node image): a script that runs there names their home.
+const GENERIC_USERS = new Set(["public", "default", "user", "username", "you", "name", "me", "moi", "utilisateur", "votre-nom", "your-name", "nom", "runner", "runner~1", "node", "shared", "x", "foo", "bar", "first", "prenom", "prénom", "someone", "quelqu-un", "..."]);
 
 /** Paths specific to one computer: [{ line, path }]. */
 export function findPersonalPaths(text) {

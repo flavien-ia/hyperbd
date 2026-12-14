@@ -1,6 +1,6 @@
 ---
 name: bd-audit
-description: Passe l'album entier au crible, par lots traités en parallèle : dates et âges, noms et orthographes, mécaniques du monde, arcs des personnages, rappels sans écho ou sans mise en place, et fidélité aux sources s'il y en a. Consolide, corrige par l'atelier, et consigne ce qui a été propagé. Utiliser à tout moment, et recommandé avant la planche test et avant toute production. Quand la personne dit « vérifie tout », « /bd-audit », « est-ce que ça tient ».
+description: "Passe l'album entier au crible, par lots traités en parallèle : dates et âges, noms et orthographes, mécaniques du monde, arcs des personnages, rappels sans écho ou sans mise en place, et fidélité aux sources s'il y en a. Consolide, corrige par l'atelier, et consigne ce qui a été propagé. Utiliser à tout moment, et recommandé avant la planche test et avant toute production. Quand la personne dit « vérifie tout », « /bd-audit », « est-ce que ça tient »."
 argument-hint: "[projet] [--auto] [--lot chapitre-2]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
 ---

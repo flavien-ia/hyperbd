@@ -1,6 +1,6 @@
 ---
 name: bd-voix
-description: Pose la bible de voix de l'album, personnage par personnage : niveau de langue, rythme, tics, ce qu'il ne dirait jamais, et trois à cinq répliques canoniques. Fait passer aux échantillons une épreuve d'aveugle mesurée (on retire les noms, un juge attribue, le taux est compté) pour prouver que les voix se distinguent vraiment. Arrête aussi les conventions d'écriture du projet. Utiliser après le casting et la direction artistique, quand la personne dit « la bible de voix », « comment ils parlent », « /bd-voix », avant d'écrire le moindre dialogue.
+description: "Pose la bible de voix de l'album, personnage par personnage : niveau de langue, rythme, tics, ce qu'il ne dirait jamais, et trois à cinq répliques canoniques. Fait passer aux échantillons une épreuve d'aveugle mesurée (on retire les noms, un juge attribue, le taux est compté) pour prouver que les voix se distinguent vraiment. Arrête aussi les conventions d'écriture du projet. Utiliser après le casting et la direction artistique, quand la personne dit « la bible de voix », « comment ils parlent », « /bd-voix », avant d'écrire le moindre dialogue."
 argument-hint: "[projet] [--auto]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
 ---

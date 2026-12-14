@@ -1,6 +1,6 @@
 ---
 name: new-bd
-description: Commence une nouvelle bande dessinée : crée le projet dans l'atelier (un titre de travail, un univers neuf ou réutilisé), puis enchaîne sur le brief (/bd-brief) sans que la personne ait à retaper quoi que ce soit. C'est la commande à taper quand on a une idée ou un document et qu'on veut en faire un album. Utiliser quand la personne dit « /new-bd », « nouvelle BD », « on commence une BD », « je veux faire une BD sur… », « nouveau projet ».
+description: "Commence une nouvelle bande dessinée : crée le projet dans l'atelier (un titre de travail, un univers neuf ou réutilisé), puis enchaîne sur le brief (/bd-brief) sans que la personne ait à retaper quoi que ce soit. C'est la commande à taper quand on a une idée ou un document et qu'on veut en faire un album. Utiliser quand la personne dit « /new-bd », « nouvelle BD », « on commence une BD », « je veux faire une BD sur… », « nouveau projet »."
 argument-hint: "[titre de travail] [--source <chemin d'un document>] [--univers <id>]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et un accès à l'atelier (/start-hyperbd)."
 ---

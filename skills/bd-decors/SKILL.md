@@ -1,6 +1,6 @@
 ---
 name: bd-decors
-description: Les lieux de l'album, proposés dans l'univers puis dessinés selon la direction artistique. Deux passes, la même skill : avant le scénario, les lieux du monde que la bible nomme ; après, ceux que les scènes ont fait naître (un lieu qui revient sans décor), et les motifs qui doivent rester identiques. Ne propose et ne dessine que ce qui manque. Utiliser après la direction artistique, ou à la fin du scénario, quand la personne dit « les décors », « les lieux », « /bd-decors ».
+description: "Les lieux de l'album, proposés dans l'univers puis dessinés selon la direction artistique. Deux passes, la même skill : avant le scénario, les lieux du monde que la bible nomme ; après, ceux que les scènes ont fait naître (un lieu qui revient sans décor), et les motifs qui doivent rester identiques. Ne propose et ne dessine que ce qui manque. Utiliser après la direction artistique, ou à la fin du scénario, quand la personne dit « les décors », « les lieux », « /bd-decors »."
 argument-hint: "[projet] [--auto] [--budget <dollars>]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et une clé d'images configurée dans l'atelier."
 ---

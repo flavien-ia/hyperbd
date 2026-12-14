@@ -1,6 +1,6 @@
 ---
 name: bd-univers
-description: Le pilote de la phase univers : fait le point sur ce que l'univers du projet contient déjà (prompt, bible, style, personnages, lieux), puis enchaîne dans l'ordre la bible du monde (/bd-bible), la direction artistique (/bd-da), les personnages (/bd-perso) et les lieux (/bd-decors), en s'arrêtant à chaque décision de l'auteur. Reprend à la première étape qui manque. Utiliser après le brief, quand la personne dit « construis l'univers », « /bd-univers », « on invente le monde », « on fait tout l'univers ».
+description: "Le pilote de la phase univers : fait le point sur ce que l'univers du projet contient déjà (prompt, bible, style, personnages, lieux), puis enchaîne dans l'ordre la bible du monde (/bd-bible), la direction artistique (/bd-da), les personnages (/bd-perso) et les lieux (/bd-decors), en s'arrêtant à chaque décision de l'auteur. Reprend à la première étape qui manque. Utiliser après le brief, quand la personne dit « construis l'univers », « /bd-univers », « on invente le monde », « on fait tout l'univers »."
 argument-hint: "[projet] [--auto] [--budget <dollars>]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js."
 ---

@@ -1,6 +1,6 @@
 ---
 name: bd-planches
-description: Le gros œuvre : produit les planches d'une scène en images, une par une. Vérifie que tout est prêt avant de dépenser (bible graphique, variantes castées, scripts, budget), génère, fait regarder chaque planche par un juge multimodal avec les références sous les yeux, itère ou régénère selon son verdict, valide et dérive le lettrage. Affiche le coût à chaque pas. Utiliser après les dialogues, quand la personne dit « produis les planches », « dessine la scène », « /bd-planches ».
+description: "Le gros œuvre : produit les planches d'une scène en images, une par une. Vérifie que tout est prêt avant de dépenser (bible graphique, variantes castées, scripts, budget), génère, fait regarder chaque planche par un juge multimodal avec les références sous les yeux, itère ou régénère selon son verdict, valide et dérive le lettrage. Affiche le coût à chaque pas. Utiliser après les dialogues, quand la personne dit « produis les planches », « dessine la scène », « /bd-planches »."
 argument-hint: "[projet] [--scene <id>] [--planches id,id] [--budget <dollars>] [--auto]"
 compatibility: "Agent Skills standard (Claude Code ou Codex). Nécessite Node.js et une clé d'images configurée dans l'atelier."
 ---
