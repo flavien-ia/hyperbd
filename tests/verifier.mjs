@@ -15,14 +15,24 @@ const ok = (b, quoi, detail = "") => {
   console.log(`${b ? "  ok  " : " ÉCHEC"} ${quoi}${detail ? ` : ${detail}` : ""}`);
 };
 
-// ── 1. Les deux manifestes, en phase ─────────────────────────────────────────
+// ── 1. Le numéro de version, dans plugin.json seul ───────────────────────────
+// Depuis le Harness Creator du 14/12/2026, le numéro vit dans .claude-plugin/plugin.json et
+// nulle part ailleurs : ni dans l'entrée du catalogue (marketplace.json), ni dans le manifest,
+// ni dans le README. Le journal garde son entrée datée par version.
 const plugin = JSON.parse(readFileSync(join(RACINE, ".claude-plugin/plugin.json"), "utf8"));
 const marche = JSON.parse(readFileSync(join(RACINE, ".claude-plugin/marketplace.json"), "utf8"));
 ok(plugin.name === "hyperbd", "nom du plugin", plugin.name);
-ok(plugin.version === marche.plugins[0].version, "versions en phase", `${plugin.version} / ${marche.plugins[0].version}`);
-// La version vit à trois endroits lisibles par les gens, en plus des manifestes.
+ok(/^\d+\.\d+\.\d+$/.test(String(plugin.version ?? "")), "plugin.json porte le numéro de version", String(plugin.version ?? "absent"));
+const entreesNumerotees = (marche.plugins ?? []).filter((p) => p && Object.prototype.hasOwnProperty.call(p, "version"));
+ok(entreesNumerotees.length === 0, "le catalogue (marketplace.json) ne porte pas de numéro de version", entreesNumerotees.map((p) => `${p.name} ${p.version}`).join(", "));
+const manifestHarnais = readFileSync(join(RACINE, "MANIFEST.md"), "utf8");
+ok(!/^\|\s*Version\s*\|/m.test(manifestHarnais), "le manifest ne porte pas de ligne « Version »");
 const readme = readFileSync(join(RACINE, "README.md"), "utf8");
-ok(readme.includes(`**Version ${plugin.version}.**`), "le README annonce la version du manifeste", plugin.version);
+// Une ligne « Version x.y.z », ou le numéro du moment cité comme version. Une phrase qui parle
+// d'une ancienne version (« depuis la version 0.16.0 ») reste permise.
+const readmeNu = readme.replace(/[*_]/g, "");
+const versionDansReadme = /\bVersion\s*:?\s*v?\d+\.\d+\.\d+/.exec(readmeNu) ?? new RegExp(`\\bversion\\s*:?\\s*v?${String(plugin.version).replace(/\./g, "\\.")}\\b`, "i").exec(readmeNu);
+ok(versionDansReadme === null, "le README ne dit pas le numéro de version", versionDansReadme?.[0] ?? "");
 const changelog = readFileSync(join(RACINE, "CHANGELOG.md"), "utf8");
 // Le titre d'une entrée est celui que l'export écrit : « ## 0.18.0 (2026-12-10) ». Une section
 // « À venir » peut la précéder : elle n'a pas de numéro, l'export la remplace par la version.

@@ -8,6 +8,7 @@ n'avaient pas de journal : l'historique git en tient lieu.
 
 ### Améliorations
 - **Plus besoin de redémarrer après une mise à jour** : `/update-hyperbd` te fait taper `/reload-plugins`, qui charge la nouvelle version dans la conversation en cours. Fermer et rouvrir Claude Code ne sert plus que si la commande n'est pas reconnue.
+- HyperBD suit le Harness Creator du 14 décembre 2026 : son numéro de version n'est plus écrit qu'à un seul endroit, et la page de présentation ne le répète plus. Rien ne change à l'usage, ni à la mise à jour.
 
 ### Corrections
 - Dans Mistral Vibe, la notice d'installation et la mise à jour indiquent la bonne commande pour charger le plugin : `/reload-plugins`.
