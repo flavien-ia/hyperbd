@@ -4,6 +4,14 @@ Chaque version publiée a son entrée ici, écrite pour les gens qui utilisent l
 plugin, pas pour ceux qui le développent. Les versions antérieures à la 0.5.0
 n'avaient pas de journal : l'historique git en tient lieu.
 
+## À venir
+
+### Améliorations
+- **Plus besoin de redémarrer après une mise à jour** : `/update-hyperbd` te fait taper `/reload-plugins`, qui charge la nouvelle version dans la conversation en cours. Fermer et rouvrir Claude Code ne sert plus que si la commande n'est pas reconnue.
+
+### Corrections
+- Dans Mistral Vibe, la notice d'installation et la mise à jour indiquent la bonne commande pour charger le plugin : `/reload-plugins`.
+
 ## 0.19.1 (2026-12-14)
 
 ### Corrections

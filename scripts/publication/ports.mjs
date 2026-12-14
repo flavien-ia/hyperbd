@@ -163,7 +163,7 @@ function notice(cible, version) {
     ],
     vibe: [
       `1. Placez le dossier \`plugins\` de cette archive dans ${ou}. Vous devez obtenir \`.vibe/plugins/${PLUGIN}\` dans votre dossier utilisateur. Si le dossier \`plugins\` existe déjà, ajoutez-y simplement \`${PLUGIN}\`.`,
-      "2. Dans Vibe, tapez `/reload` (ou relancez-le) : il charge le plugin sans redémarrage, et `/plugins` le liste.",
+      "2. Dans Vibe, tapez `/reload-plugins` (ou relancez-le) : il charge le plugin sans redémarrage, et `/plugins` le liste.",
       `3. Chaque commande du harnais porte son nom : tapez \`${lancer}\`.`,
     ],
   };
@@ -196,7 +196,7 @@ function skillMiseAJour(cible, racine) {
     codex: "ouvre un nouveau fil Codex",
     opencode: "ouvre une nouvelle session OpenCode",
     antigravity: "ferme complètement Antigravity et rouvre-le",
-    vibe: "tape `/reload` dans Vibe, ou relance-le,",
+    vibe: "tape `/reload-plugins` dans Vibe, ou relance-le,",
   };
   return [
     "---",

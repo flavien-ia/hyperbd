@@ -75,7 +75,7 @@ Le script relit la signature rangée à côté de l'archive et la revérifie, pu
 
 > **Mise à jour installée (version `<version>`).**
 >
-> Ferme et rouvre Claude Code pour qu'il charge la nouvelle version.
+> Tape `/reload-plugins` pour charger la nouvelle version dans cette conversation, et dans les autres conversations déjà ouvertes où tu t'en sers. Si la commande n'est pas reconnue, ferme et rouvre Claude Code.
 
 Ensuite, selon le JSON de l'étape 3 :
 

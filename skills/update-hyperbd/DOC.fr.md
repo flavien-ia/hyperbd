@@ -41,7 +41,7 @@ Claude montre l'avancement sous la forme d'une courte liste à cocher.
 
 3. **Installer** : la signature et l'empreinte sont revérifiées sur le fichier lui-même. L'archive est déballée à part, sous un plafond de taille, chaque fichier est contrôlé, et Claude s'assure qu'elle contient un plugin complet avant de toucher à l'installation en place. Alors seulement l'ancienne version est écartée et la nouvelle mise à sa place. Si quoi que ce soit échoue, la version précédente est remise d'elle-même : Claude te rapporte ce qui s'est passé et s'arrête.
 
-4. **Conclure** : Claude t'annonce que la mise à jour est installée, avec son numéro, et te demande de fermer et rouvrir Claude Code pour qu'il charge la nouvelle version. Puis, selon ton installation :
+4. **Conclure** : Claude t'annonce que la mise à jour est installée, avec son numéro, et te demande de taper `/reload-plugins` pour charger la nouvelle version dans la conversation (si la commande n'est pas reconnue, de fermer et rouvrir Claude Code). Puis, selon ton installation :
    - si l'ancienne version a pu être gardée de côté, Claude te le dit : quand tu auras vérifié que tout marche, tu peux lui demander de la supprimer. S'il reste aussi une ancienne version gardée lors d'une mise à jour antérieure, et que le plugin en place fonctionne, il te propose de la supprimer ;
    - si elle n'a pas pu être gardée, Claude ne te promet aucune sauvegarde et n'en parle que si tu le demandes : Claude Desktop efface en quelques minutes ce qu'il ne connaît pas à côté de ses plugins téléversés, la sauvegarde comprise. Elle n'a servi qu'à revenir en arrière si l'échange avait échoué ;
    - sous Claude Desktop, Claude te prévient que l'écran Plugins continuera d'afficher l'ancien numéro, et que c'est normal : la version qui tourne est bien la nouvelle.
@@ -55,7 +55,7 @@ Ce qui n'est pas fait :
 
 - Si ton plugin est suivi par Claude Code, rien n'est téléchargé ni remplacé : tu tapes toi-même la commande que Claude t'indique
 - Si une vérification échoue, rien n'est installé
-- La nouvelle version n'est chargée qu'après avoir fermé et rouvert Claude Code
+- Une conversation déjà ouverte garde l'ancienne version tant que tu n'y as pas tapé `/reload-plugins`, ou fermé et rouvert Claude Code
 - Le numéro affiché dans l'écran Plugins de Claude Desktop ne change pas
 
 ## Prérequis

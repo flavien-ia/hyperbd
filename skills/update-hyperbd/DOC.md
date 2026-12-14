@@ -41,7 +41,7 @@ Claude shows progress as a short checklist.
 
 3. **Install**: the signature and the fingerprint are checked again on the file itself. The archive is unpacked aside, under a size limit, each file is checked, and Claude makes sure it contains a complete plugin before touching the installation in place. Only then is the old version set aside and the new one put in its place. If anything fails, the previous version is put back by itself: Claude reports what happened and stops.
 
-4. **Wrap up**: Claude announces that the update is installed, with its number, and asks you to close and reopen Claude Code so that it loads the new version. Then, depending on your installation:
+4. **Wrap up**: Claude announces that the update is installed, with its number, and asks you to type `/reload-plugins` to load the new version in the conversation (if the command is not recognised, to close and reopen Claude Code). Then, depending on your installation:
    - if the old version could be kept aside, Claude tells you so: once you have checked that everything works, you can ask it to delete it. If an old version kept during an earlier update is also still there, and the plugin in place works, it offers to delete that one;
    - if it could not be kept, Claude promises no backup and only mentions it if you ask: Claude Desktop erases within a few minutes whatever it does not know next to its uploaded plugins, the backup included. It only served to go back if the swap had failed;
    - under Claude Desktop, Claude warns you that the Plugins screen will keep showing the old number, and that this is normal: the version that runs is indeed the new one.
@@ -55,7 +55,7 @@ What is not done:
 
 - If your plugin is tracked by Claude Code, nothing is downloaded or replaced: you type the command Claude gives you yourself
 - If a check fails, nothing is installed
-- The new version is only loaded after closing and reopening Claude Code
+- A conversation already open keeps the old version until you type `/reload-plugins` in it, or close and reopen Claude Code
 - The number shown in Claude Desktop's Plugins screen does not change
 
 ## Prerequisites
