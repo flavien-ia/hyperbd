@@ -18,7 +18,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Worker } from "node:worker_threads";
 import { isManifestText, parse } from "./manifest.mjs";
@@ -507,14 +507,15 @@ const HTTP_WRITE = [
   [/--post-(?:data|file)\b|--method[\s=]+["']?(?:POST|PUT|PATCH|DELETE)\b/i, () => "envoi de données"],
   [/(?:^|\s)-(?:Me|Met|Meth|Metho|Method|CustomMethod)(?:\s+|:)["']?(Post|Put|Patch|Delete)\b/i, (m) => `requête ${m[1].toUpperCase()}`],
   [/\bhttps?\s+(POST|PUT|PATCH|DELETE)\b/, (m) => `requête ${m[1]}`],
-  [/method\s*[:=]\s*["'`](POST|PUT|PATCH|DELETE)["'`]/i, (m) => `requête ${m[1].toUpperCase()}`],
+  [/method["'`]?\s*[:=]\s*["'`](POST|PUT|PATCH|DELETE)["'`]/i, (m) => `requête ${m[1].toUpperCase()}`],
   [/\b(?:requests|axios|httpx|session)\.(post|put|patch|delete)\s*\(/i, (m) => `requête ${m[1].toUpperCase()}`],
 ];
 const CLI_WRITE = /^(?:create|update|delete|remove|rm|insert|upsert|write|put|post|patch|upload|import|set|drop|truncate|send|publish|push|edit|modify|add|apply|deploy)$/i;
 const MCP_WRITE = /(?:^|[_-])(?:create|update|delete|remove|insert|upsert|write|put|post|patch|upload|import|set|drop|truncate|send|publish|edit|modify|add|apply|execute_write|mutate|mutation)(?:$|[_-])/i;
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const hostRe = (h) => new RegExp(escapeRe(h).replace(/\\\*/g, "[a-z0-9.-]*"), "i");
+/** A guarded host as a regular expression: a leading *. stands for any number of labels, none included (*.x covers x); any other * for any letters. */
+const hostRe = (h) => new RegExp(escapeRe(h).replace(/^\\\*\\\./, "(?:[a-z0-9-]+\\.)*").replace(/\\\*/g, "[a-z0-9.-]*"), "i");
 
 /** Why a text writes (SQL or HTTP), or null. */
 export function writeReason(text) {
@@ -579,8 +580,9 @@ function ceilingBody(readOnly, event) {
         if (why) return { tool: t.id, why };
       }
       if (byCommand) {
-        for (const text of texts.slice(1)) {
-          const after = new RegExp(`${escapeRe(byCommand)}((?:\\s+[^\\s|;&]+){0,3})`, "i").exec(text);
+        // Every reading, the line as typed included: the texts are deduplicated, so none of them may be skipped by its place.
+        for (const text of texts) {
+          const after = new RegExp(`${escapeRe(byCommand)}(?:\\.(?:exe|cmd|bat|ps1|com))?((?:\\s+[^\\s|;&]+){0,3})`, "i").exec(text);
           const tokens = (after?.[1] ?? "").trim().split(/\s+/).filter(Boolean);
           const verb = tokens.find((x) => CLI_WRITE.test(x.replace(/^["']|["']$/g, "")));
           if (verb) return { tool: t.id, why: `sous-commande « ${verb} »` };
@@ -596,7 +598,7 @@ function ceilingBody(readOnly, event) {
       const byPrefix = t.commands.some((c) => name.toLowerCase().startsWith(c.toLowerCase()));
       const byHost = t.hosts.some((h) => hostRe(h).test(input));
       if (!byPrefix && !byHost) continue;
-      if (byPrefix && MCP_WRITE.test(short)) return { tool: t.id, why: `outil « ${short} »` };
+      if (byPrefix && (MCP_WRITE.test(short) || MCP_WRITE.test(short.replace(/([a-z0-9])([A-Z])/g, "$1_$2")))) return { tool: t.id, why: `outil « ${short} »` };
       const why = writeReason(input);
       if (why) return { tool: t.id, why };
     }
@@ -1265,6 +1267,88 @@ function loweringOf(manifest, args) {
   }
 }
 
+// ── The floor of the other verdicts: the line as typed ───────────────
+// Eighth pass (15 December 2026). The floor of the third pass holds for every verdict, not only
+// the forbidden rows and the manifest: the ceiling, the secrets and the stop on a protection
+// lowered are tested on the line as typed (and without its quotes) besides the reading by pieces,
+// and the folders a command points at are read as the old guard read them too. The functions
+// below are the old guard's reading, kept word for word as a floor: what it asked, the new guard
+// still asks.
+
+const FLOOR_KEEPER_COMMAND = /(?:^|[\s"'\\/])manifest\.mjs["']?\s+(init|remove-tool|remove-forbidden|add-tool|add-forbidden)\b([^;&|\n]*)/gi;
+const FLOOR_FLAGS = new Set(["--force", "--json"]);
+
+/** The words of a command line, quotes removed (the old reading). */
+function floorWords(text) {
+  return [...String(text).matchAll(/"([^"]*)"|'([^']*)'|(\S+)/g)].map((m) => m[1] ?? m[2] ?? m[3]);
+}
+
+/** The value of an option among words (`--right ecriture` or `--right=ecriture`), or null (the old reading). */
+function floorOption(words, name) {
+  for (let i = 0; i < words.length; i += 1) {
+    if (words[i] === `--${name}`) return words[i + 1] ?? null;
+    if (words[i].startsWith(`--${name}=`)) return words[i].slice(name.length + 3);
+  }
+  return null;
+}
+
+/** The first word that is neither an option nor the value of one (the old reading). */
+function floorSubject(words) {
+  for (let i = 0; i < words.length; i += 1) {
+    const w = words[i];
+    if (!w.startsWith("--")) return w;
+    if (!FLOOR_FLAGS.has(w) && !w.includes("=")) i += 1;
+  }
+  return "";
+}
+
+/** The folders a command names by cd, pushd, Set-Location, -C, --dir, --git-dir, --work-tree (the old reading). */
+function floorFolders(command, cwd) {
+  const out = [];
+  const re = /(?:\bcd|\bpushd|\bSet-Location|(?:^|\s)-C|--dir|--git-dir|--work-tree)(?:\s+|=)(?:"([^"]+)"|'([^']+)'|([^\s;&|]+))/gi;
+  for (const m of String(command).matchAll(re)) {
+    const p = m[1] ?? m[2] ?? m[3];
+    if (p) out.push(isAbsolute(p) ? p : resolve(cwd, p));
+  }
+  return out;
+}
+
+/** What the old guard read as a lowering on the line as typed, or null. */
+function loweringFloor(event) {
+  const raw = commandOf(event);
+  if (raw === null) return null;
+  const command = withLineVariables(raw);
+  if (!/manifest\.mjs/i.test(command)) return null;
+  const cwd = event.cwd ?? process.cwd();
+  for (const m of command.matchAll(FLOOR_KEEPER_COMMAND)) {
+    const sub = m[1].toLowerCase();
+    const words = floorWords(m[2]);
+    const dir = floorOption(words, "dir");
+    const root = harnessRootOf(dir ? (isAbsolute(dir) ? dir : resolve(cwd, dir)) : cwd) ?? floorFolders(command, cwd).map(harnessRootOf).find(Boolean) ?? null;
+    if (!root) continue;
+    let manifest;
+    try {
+      manifest = parse(readFileSync(join(root, "MANIFEST.md"), "utf8"));
+    } catch {
+      continue;
+    }
+    const first = floorSubject(words);
+    const found = (kind, name) => ({ kind, name, language: manifest.identity.language, root });
+    if (sub === "remove-forbidden") return found("forbidden", first);
+    if (sub === "init") {
+      if (words.includes("--force")) return found("init", manifest.identity.name);
+      continue;
+    }
+    // (Here add-tool has no --force: nothing to skip.)
+    const tool = manifest.tools.find((t) => t.id === first);
+    if (sub === "remove-tool" && tool?.right === "lecture") return found("tool", first);
+    if (sub === "add-tool" && tool?.right === "lecture" && floorOption(words, "right") === "ecriture") return found("right", first);
+    const row = manifest.forbidden.find((x) => x.text === first);
+    if (sub === "add-forbidden" && row?.response === "bloquer" && floorOption(words, "response") === "demander") return found("response", first);
+  }
+  return null;
+}
+
 /**
  * What a call of the manifest script would lower in a harness, or null:
  * { kind: "forbidden" | "tool" | "right" | "hosts" | "pattern" | "response" | "init" | "hidden" | "unread", name, language, root }.
@@ -1272,6 +1356,11 @@ function loweringOf(manifest, args) {
  * that names the script could not be read to the end, in view of a harness.
  */
 export function loweringVerdict(event) {
+  return loweringRead(event) ?? loweringFloor(event);
+}
+
+/** The lowering as the new reading finds it (see loweringVerdict). */
+function loweringRead(event) {
   const command = commandOf(event);
   if (command === null || !/manifest\.mjs|manife~|[$`\\]|\b(init|remove-tool|remove-forbidden|add-tool|add-forbidden)\b/i.test(command)) return null;
   const cwd = event.cwd ?? process.cwd();
@@ -1402,6 +1491,8 @@ export function harnessesFor(event) {
   add(harnessRootOf(cwd));
   const reading = readingOf(event);
   if (reading !== null) for (const d of reading.folders) add(harnessRootOf(d));
+  // The floor: the folders the old guard read on the line as typed.
+  if (reading !== null) for (const d of floorFolders(commandOf(event), cwd)) add(harnessRootOf(d));
   const anchored = [...roots].map(read).filter(Boolean);
   const anchoredUnreadable = [...unreadable];
   // Below: only their ceiling applies, which reading a file never crosses.

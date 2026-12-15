@@ -53,9 +53,12 @@ const MAX_DEPTH = 8;
 const MAX_PIECES = 20000;
 const MAX_BRACES = 64;
 const MAX_GLOB_ENTRIES = 20000;
-// 1.2 s: a decision is stopped there (node:vm), even in the middle of a test; with the start of
-// Node and the reading of a big event, a whole hook stays within 2.5 s.
+// 1.2 s of computing time (the process's own, not the clock: on a loaded computer a short decision
+// may wait long without working, and a refusal must not turn into a question for that). node:vm
+// stops a decision past what is left of it, plus a margin of the clock (WALL_MARGIN_MS), even in
+// the middle of a test; with the start of Node, a hostile hook stays within about 2.5 s.
 export const BUDGET_MS = 1200;
+const WALL_MARGIN_MS = 600;
 
 // ── The budget of a decision ─────────────────────────────────────────
 
@@ -70,10 +73,23 @@ export class Unread extends Error {
 let deadline = 0;
 let ticks = 0;
 let globEntries = 0;
+let budgetMs = 0;
+let cpuStart = null;
+let wallStart = 0;
+
+/** The computing time this process has spent since the budget started, in milliseconds (never more than the clock: it is only asked once the clock has passed the budget). */
+const spentMs = () => {
+  if (Date.now() - wallStart <= budgetMs) return 0;
+  const u = process.cpuUsage(cpuStart ?? undefined);
+  return (u.user + u.system) / 1000;
+};
 
 /** Starts the budget of the decision of a whole process (a hook): every reading after it shares it. */
 export function setBudget(ms = BUDGET_MS) {
-  deadline = Date.now() + ms;
+  deadline = 1;
+  budgetMs = ms;
+  cpuStart = process.cpuUsage();
+  wallStart = Date.now();
   globEntries = 0;
 }
 
@@ -95,12 +111,12 @@ let guarded = false;
 /** Runs fn stopped at the deadline, even in the middle of a regular expression; a call already stopped this way runs as is. */
 function bounded(fn) {
   if (guarded) return fn();
-  const left = Math.ceil(deadline - Date.now());
+  const left = Math.ceil(budgetMs - spentMs());
   if (left <= 0) throw new Unread("temps");
   guarded = true;
   GUARD.run = fn;
   try {
-    GUARD_RUN.runInContext(GUARD, { timeout: left });
+    GUARD_RUN.runInContext(GUARD, { timeout: left + WALL_MARGIN_MS });
     return GUARD.out;
   } catch (e) {
     if (e?.code === "ERR_SCRIPT_EXECUTION_TIMEOUT") throw new Unread("temps");
@@ -173,7 +189,7 @@ export function spend(n = 1) {
   ticks += n;
   if (ticks < 512) return;
   ticks = 0;
-  if (deadline && Date.now() > deadline) throw new Unread("temps");
+  if (deadline && spentMs() > budgetMs) throw new Unread("temps");
 }
 
 // ── Reading a line ───────────────────────────────────────────────────
