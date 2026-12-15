@@ -4,12 +4,16 @@ Chaque version publiée a son entrée ici, écrite pour les gens qui utilisent l
 plugin, pas pour ceux qui le développent. Les versions antérieures à la 0.5.0
 n'avaient pas de journal : l'historique git en tient lieu.
 
-## À venir
+## 0.19.2 (2026-12-15)
+
+### Sécurité
+- **Ton accès à l'atelier est mieux gardé** : le fichier où il vit ne se lit plus sans ton accord, ni par l'outil de lecture, ni par une recherche, ni par une commande qui passe par un autre dossier ou par un motif de fichier. Ce n'était pas le cas jusqu'ici.
+- **Le garde-fou ne se laisse plus contourner par une commande écrite autrement** : il lit une commande comme le shell la lit (guillemets, variable, commande confiée à un autre programme), et il te demande ton accord quand il ne sait pas la lire. Il se tait tant que rien de ce qu'il garde n'est en jeu.
+- Cette protection a une limite dans deux assistants : Codex ne lance aucun garde-fou avant une lecture ou une recherche de fichier, Mistral Vibe aucun avant une recherche par motif. Elle y vaut toujours pour écrire le fichier et pour les commandes, et la notice d'installation de ces deux versions le dit.
 
 ### Améliorations
 - **Plus besoin de redémarrer après une mise à jour** : `/update-hyperbd` te fait taper `/reload-plugins`, qui charge la nouvelle version dans la conversation en cours. Fermer et rouvrir Claude Code ne sert plus que si la commande n'est pas reconnue.
-- HyperBD suit le Harness Creator du 14 décembre 2026 : son numéro de version n'est plus écrit qu'à un seul endroit, et la page de présentation ne le répète plus. Rien ne change à l'usage, ni à la mise à jour.
-- **Le garde-fou ne se laisse plus contourner par une commande écrite autrement** : il lit une commande comme le shell la lit (guillemets, variable, commande confiée à un autre programme), et il te demande ton accord quand il ne sait pas la lire. Le fichier d'accès à l'atelier est aussi gardé quand on le lit, qu'on le cherche ou qu'on le confie à un connecteur : pour cela, le garde-fou se lance désormais avant une lecture de fichier, une recherche et un appel de connecteur, et se tait tant que ce fichier n'est pas en jeu.
+- Le numéro de version n'est plus écrit qu'à un seul endroit, et la page de présentation ne le répète plus. Rien ne change à l'usage, ni à la mise à jour.
 
 ### Corrections
 - Dans Mistral Vibe, la notice d'installation et la mise à jour indiquent la bonne commande pour charger le plugin : `/reload-plugins`.
