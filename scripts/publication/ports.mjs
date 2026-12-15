@@ -142,7 +142,65 @@ const DESTINATION = {
   vibe: "le dossier de Mistral Vibe : `.vibe` dans votre dossier utilisateur",
 };
 
-function notice(cible, version) {
+// Le groupe Read|Grep|Glob que le Harness Creator pose devant guard-forbidden (un interdit sur un
+// fichier vaut aussi pour le lire). Codex ne lance aucun garde-fou avant ces outils, Mistral Vibe aucun
+// avant Glob : c'est une limite de l'assistant, dite dans la notice et dans la réponse
+// (readsUnguarded), pas un défaut. Règle reprise du ports.mjs du Creator (commit 77f924d) : seul ce
+// groupe-là est reconnu, tout autre groupe qui nomme ces outils garde son avertissement.
+const OUTILS_DE_LECTURE = new Set(["Read", "Grep", "Glob"]);
+const NON_ACCROCHE = /^hooks: (.+?) does not hook (.+?); matchers naming only those tools never fire there$/;
+
+function lecturesDuGardeFou(fichiers) {
+  const texte = (chemin) => {
+    const f = fichiers.find((x) => x.path === chemin);
+    return f && typeof f.content === "string" ? f.content : "";
+  };
+  const notres = new Set();
+  const autres = new Set();
+  try {
+    for (const liste of Object.values(JSON.parse(texte("hooks/hooks.json")).hooks ?? {})) {
+      for (const g of Array.isArray(liste) ? liste : []) {
+        const outils = typeof g?.matcher === "string" ? g.matcher.split("|").filter((t) => OUTILS_DE_LECTURE.has(t)) : [];
+        const pose = g?.matcher === "Read|Grep|Glob" && Array.isArray(g.hooks) && g.hooks.length > 0 && g.hooks.every((h) => /[\\/]hooks[\\/]guard-forbidden\.mjs/.test(String(h?.command ?? "")));
+        for (const t of outils) (pose ? notres : autres).add(t);
+        // Un matcher écrit en motif peut les nommer aussi.
+        if (typeof g?.matcher === "string" && !/^[\w|]*$/.test(g.matcher) && /Read|Grep|Glob/.test(g.matcher)) for (const t of OUTILS_DE_LECTURE) autres.add(t);
+      }
+    }
+  } catch {}
+  const taisables = new Set([...notres].filter((t) => !autres.has(t)));
+  // La notice ne parle d'un interdit sur un fichier que si le manifest en porte un.
+  const surUnFichier = /^\|[^|\n]*\|\s*guard-forbidden\s*\|\s*chemin\s*\|/m.test(texte("MANIFEST.md"));
+  return { taisables, surUnFichier };
+}
+
+function trierAvertissements(avertissements, taisables) {
+  const gardes = [];
+  const nonGardes = [];
+  for (const a of avertissements) {
+    const m = NON_ACCROCHE.exec(a);
+    if (!m) {
+      gardes.push(a);
+      continue;
+    }
+    const outils = m[2].split(/,\s*/);
+    nonGardes.push(...outils.filter((t) => taisables.has(t)));
+    const reste = outils.filter((t) => !taisables.has(t));
+    if (reste.length) gardes.push(`hooks: ${m[1]} does not hook ${reste.join(", ")}; matchers naming only those tools never fire there`);
+  }
+  return { gardes, nonGardes };
+}
+
+function phraseLimite(cible, nonGardes) {
+  const quoi = { Read: "sa lecture", Grep: "une recherche dans son contenu", Glob: "une recherche de fichiers par motif" };
+  const noms = ["Read", "Grep", "Glob"].filter((t) => nonGardes.includes(t));
+  const liste = noms.map((t) => quoi[t]);
+  const enumeration = liste.length > 1 ? `${liste.slice(0, -1).join(", ")} ni ${liste[liste.length - 1]}` : liste[0];
+  const encore = nonGardes.includes("Read") ? "l'écrire et pour les commandes" : "le lire, l'écrire et pour les commandes";
+  return `- Dans cet assistant, un interdit posé sur un fichier ne vaut pas pour ${enumeration} : ${NOM_CIBLE[cible]} ne lance aucun garde-fou avant ${noms.join(", ")}. Il vaut toujours pour ${encore}.`;
+}
+
+function notice(cible, version, nonGardes = []) {
   const ou = DESTINATION[cible];
   const lancer = commande(cible, DEPART);
   const etapes = {
@@ -181,6 +239,7 @@ function notice(cible, version) {
     "",
     `- Le harnais a été écrit et éprouvé dans Claude Code. Cette version pour ${NOM_CIBLE[cible]} en est une conversion : les commandes sont les mêmes, mais elle n'a pas été éprouvée de bout en bout sur cet assistant.`,
     "- Les étapes qui confient un jugement à un sous-agent (relire une planche à l'aveugle) dépendent de ce que l'assistant sait lancer. Quand il ne peut pas, il le dit.",
+    ...(nonGardes.length ? [phraseLimite(cible, nonGardes)] : []),
     `- La mise à jour se fait par \`${commande(cible, MISE_A_JOUR)}\`, qui retélécharge cette même variante et vérifie sa signature.`,
     `- Vérifier cette archive à la main : sa signature est publiée à côté d'elle sur https://github.com/${DEPOT}/releases (fichier \`.zip.sig\`), la clé est dans SECURITY.md.`,
     "",
@@ -699,22 +758,26 @@ async function construire() {
   }
 
   if (!aBlanc) fs.mkdirSync(out, { recursive: true });
+  const { taisables, surUnFichier } = lecturesDuGardeFou(fichiers);
   const ports = [];
   for (const cible of CIBLES) {
-    const lot = buildBundle(fichiers, {
+    const convertir = (nonGardes) => buildBundle(fichiers, {
       target: cible,
       generator: `export-hyperbd (claude-plugin-port ${versionMoteur})`,
-      install: { path: "INSTALL.md", content: notice(cible, source.version) },
+      install: { path: "INSTALL.md", content: notice(cible, source.version, surUnFichier ? nonGardes : []) },
       ...(source.skillNames.includes(MISE_A_JOUR) ? { excludeSkills: [MISE_A_JOUR] } : {}),
       ...(source.ports ? {} : { ports: { internalPrefix: `${PLUGIN}-` } }),
     });
+    let lot = convertir([]);
+    const { gardes, nonGardes } = trierAvertissements(lot.warnings, taisables);
+    if (nonGardes.length && surUnFichier) lot = convertir(nonGardes);
     const racine = BUNDLE_LAYOUT[cible].pluginRel(PLUGIN);
     const prefixe = cible === "opencode" ? `skills/${PLUGIN}/` : `plugins/${PLUGIN}/`;
     const ajouts = new Map([
       [`${prefixe}scripts/update/${MISE_A_JOUR}.mjs`, scriptMiseAJour()],
       [`${prefixe}skills/${MISE_A_JOUR}/SKILL.md`, skillMiseAJour(cible, `$HOME/${racine}`)],
     ]);
-    const avertissements = lot.warnings.filter((a) => !a.startsWith(`excluded skill "${MISE_A_JOUR}"`));
+    const avertissements = gardes.filter((a) => !a.startsWith(`excluded skill "${MISE_A_JOUR}"`));
     const sortie = [];
     for (const f of lot.files) {
       if (ajouts.has(f.path)) continue;
@@ -750,6 +813,7 @@ async function construire() {
       files: sortie.length,
       skills: lot.skillCount,
       warnings: avertissements,
+      ...(nonGardes.length ? { readsUnguarded: nonGardes } : {}),
     });
   }
   const ok = ports.every((p) => p.warnings.length === 0);
