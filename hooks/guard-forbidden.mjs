@@ -25,7 +25,7 @@ await runHook("guard-forbidden", (event) => {
   const { manifest, unreadable } = pluginManifestState(here);
   if (unreadable) return isWriter(event) ? ask(UNREADABLE) : undefined;
   const msg = messages(manifest?.identity.language);
-  const v = forbiddenVerdict(manifest, event);
+  const v = forbiddenVerdict(manifest, event, { root: join(here, "..") });
   if (v?.response === "bloquer") return deny(msg.forbiddenDeny(v.text));
   const lower = loweringVerdict(event);
   if (lower && sameFolder(lower.root, join(here, ".."))) return ask(`${msg.lowering[lower.kind](lower.name)} ${msg.lowering.ask}`);

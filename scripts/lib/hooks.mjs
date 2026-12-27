@@ -6,7 +6,7 @@
 // here: a file may be changed by a patch naming several files (one event is
 // then read as one write per file), the text written may come under another
 // argument name, and an assistant may have no way to ask the person (the
-// action is then refused once, and passes when it comes back, agreed).
+// action is then refused, and passes once the person has written since).
 //
 // A hook reads one JSON event on its standard input and answers with one
 // JSON line. It is fast, has no dependency, and lets the action through when
@@ -23,7 +23,7 @@ import { fileURLToPath } from "node:url";
 import { Worker } from "node:worker_threads";
 import { isManifestText, parse } from "./manifest.mjs";
 import { findSecrets } from "./scan.mjs";
-import { couldName, expandGlob, filledTexts, grammarsOf, lineText, maskedTexts, onDisk, rawWithoutMessages, disk, isNetworkPath, takeDeferred, defer, pieceTexts, piecePaths, programName, readCommand, resolvePath, setBudget, spend, Unread, within } from "./shell.mjs";
+import { couldName, expandGlob, filledTexts, grammarsOf, INTERPRETERS, lineText, maskedTexts, onDisk, rawWithoutMessages, disk, isNetworkPath, takeDeferred, defer, pieceTexts, piecePaths, programName, readCommand, resolvePath, setBudget, spend, Unread, within } from "./shell.mjs";
 
 // ── Plumbing ─────────────────────────────────────────────────────────
 
@@ -41,8 +41,11 @@ let answered = false;
 const CLAIM = new Int32Array(new SharedArrayBuffer(4));
 /** The event as the host sent it (a patch is read file by file, the ask is about the whole call). */
 let received = {};
+/** While the launcher runs several guards: the answers of the one that runs, kept for the end (null otherwise). */
+let collected = null;
 const print = (o) => {
   answered = true;
+  if (collected) return void collected.push(o);
   // The watchdog may have answered already (claim 2): then nothing more is written.
   if (Atomics.compareExchange(CLAIM, 0, 0, 1) === 2) return;
   process.stdout.write(`${JSON.stringify(o)}\n`);
@@ -55,14 +58,19 @@ export const tell = (text) => print({ systemMessage: text });
 // ── Asking the person, where the assistant cannot ────────────────────
 // Claude Code opens a confirmation on "ask". A plugin ported to another assistant carries
 // the mark of its port at its root; one assistant is known to ignore "ask" and run the action
-// (Codex: an unsupported decision fails open). There the action is refused once, with the
-// reason and what to do; the very same action passes when it comes back within ten minutes.
+// (Codex: an unsupported decision fails open). There the action is refused, with the reason and
+// what to do; the very same action passes once, within the hour, in a LATER turn of the conversation:
+// a new turn begins when somebody writes, so the assistant cannot answer its own question by trying
+// again. What this does not do: read the answer. The person who writes "no" also opens a new turn,
+// and the assistant is trusted to have read it. A subagent talks to nobody: its action is refused
+// each time, for the main conversation to run.
 
 const PORT_MARK = ".claude-plugin-to-codex.json";
 const HOSTS_WITHOUT_ASK = new Set(["codex"]);
-const ASK_WINDOW_MS = 10 * 60 * 1000;
+const ASK_WINDOW_MS = 60 * 60 * 1000;
 const ASK_AGAIN =
-  "This assistant cannot open a confirmation, so the action is refused this time. Ask the person, in the conversation, whether they agree. If they do, run the very same action again within ten minutes: it will pass.";
+  "This assistant cannot open a confirmation, so the action is refused this time. Ask the person, in the conversation, whether they agree, and end your turn there: trying again before they have answered is refused too. If they agree, run the very same action again within the hour: it passes once.";
+const ASK_FROM_SUBAGENT = "A subagent cannot ask the person: hand this action back to the main conversation, which asks them and runs it.";
 
 /** The assistant this plugin was ported to ("codex", "opencode"...), or null in Claude Code. */
 export function portedTo(root = join(dirname(fileURLToPath(import.meta.url)), "..", "..")) {
@@ -74,27 +82,42 @@ export function portedTo(root = join(dirname(fileURLToPath(import.meta.url)), ".
   }
 }
 
-/** True the second time the same action is put to the person within the window; notes the first. */
-export function askedBefore(key, { file = join(tmpdir(), "harness-asked.json"), now = Date.now() } = {}) {
-  let asked = {};
+/**
+ * True when the same action was put to the person within the window and somebody has written since:
+ * it comes back in another turn (`turn`, the host's turn_id). Otherwise notes the question. Without a
+ * turn to compare, nothing shows that somebody answered: it stays a question.
+ */
+export function answeredSince(key, turn, { file = join(tmpdir(), "harness-asked.json"), now = Date.now() } = {}) {
+  let kept = {};
   try {
-    asked = JSON.parse(readFileSync(file, "utf8"));
+    kept = JSON.parse(readFileSync(file, "utf8"));
   } catch {}
-  for (const k of Object.keys(asked)) if (now - asked[k] > ASK_WINDOW_MS) delete asked[k];
-  const seen = key in asked;
-  if (seen) delete asked[key];
-  else asked[key] = now;
+  const asked = Object.fromEntries(Object.entries(kept && typeof kept === "object" ? kept : {}).filter(([, q]) => typeof q?.at === "number" && now - q.at >= 0 && now - q.at <= ASK_WINDOW_MS));
+  const before = asked[key];
+  const known = (t) => typeof t === "string" && t !== "";
+  const answered = Boolean(before) && known(turn) && known(before.turn) && before.turn !== turn;
+  if (answered) delete asked[key];
+  else asked[key] = { at: now, turn: turn ?? null };
   try {
     writeFileSync(file, JSON.stringify(asked));
-  } catch {}
-  return seen;
+  } catch {
+    // The question could not be kept, or the answer not used up: nothing passes on that.
+    return false;
+  }
+  return answered;
 }
 
-/** Asks the person before the action; where the assistant cannot ask, refuses once (see above). */
+/** Asks the person before the action; where the assistant cannot ask, refuses until they have written (see above). */
 export function ask(reason, { host = portedTo(), stateFile } = {}) {
+  // Under the launcher, the question is put once, at the end, for all the guards together.
+  if (collected) {
+    answered = true;
+    return void collected.push({ ask: reason });
+  }
   if (!HOSTS_WITHOUT_ASK.has(host)) return print({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "ask", permissionDecisionReason: reason } });
-  const key = createHash("sha256").update(`${received.session_id ?? ""}\n${received.tool_name ?? ""}\n${JSON.stringify(received.tool_input ?? {})}`).digest("hex");
-  if (askedBefore(key, stateFile ? { file: stateFile } : {})) return undefined;
+  if (received.agent_id) return deny(`${reason} ${ASK_FROM_SUBAGENT}`);
+  const key = createHash("sha256").update(JSON.stringify([received.session_id ?? null, received.tool_name ?? null, received.cwd ?? null, received.tool_input ?? null])).digest("hex");
+  if (answeredSince(key, received.turn_id, stateFile ? { file: stateFile } : {})) return undefined;
   return deny(`${reason} ${ASK_AGAIN}`);
 }
 
@@ -142,6 +165,8 @@ function armWatchdog(ms = WATCH_MS) {
 }
 
 export async function runHook(name, body) {
+  // Loaded by the launcher: the guard is noted, and runs with the others (runGuards).
+  if (gathering) return void gathering.push({ name, body });
   try {
     received = await readEvent();
     armWatchdog();
@@ -153,6 +178,74 @@ export async function runHook(name, body) {
   } catch (e) {
     tell(`Le garde-fou « ${name} » n'a pas pu s'exécuter (${String(e?.message ?? e).slice(0, 160)}) : il laisse passer cette action.`);
   }
+  process.exit(0);
+}
+
+// ── Several guards in one process (hooks/guards.mjs, lib/launcher.mjs) ──
+// Each process a host starts costs, on a Windows computer, about a third of a second that the
+// others wait for: the guards of one harness run in one. The launcher calls gatherGuards, then
+// loads each guard: its runHook notes it instead of running it. runGuards then reads the event once,
+// arms one watchdog, and runs each guard as runHook would (a patch read file by file, a guard that
+// breaks lets the action through, saying so, and the others still judge). The answer is the stricter
+// of all, as the host does with separate hooks: a refusal, else one question for all the reasons,
+// else what was to be said. A refusal ends the round: the guards after it have nothing to add.
+
+/** The guards the launcher gathers (null when a guard runs alone). */
+let gathering = null;
+
+/** From now on, a guard loaded in this process is noted and not run: returns the list it goes to. */
+export function gatherGuards() {
+  gathering = [];
+  return gathering;
+}
+
+/**
+ * Runs the gathered guards on one event and answers once. `notes`: what the launcher has to say of a
+ * guard it could not load (it lets the action through for that guard, saying so).
+ */
+export async function runGuards(guards, { notes: before = [] } = {}) {
+  gathering = null;
+  const notes = [...before];
+  const denies = [];
+  const asks = [];
+  const contexts = [];
+  try {
+    received = await readEvent();
+  } catch (e) {
+    tell(`Les garde-fous de ce harnais n'ont pas pu lire l'action (${String(e?.message ?? e).slice(0, 160)}) : ils la laissent passer.`);
+    process.exit(0);
+  }
+  armWatchdog();
+  for (const { name, body } of guards) {
+    collected = [];
+    answered = false;
+    try {
+      for (const event of eventsOf(received)) {
+        setBudget();
+        await body(event);
+        if (answered) break;
+      }
+    } catch (e) {
+      notes.push(`Le garde-fou « ${name} » n'a pas pu s'exécuter (${String(e?.message ?? e).slice(0, 160)}) : il laisse passer cette action.`);
+    }
+    for (const o of collected) {
+      const out = o.hookSpecificOutput;
+      if (typeof o.ask === "string") asks.push(o.ask);
+      else if (out?.permissionDecision === "deny") denies.push(String(out.permissionDecisionReason ?? ""));
+      else if (typeof out?.additionalContext === "string") contexts.push(out);
+      else if (typeof o.systemMessage === "string") notes.push(o.systemMessage);
+    }
+    collected = null;
+    if (denies.length) break;
+  }
+  answered = false;
+  const joined = (list) => [...new Set(list.filter(Boolean))].join("\n\n");
+  // What a broken guard had to say goes with the decision, when there is one (one answer, one object).
+  const said = notes.length ? `\n\n${joined(notes)}` : "";
+  if (denies.length) deny(`${joined(denies)}${said}`);
+  else if (asks.length) ask(`${joined(asks)}${said}`);
+  else if (contexts.length) remind(contexts[0].hookEventName, joined(contexts.map((c) => c.additionalContext)));
+  else if (notes.length) tell(joined(notes));
   process.exit(0);
 }
 
@@ -622,6 +715,72 @@ function ceilingBody(readOnly, event) {
 // word of that row in its place (`git $V origin main`, `xargs git` fed by a program), the
 // person is asked, never refused. A hidden word elsewhere stays what it is.
 
+// That guess is made only where the program could be the harness's own. A script written in
+// clear, run by an interpreter (node, python...), that is neither in the harness's folder nor
+// named like one of its files, cannot do what the harness guards: `node voice-lint.mjs $f` is
+// never `node studio.mjs drop-planche`, so its hidden word is not guessed (27 December 2026,
+// a guard of HyperBD asked before a loop over Markdown files in another project).
+
+// The budget of the look at the names of the harness's files.
+const OWN_ENTRIES = 5000;
+const OWN_DEPTH = 6;
+const ownNames = new Map();
+
+/** The names of the files of a harness's folder, in small letters, or null past the budget. */
+function ownFileNames(root) {
+  if (ownNames.has(root)) return ownNames.get(root);
+  const names = new Set();
+  let seen = 0;
+  let level = [root];
+  let over = false;
+  for (let depth = 0; depth < OWN_DEPTH && level.length && !over; depth += 1) {
+    const next = [];
+    for (const d of level) {
+      let entries = [];
+      try {
+        entries = disk.readdir(d, { withFileTypes: true });
+      } catch {
+        continue;
+      }
+      for (const e of entries) {
+        seen += 1;
+        if (seen > OWN_ENTRIES) {
+          over = true;
+          break;
+        }
+        if (e.isDirectory()) {
+          if (!SKIP_IN_SEARCH.has(e.name)) next.push(`${d}/${e.name}`);
+        } else names.add(e.name.toLowerCase());
+      }
+      if (over) break;
+    }
+    level = next;
+  }
+  const out = over ? null : names;
+  ownNames.set(root, out);
+  return out;
+}
+
+/**
+ * Whether the hidden verb of a piece may stand for a word of a row of the harness whose folder
+ * is `root`: true, unless the piece runs, through an interpreter, a script written in clear that
+ * is outside that folder and named like none of its files. No root (a hook of an older harness),
+ * another program (`git $V`), a hidden script: true, the guess stays.
+ */
+export function mayRunOwn(piece, root) {
+  if (!root) return true;
+  const run = piece.run;
+  if (piece.prog <= 0 || !run[0] || run[0].hidden || !INTERPRETERS.test(programName(run[0].text))) return true;
+  const script = run[piece.prog];
+  if (!script || script.hidden || !script.text) return true;
+  const norm = (p) => (process.platform === "win32" ? p.toLowerCase() : p);
+  const base = norm(resolvePath(root, root)).replace(/\/+$/, "");
+  const path = norm(resolvePath(script.text, piece.at));
+  if (path === base || path.startsWith(`${base}/`)) return true;
+  const names = ownFileNames(resolvePath(root, root).replace(/\/+$/, ""));
+  return names === null || names.has(path.split("/").pop().toLowerCase());
+}
+
 /** The words a pattern names (git, push, --prod, drop-planche): what a hidden verb is tried as. */
 export function patternWords(pattern) {
   const words =
@@ -787,9 +946,11 @@ function searchedFolders(event, reading) {
 /**
  * The forbidden verdict: null, or { response: "bloquer" | "demander", text, hidden, unread }.
  * Only the rows whose hook is guard-forbidden are applied here. `unread`: the call could not be
- * read to the end, and the manifest has rows to apply: the guard asks.
+ * read to the end, and the manifest has rows to apply: the guard asks. `root`: the folder of the
+ * harness whose manifest it is, which keeps a hidden verb from being guessed where the program
+ * cannot be the harness's own (mayRunOwn).
  */
-export function forbiddenVerdict(manifest, event) {
+export function forbiddenVerdict(manifest, event, { root = null } = {}) {
   if (!manifest) return null;
   const rows = manifest.forbidden.filter((x) => x.hook === "guard-forbidden" && x.pattern);
   if (!rows.length) return null;
@@ -799,10 +960,10 @@ export function forbiddenVerdict(manifest, event) {
   // A call that names no command and whose tool reads or writes no path has nothing a row could name.
   if (command === null && (!onPaths || !pathRows.length)) return null;
   const unread = (why, row = command !== null ? rows[0] : pathRows[0]) => (row ? { response: "demander", text: row.text, hidden: false, unread: why } : null);
-  return decide(() => forbiddenBody(rows, event), (why) => unread(why));
+  return decide(() => forbiddenBody(rows, event, root), (why) => unread(why));
 }
 
-function forbiddenBody(rows, event) {
+function forbiddenBody(rows, event, root = null) {
   const command = commandOf(event);
   const reading = readingOf(event);
   const onPaths = command !== null || isWriter(event) || isReader(event) || String(event.tool_name ?? "").startsWith("mcp__");
@@ -842,7 +1003,7 @@ function forbiddenBody(rows, event) {
     let hidden = false;
     if (!hit && reading && x.target !== "chemin") {
       const words = patternWords(x.pattern);
-      hidden = hit = words.length > 0 && reading.pieces.some((p) => filledTexts(p, words).some((t) => hits(re, t)));
+      hidden = hit = words.length > 0 && reading.pieces.some((p) => mayRunOwn(p, root) && filledTexts(p, words).some((t) => hits(re, t)));
     }
     if (!hit) continue;
     if (x.response === "bloquer" && !hidden) return { response: "bloquer", text: x.text, hidden: false };

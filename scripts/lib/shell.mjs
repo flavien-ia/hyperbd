@@ -223,17 +223,86 @@ export function readCommand(command, { cwd = process.cwd(), grammars = ["bash", 
   const key = `${cwd}\n${grammars.join()}\n${command}`;
   if (cache?.key === key) return cache.value;
   const out = { pieces: [], folders: [], unread: null };
-  for (const g of grammars) {
-    const state = { vars: new Map(), at: resolvePath(cwd, cwd), atKnown: true, out, prev: null };
+  const once = (g, into, pick) => {
+    const loops = { found: [], seen: 0, pick };
+    const state = { vars: new Map(), at: resolvePath(cwd, cwd), atKnown: true, out: into, prev: null, loops };
     try {
       readList(String(command), g, state, 0);
     } catch (e) {
-      out.unread ??= e instanceof Unread ? e.why : "erreur";
+      into.unread ??= e instanceof Unread ? e.why : "erreur";
     }
+    return loops.found;
+  };
+  for (const g of grammars) {
+    // A loop over words written in clear (`for f in a.md b.md; do ...`) is read once per word,
+    // its variable set to that word: what the loop runs is then read as it runs. The first
+    // reading notes the loops; past the bounds (LOOP_*), it stays the reading, the variable hidden.
+    const first = { pieces: [], folders: [], unread: null };
+    const found = once(g, first, null);
+    const picks = first.unread === null ? loopPicks(found, first.pieces.length) : null;
+    if (!picks) {
+      out.pieces.push(...first.pieces);
+      out.folders.push(...first.folders);
+      out.unread ??= first.unread;
+      continue;
+    }
+    for (const pick of picks) once(g, out, pick);
   }
   keepMessagesUnlessSafe(String(command), out);
   cache = { key, value: out };
   return out;
+}
+
+// The bounds of reading a line once per word of its loops: words of one loop, readings, pieces.
+const LOOP_WORDS = 16;
+const LOOP_READINGS = 32;
+const LOOP_PIECES = 4000;
+
+/**
+ * The readings a line's loops ask for: one list of choices per reading (the index of the word
+ * each loop takes, in the order the loops come), or null when there is no loop over plain words
+ * or the readings would pass the bounds.
+ */
+function loopPicks(found, pieces) {
+  if (!found.length) return null;
+  let picks = [[]];
+  for (const words of found) {
+    picks = picks.flatMap((p) => words.map((_, k) => [...p, k]));
+    if (picks.length > LOOP_READINGS) return null;
+  }
+  return picks.length * Math.max(pieces, 1) > LOOP_PIECES ? null : picks;
+}
+
+/**
+ * A piece that gives a variable its value from somewhere the line does not show, or from a loop.
+ * `for NAME in w1 w2`, the words written in clear (no hidden part, no file pattern): the first
+ * reading notes the loop and leaves NAME hidden; the readings that follow set NAME to the word
+ * their choice names. Any other loop (`for f in $(ls)`, `for f in *.md`, `for f; do`, `select`),
+ * and read, mapfile, readarray or getopts, make the variable hidden again: its value comes from
+ * outside the line, whatever the line set it to before.
+ */
+function bindLoop(run, state) {
+  const verb = run[0].text;
+  if (verb === "for" || verb === "select") {
+    const name = run[1] && !run[1].hidden && /^[A-Za-z_]\w*$/.test(run[1].text) ? run[1].text : null;
+    if (!name) return;
+    const values = run[2] && !run[2].hidden && run[2].text === "in" ? run.slice(3) : [];
+    const plain = verb === "for" && values.length > 0 && values.length <= LOOP_WORDS && values.every((w) => !w.hidden && !w.glob);
+    const loops = state.loops;
+    if (!plain || !loops) {
+      state.vars.delete(name);
+      return;
+    }
+    const at = loops.seen;
+    loops.seen += 1;
+    if (!loops.pick) {
+      loops.found.push(values.map((w) => w.text));
+      state.vars.delete(name);
+    } else if (at < loops.pick.length && values[loops.pick[at]]) state.vars.set(name, { text: values[loops.pick[at]].text, hidden: false });
+    else state.vars.delete(name);
+    return;
+  }
+  for (const w of run.slice(1)) if (!w.hidden && /^[A-Za-z_]\w*$/.test(w.text)) state.vars.delete(w.text);
 }
 
 /** Reads a list of commands in one grammar, adding its pieces to the state's output. */
@@ -889,7 +958,7 @@ const CD = /^(cd|chdir|pushd|set-location|sl|push-location)$/i;
 const FOLDER_OPTION = /^(-C|--dir|--git-dir|--work-tree|--cwd|--chdir)$/;
 const FOLDER_OPTION_EQ = /^(--dir|--git-dir|--work-tree|--cwd|--chdir)=(.+)$/;
 const SHELLS = /^(sh|bash|zsh|dash|ksh|ash|fish)$/;
-const INTERPRETERS = /^(node|nodejs|python|python3|py|deno|bun|tsx|ts-node|perl|ruby|php)$/;
+export const INTERPRETERS = /^(node|nodejs|python|python3|py|deno|bun|tsx|ts-node|perl|ruby|php)$/;
 /** Programs that are another name of one a pattern names. */
 const ALIASES = { vc: "vercel" };
 
@@ -977,6 +1046,8 @@ function readPiece(src, toks, g, state, depth, sep) {
     }
   }
   piece.run = run;
+  // A loop, or a command that reads a variable from its input (bindLoop).
+  if (run.length && !run[0].hidden && /^(for|select|read|mapfile|readarray|getopts)$/.test(run[0].text)) bindLoop(run, state);
   // The folder the next pieces run in, and the folders this one points at.
   if (run.length && CD.test(run[0].text)) {
     const to = run.slice(1).find((x) => !/^-(Path|LiteralPath|L|P|e|@)$/i.test(x.text));

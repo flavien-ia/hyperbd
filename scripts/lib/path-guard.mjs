@@ -14,11 +14,12 @@
 // hooks.json the harness keeps as its own (a line `hooks/hooks.json` in .harnesskeep) is never
 // touched: the control says it.
 //
-// It imports nothing of the plugin.
+// It imports nothing of the plugin but its library (fs.mjs, launcher.mjs).
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { readJson } from "./fs.mjs";
+import { GUARD_TIMEOUT, runsOnly } from "./launcher.mjs";
 
 /** The tools that read a file by its path. */
 export const READ_MATCHER = "Read|Grep|Glob";
@@ -29,6 +30,9 @@ const TERMINAL = "mcp__terminal__run_in_terminal";
 /** The light group of an adopted plugin once widened to connectors (Bash|PowerShell|Monitor|mcp__terminal__run_in_terminal before). */
 const LIGHT_WIDE = `Bash|PowerShell|Monitor|${CONNECTORS}`;
 
+// A group runs the guard alone, or with others through the launcher (lib/launcher.mjs): runsGuard sees both;
+// what is changed without a word is only the guard started alone (alone).
+const alone = (h) => runsOnly(h?.command, "guard-forbidden");
 const runsGuard = (g) => Array.isArray(g?.hooks) && g.hooks.some((h) => typeof h?.command === "string" && h.command.includes(GUARD));
 const tools = (g) => (typeof g?.matcher === "string" ? g.matcher.split("|") : []);
 
@@ -64,11 +68,11 @@ export function withPathGuard(hooksJson, on) {
       }
     }
     if (!state.connectors && !groups.some((g) => runsGuard(g) && tools(g).includes(CONNECTORS))) {
-      groups.push({ matcher: CONNECTORS, hooks: [{ type: "command", command: COMMAND, timeout: 10 }] });
+      groups.push({ matcher: CONNECTORS, hooks: [{ type: "command", command: COMMAND, timeout: GUARD_TIMEOUT }] });
       changed = true;
     }
     if (!state.reads) {
-      groups.push({ matcher: READ_MATCHER, hooks: [{ type: "command", command: COMMAND, timeout: 10 }] });
+      groups.push({ matcher: READ_MATCHER, hooks: [{ type: "command", command: COMMAND, timeout: GUARD_TIMEOUT }] });
       changed = true;
     }
     return { json, changed };
@@ -79,20 +83,20 @@ export function withPathGuard(hooksJson, on) {
     const left = tools(g).filter((t) => t !== "Read" && t !== "Grep" && t !== "Glob");
     if (left.length) {
       // A group that also holds other tools: the guard keeps them, the readers go to the guards that are not this one.
-      if (g.hooks.every((h) => h.command?.includes(GUARD))) {
+      if (g.hooks.every(alone)) {
         g.matcher = left.join("|");
         changed = true;
       }
       continue;
     }
-    g.hooks = g.hooks.filter((h) => !(typeof h.command === "string" && h.command.includes(GUARD)));
+    g.hooks = g.hooks.filter((h) => !alone(h));
     if (!g.hooks.length) groups.splice(i, 1);
     changed = true;
   }
   // The guard alone in the very group it widened (the light one of an adopted plugin): back to commands only.
   // A group written by hand, under another matcher, keeps what its author gave it.
   for (const g of groups) {
-    if (runsGuard(g) && g.hooks.every((h) => h.command?.includes(GUARD)) && g.matcher === LIGHT_WIDE) {
+    if (runsGuard(g) && g.hooks.every(alone) && g.matcher === LIGHT_WIDE) {
       g.matcher = tools(g).map((t) => (t === CONNECTORS ? TERMINAL : t)).join("|");
       changed = true;
     }

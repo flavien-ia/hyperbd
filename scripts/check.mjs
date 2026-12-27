@@ -26,9 +26,11 @@ import { join, resolve } from "node:path";
 import { listOption, parseArgs, usage } from "./lib/args.mjs";
 import { testGaps } from "./lib/archive.mjs";
 import { isTextFile, listFiles, listWorkingCopies, readIgnore, readJson, readText, sizeOf, WORKING_COPIES } from "./lib/fs.mjs";
-import { guardsWithoutFallback, hasNodeAlert } from "./lib/node-alert.mjs";
+import { gatherGuards, guardsOf, LAUNCHER } from "./lib/launcher.mjs";
+import { CREATOR_GUARDS, guardsWithoutFallback, hasNodeAlert } from "./lib/node-alert.mjs";
 import { keepsHooksJson, needsPathGuard, pathGuardState } from "./lib/path-guard.mjs";
 import { inspect, isManifestText, manifestPath, PENDING_HEADING } from "./lib/manifest.mjs";
+import { knowledgeGaps, knowledgeSkillName, knowledgeSkillState } from "./lib/knowledge.mjs";
 
 /** True when version a comes before version b (three numbers each). */
 const olderVersion = (a, b) => {
@@ -115,7 +117,8 @@ const ownName = (role) => commonSkillName(role, id);
 /** The skill that plays a common role: under its own name, under the older one (`start`, `update`),
  *  or in an audit under any `<role>-<name>`. */
 const commonSkill = (role) => skills.find((k) => k.name === ownName(role)) ?? skills.find((k) => k.name === role) ?? (audit ? skills.find((k) => k.name.startsWith(`${role}-`)) : undefined);
-const standardNames = new Set(REQUIRED_SKILLS.map(commonSkill).filter(Boolean).map((k) => k.name));
+// The knowledge skill is written by the Creator from the manifest: not a skill of the job either.
+const standardNames = new Set([...REQUIRED_SKILLS.map(commonSkill).filter(Boolean).map((k) => k.name), ...(id ? [knowledgeSkillName(id)] : [])]);
 
 // ── Structure ────────────────────────────────────────────────────────
 if (wants("structure")) {
@@ -174,7 +177,10 @@ if (wants("structure")) {
     }
   };
   walk(hooksJson);
-  const wired = (name) => existsSync(join(dir, "hooks", `${name}.mjs`)) && commands.some((c) => c.includes(`hooks/${name}.mjs`));
+  // A guard is wired when a command starts it, alone or through the launcher that runs several in one
+  // process (lib/launcher.mjs): then the launcher must be there too.
+  const launcherThere = existsSync(join(dir, LAUNCHER));
+  const wired = (name) => existsSync(join(dir, "hooks", `${name}.mjs`)) && commands.some((c) => c.includes(`hooks/${name}.mjs`) && (!guardsOf(c).launcher || launcherThere));
   // The Harness Creator has no guard-forbidden of its own: its guard-harness applies the forbidden
   // rows of the harness the session works in, its own repository included.
   const hookOk = (name) => wired(name) || (name === "guard-forbidden" && wired("guard-harness"));
@@ -217,13 +223,21 @@ if (wants("structure")) {
     });
   }
   if (commands.length || !audit) {
-    // The guards are Node scripts: the one line that says Node is missing is a shell line.
+    // Node is checked, and installed, by the start skill (its NODE.md). The line at the opening of
+    // every conversation that said Node was missing is no longer laid (decision of 2026-12-16).
     const startDir = commonSkill("start")?.name ?? ownName("start");
-    if (!hasNodeAlert(hooksJson, startDir) || !existsSync(join(dir, "skills", startDir, "NODE.md"))) {
-      add("structure", "S11", "L'avertissement « Node manque » n'est pas branché à l'ouverture d'une conversation (ou son texte d'installation manque) : sans Node, aucun garde-fou ne tourne et rien ne le dit à Claude.", {
+    if (!existsSync(join(dir, "skills", startDir, "NODE.md"))) {
+      add("structure", "S11", "Le texte qui installe Node manque à la skill de démarrage (NODE.md) : sans lui, elle ne sait pas installer Node sur un poste qui ne l'a pas.", {
+        file: `skills/${startDir}/NODE.md`,
+        level: "avertissement",
+        fix: "Le Creator le pose (script du squelette, commande refresh).",
+      });
+    }
+    if (hasNodeAlert(hooksJson)) {
+      add("structure", "S11", "La ligne qui vérifie Node à l'ouverture de chaque conversation est encore là : elle tourne au début de toutes les sessions, partout, pour presque rien. La skill de démarrage vérifie Node et l'installe.", {
         file: "hooks/hooks.json",
         level: "avertissement",
-        fix: "Le Creator l'ajoute (script du squelette, commande refresh) sans toucher aux garde-fous du harnais.",
+        fix: "Le Creator la retire (script du squelette, commande refresh) sans toucher aux autres hooks du harnais.",
       });
     }
     // The guards of the template get their ending from the Creator; a guard of the harness's own may
@@ -234,6 +248,20 @@ if (wants("structure")) {
         file: "hooks/hooks.json",
         level: "avertissement",
         fix: "Le Creator corrige les commandes (script du squelette, commande refresh) sans rien changer à ce que les garde-fous décident.",
+      });
+    }
+    // The guards of the template run in one process per event, and the host waits 60 s for them (lib/launcher.mjs):
+    // started one by one, a busy Windows computer may not start them within the host's limit, and an
+    // action whose guard did not answer in time goes through unchecked.
+    const scattered = gatherGuards(hooksJson, CREATOR_GUARDS);
+    if (scattered.changed) {
+      const own = keepsHooksJson(dir);
+      add("structure", "S11", `${scattered.gathered ? "Les garde-fous du gabarit démarrent chacun dans son propre processus" : "Les garde-fous du gabarit ont moins de 60 s pour répondre"} : sur un ordinateur chargé, ils peuvent dépasser le délai de l'hôte, et l'action passe alors sans avoir été vérifiée.`, {
+        file: "hooks/hooks.json",
+        level: "avertissement",
+        fix: own
+          ? "Ce harnais garde son hooks.json comme le sien : son auteur y lance les garde-fous du gabarit par hooks/guards.mjs, un seul processus par événement, avec un délai de 60 s."
+          : "Le Creator les réunit en un seul lanceur par événement, avec un délai de 60 s (script du squelette, commande refresh).",
       });
     }
     const ownBare = guardsWithoutFallback(hooksJson, { only: "own" });
@@ -280,6 +308,38 @@ if (wants("structure")) {
         line: c.line,
         fix: "Sortir du dossier tests ce dont le harnais a besoin pour tourner, ou retirer la mention.",
       });
+  }
+  // What the harness knows of its job, apart from its skills (2026-12-15): declared in the manifest,
+  // kept in knowledge/<topic>/. A harness written before has no section: said, never blocked.
+  if (manifest) {
+    const k = knowledgeGaps(dir, manifest.knowledge);
+    if (manifest.knowledge === null) {
+      add("structure", "S18", "Le manifest ne dit pas ce que le harnais sait de son métier (section Connaissances).", {
+        file: "MANIFEST.md",
+        level: "avertissement",
+        fix: "Déclarer chaque thème rangé dans knowledge/ (script du manifest, add-knowledge), ou dire qu'il n'en a pas (no-knowledge).",
+      });
+    }
+    for (const m of k.missing) {
+      add("structure", "S19", `Thème « ${m.topic} » : sa fiche d'entrée ${m.entry} n'existe pas.`, {
+        file: "MANIFEST.md",
+        fix: "Écrire la fiche, ou retirer le thème du manifest (remove-knowledge).",
+      });
+    }
+    const ks = knowledgeSkillState(dir, manifest);
+    if (ks.expected !== ks.present || !ks.current) {
+      add("structure", "S21", ks.expected && !ks.present ? `La skill de connaissance ${ks.name} manque : sans elle, Claude ne sait pas que le harnais garde ces thèmes quand aucune autre skill ne sert.` : ks.expected ? `La skill de connaissance ${ks.name} ne dit plus ce que dit la section Connaissances du manifest (retouchée à la main, ou écrite avant un changement).` : `La skill de connaissance ${ks.name} reste alors que le manifest ne déclare plus aucun thème.`, {
+        file: `skills/${ks.name}/`,
+        fix: "La réécrire depuis le manifest (script du manifest, sync-knowledge). Elle ne s'écrit jamais à la main.",
+      });
+    }
+    for (const f of k.undeclared) {
+      add("structure", "S20", "Fichier de connaissance hors d'un thème déclaré au manifest : la skill qui en a besoin ne le trouvera pas par lui.", {
+        file: f,
+        level: "avertissement",
+        fix: "Le ranger dans le dossier d'un thème déclaré, ou déclarer son thème (add-knowledge).",
+      });
+    }
   }
 }
 
