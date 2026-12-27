@@ -4,6 +4,12 @@ Chaque version publiée a son entrée ici, écrite pour les gens qui utilisent l
 plugin, pas pour ceux qui le développent. Les versions antérieures à la 0.5.0
 n'avaient pas de journal : l'historique git en tient lieu.
 
+## 0.19.3 (2026-12-27)
+
+### Corrections
+- **Le garde-fou ne te dérange plus dans tes autres projets** : une commande qui lançait un autre script que ceux d'HyperBD pouvait te demander ton accord pour rien. Retirer une planche de l'album te le demande toujours.
+- Le plugin ne vérifie plus Node à l'ouverture de chaque conversation : `/start-hyperbd` s'en charge.
+
 ## 0.19.2 (2026-12-15)
 
 ### Sécurité
